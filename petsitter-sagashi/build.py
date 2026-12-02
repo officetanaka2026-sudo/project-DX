@@ -1,0 +1,480 @@
+# ペットシッターさがし 静的サイト生成。使い方: python3 build.py <出力先> <ドメイン 例 https://petsitter-sagashi.com>
+# 区ページは AREAS、記事は art() を足して再生成すれば、sitemap・一覧・内部リンクまで自動で更新される。
+import sys, os, json
+OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
+NAME = 'ペットシッターさがし'
+TAG = '東京23区のペットシッター紹介'
+TODAY = '2026-12-02'
+REPLY = '1営業日以内'
+FEE = '20%'
+os.makedirs(OUT, exist_ok=True)
+
+CSS = """:root{--ink:#33302c;--sub:#6b655e;--main:#d4733a;--main2:#e58c52;--acc:#3b8b7e;--bg:#fbf8f4;--card:#fff;--line:#ebe3da;--soft:#fdf0e6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);line-height:1.9;background:var(--bg);font-size:17px}
+a{color:var(--main)}img{max-width:100%}.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;line-height:1.3}
+.logo i{display:inline-block;width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:18px;text-align:center;line-height:36px;flex:none}
+.logo small{display:block;font-size:11.5px;font-weight:400;color:var(--sub)}
+nav a{margin-left:16px;text-decoration:none;color:var(--ink);font-size:15px}nav a.cta{background:var(--main);color:#fff;padding:9px 18px;border-radius:999px;font-weight:800}
+.hero{background:linear-gradient(135deg,#d4733a,#e8a15f);color:#fff;padding:64px 0 56px}
+.hero .badge{display:inline-block;background:#fff;color:var(--main);font-weight:800;padding:4px 14px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin:0 0 16px}.hero p{font-size:18px;opacity:.97;margin:0 0 22px;max-width:720px}
+.hero ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}.hero ul li:before{content:"✓ "}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:820px}
+.door{background:#fff;color:var(--ink);border-radius:16px;padding:20px 22px;text-decoration:none;display:block;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.door b{display:block;font-size:20px;color:var(--main)}.door span{font-size:15px;color:var(--sub)}.door.s b{color:var(--acc)}
+.btn{display:inline-block;background:var(--main);color:#fff;padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:17px;cursor:pointer}
+.btn.g{background:var(--acc)}
+section{padding:56px 0}section.white{background:#fff}h2{font-size:clamp(23px,3.5vw,29px);margin:0 0 8px;line-height:1.5}.lead{color:var(--sub);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid.areas{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);display:block}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--main)}.card p{margin:0;font-size:15px;color:var(--sub)}
+a.card:hover{border-color:var(--main);box-shadow:0 2px 10px rgba(212,115,58,.15)}
+.area{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700}
+a.area.pub{border-color:var(--main);color:var(--main)}a.area:hover{background:var(--soft)}.area small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 60px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;text-align:center;line-height:30px;font-weight:800}
+.steps.g li:before{background:var(--acc)}
+.page-head{background:#fff;border-bottom:1px solid var(--line);padding:28px 0}.page-head h1{margin:0;font-size:clamp(23px,4vw,31px);line-height:1.5}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:6px}.crumb a{color:var(--sub)}
+.article{max-width:780px}.article h2{margin-top:2em;padding-left:12px;border-left:5px solid var(--main)}.article h3{margin-top:1.5em}
+table{width:100%;border-collapse:collapse;margin:1em 0;background:#fff}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;font-size:15.5px}th{background:var(--soft)}
+.tbl{overflow-x:auto}
+.summary{background:#fff6ea;border-left:5px solid var(--main);padding:14px 18px;border-radius:8px}
+.meta{color:var(--sub);font-size:14px}.note{color:var(--sub);font-size:14px}
+.cta-box{background:#fff;border:2px solid var(--main);border-radius:14px;padding:22px;margin:2em 0;text-align:center}.cta-box p{margin:.4em 0 1em}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+form label{display:block;font-weight:700;margin:20px 0 6px}form .req{background:#c8553d;color:#fff;font-size:12px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+form .opt{background:#9aa5ab;color:#fff;font-size:12px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+form input,form select,form textarea{width:100%;padding:12px;border:1px solid #d6ccc1;border-radius:8px;font-size:17px;font-family:inherit;background:#fff}
+form .chk label{display:inline-block;font-weight:400;margin:4px 16px 4px 0}form .chk input{width:auto;margin-right:6px;transform:scale(1.2)}
+footer{background:#33302c;color:#e2dbd3;padding:36px 0 90px;font-size:14px}footer a{color:#e2dbd3;margin-right:16px}
+.disclose{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--sub);margin:18px 0}
+.fixed-cta{display:none}
+@media(max-width:700px){nav{display:none}.logo{font-size:17px}.logo small{display:none}
+.fixed-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px;z-index:20}.fixed-cta .btn{flex:1;padding:12px 6px;font-size:15px;text-align:center}}
+"""
+
+def head(title, desc, path, extra='', og='website', noindex=False):
+    url = DOM + path
+    ni = '<meta name="robots" content="noindex">\n' if noindex else ''
+    return f'''<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+{ni}<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
+{extra}<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><div class="wrap"><a class="logo" href="/"><i>🐾</i><span>{NAME}<small>{TAG}</small></span></a>
+<nav><a href="/#areas">区から探す</a><a href="/guide/">ガイド</a><a href="/sitter/">シッターの方へ</a><a href="/about.html">運営者</a><a class="cta" href="/request.html">シッターを探す</a></nav></div></header>
+'''
+FOOT = f'''<footer><div class="wrap">
+<p><a href="/">トップ</a><a href="/#areas">区から探す</a><a href="/guide/">ペットシッターの選び方ガイド</a><a href="/sitter/">ペットシッターの方へ（登録）</a><a href="/terms.html">利用規約</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a></p>
+<p>{NAME}は、飼い主さまと、第一種動物取扱業（保管）の登録を受けたペットシッターをおつなぎする紹介サービスです。お世話の契約は飼い主さまとシッターの間で直接結ばれ、当サービスは動物をお預かりしません。飼い主さまのご利用は無料です。</p>
+<p>© {NAME}</p></div></footer>
+<div class="fixed-cta"><a class="btn" href="/request.html">シッターを探す（無料）</a><a class="btn g" href="/sitter/">シッター登録</a></div>
+</body></html>
+'''
+DISCLOSE = f'<div class="disclose">【しくみと手数料】{NAME}は紹介サービスです。飼い主さまのご利用は無料で、紹介料もかかりません。ご紹介したシッターとのお世話の契約が決まった場合、シッターから当サービスへ手数料をいただきます。手数料の有無によって、ご紹介するシッターの順番を変えることはありません。</div>'
+
+def crumb(items):
+    lis = ' › '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in items)
+    ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"item":DOM+(u or '')} for i,(t,u) in enumerate(items) if u is not None or i==len(items)-1]}
+    return f'<div class="crumb">{lis}</div>', '<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'
+
+def w(path, html):
+    p = os.path.join(OUT, path.lstrip('/'))
+    if p.endswith('/'): p += 'index.html'
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p,'w',encoding='utf-8').write(html)
+
+CTA = f'<div class="cta-box"><b>条件に合うペットシッターをご紹介します</b><p>地域・ペットの種類・日程を書くだけで大丈夫です。{REPLY}にメールでご返信します。ご利用は無料です。</p><a class="btn" href="/request.html">無料でシッターを探す</a></div>'
+
+# ---------- メニュー ----------
+MENUS = [
+ ('旅行・帰省のお留守番','数日〜1週間ほど家を空けるときに、ご自宅へ毎日うかがって、ごはん・お水・トイレ・お散歩・遊び・様子の報告をします。'),
+ ('定期の訪問（お散歩・お世話）','お仕事で帰りが遅い日など、週に1〜数回、決まった曜日にうかがいます。同じシッターが続けて担当するので、ペットも慣れやすくなります。'),
+ ('入院・出張のときの長めのお世話','急な入院や長い出張のときに、数週間単位でお世話を続けます。鍵の受け渡しや緊急時の連絡先を事前に決めておきます。'),
+ ('老犬・老猫のケア','食事の介助、投薬（獣医師の指示がある範囲）、床ずれ予防の体位変換、通院の付き添いの相談など、シニア期のお世話をお手伝いします。'),
+ ('猫のお留守番','環境の変化が苦手な猫は、ペットホテルより自宅でのお留守番が向いていることがあります。トイレ掃除・ごはん・体調の確認をします。'),
+]
+
+# ---------- 区 ----------
+WARDS = [('chiyoda','千代田区'),('chuo','中央区'),('minato','港区'),('shinjuku','新宿区'),('bunkyo','文京区'),('taito','台東区'),('sumida','墨田区'),('koto','江東区'),('shinagawa','品川区'),('meguro','目黒区'),('ota','大田区'),('setagaya','世田谷区'),('shibuya','渋谷区'),('nakano','中野区'),('suginami','杉並区'),('toshima','豊島区'),('kita','北区'),('arakawa','荒川区'),('itabashi','板橋区'),('nerima','練馬区'),('adachi','足立区'),('katsushika','葛飾区'),('edogawa','江戸川区')]
+
+COMMON_AREA = '''<h2>依頼の前に決めておくこと</h2>
+<ol class="steps"><li>ペットの種類・頭数・年齢、持病やお薬の有無</li><li>お世話してほしい日程と、1日の訪問回数（猫は1日1回、犬は1日2回が多い）</li><li>鍵の受け渡し方法（事前の打ち合わせで手渡し、など）</li><li>緊急時の連絡先と、かかりつけの動物病院</li></ol>
+<h2>料金の目安</h2>
+<div class="tbl"><table><tr><th>内容</th><th>目安</th></tr>
+<tr><td>1回の訪問（30〜60分）</td><td>約3,000〜5,000円＋交通費</td></tr>
+<tr><td>2頭目以降</td><td>1頭あたり約500〜1,500円の追加</td></tr>
+<tr><td>事前の打ち合わせ（顔合わせ）</td><td>無料〜数千円（シッターによる）</td></tr>
+<tr><td>年末年始・お盆など</td><td>割増になることが多い</td></tr></table></div>
+<p class="note">※料金はシッターごとに決まっています。ご紹介の際に、各シッターの料金をお伝えします。くわしくは<a href="/guide/price/">ペットシッターの料金相場</a>をご覧ください。</p>
+'''
+
+def area_faq(ward):
+    return f'''<h2>よくあるご質問</h2>
+<details><summary>{ward}に住んでいるシッターを紹介してもらえますか？</summary><p>{ward}や近くの区で活動しているシッターを優先してご紹介します。ご依頼の時期に対応できるシッターがいない場合は、正直にその旨をお伝えします。</p></details>
+<details><summary>シッターが動物取扱業の登録をしているか、どう確認していますか？</summary><p>登録の際に、登録番号・登録した自治体・有効期限と、登録証の写しを確認しています。ご紹介のときに登録番号もお伝えします。東京23区で活動するシッターの多くは、東京都に登録しています。</p></details>
+<details><summary>急ぎの依頼でも大丈夫ですか？</summary><p>ご相談いただけますが、初めての方は事前の打ち合わせ（顔合わせ）が必要なため、旅行などの予定が決まったら早めのご依頼がおすすめです。年末年始・ゴールデンウィーク・お盆は予約が埋まりやすくなります。</p></details>
+'''
+
+AREAS = {}
+AREAS['setagaya'] = dict(
+ title='世田谷区のペットシッター｜料金の目安・選び方・紹介（無料）',
+ desc='世田谷区でペットシッターを探す方へ。犬・猫のお留守番や定期のお散歩、老犬老猫のケアに対応できる、動物取扱業の登録を確認済みのシッターを無料でご紹介します。料金の目安や頼み方もまとめました。',
+ h1='世田谷区でペットシッターを探す方へ',
+ body='''<div class="summary"><b>この記事の要点：</b>世田谷区は23区の中でも住宅地が広く、犬・猫と暮らすご家庭の多い区です。旅行や帰省のお留守番だけでなく、共働きのご家庭の「平日の定期のお散歩」や、シニア犬・シニア猫のお世話の相談も増えています。シッターは、動物取扱業の登録番号と、事前の打ち合わせで決めることを確認してから選びましょう。</div>
+<h2>世田谷区のエリアごとの特徴</h2>
+<div class="tbl"><table><tr><th>エリア</th><th>主な駅</th><th>ご依頼で多い内容</th></tr>
+<tr><td>三軒茶屋・下北沢・池尻</td><td>田園都市線・小田急線・京王井の頭線</td><td>マンションで暮らす猫のお留守番、小型犬のお散歩</td></tr>
+<tr><td>二子玉川・用賀・桜新町</td><td>田園都市線・大井町線</td><td>戸建てでの中・大型犬のお散歩、旅行時のお留守番</td></tr>
+<tr><td>成城・千歳船橋・経堂</td><td>小田急線</td><td>シニア犬の定期のお世話、長めの帰省のお留守番</td></tr>
+<tr><td>烏山・千歳烏山・芦花公園</td><td>京王線</td><td>猫の多頭飼いのお留守番</td></tr>
+<tr><td>駒沢・深沢・等々力</td><td>田園都市線・大井町線</td><td>公園でのお散歩を含む定期の訪問</td></tr></table></div>
+<p>世田谷区は駒沢オリンピック公園や砧公園など、大きな公園が多い区です。いつものお散歩コースがある場合は、打ち合わせでシッターに伝えておくと、ペットも落ち着いて過ごせます。</p>
+'''+COMMON_AREA+'''<h2>世田谷区の飼い主さま向けの手続き</h2>
+<p>犬の登録や狂犬病予防注射の手続きは、世田谷区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
+''')
+
+AREAS['meguro'] = dict(
+ title='目黒区のペットシッター｜料金の目安・選び方・紹介（無料）',
+ desc='目黒区でペットシッターを探す方へ。犬・猫のお留守番、平日の定期のお散歩、老犬老猫のケアに対応できる、動物取扱業の登録を確認済みのシッターを無料でご紹介します。',
+ h1='目黒区でペットシッターを探す方へ',
+ body='''<div class="summary"><b>この記事の要点：</b>目黒区はマンションで犬・猫と暮らすご家庭が多く、「ペットホテルより自宅で留守番させたい」というご相談が多い地域です。小型犬・猫のお留守番、出張時の長めのお世話、シニア期のケアまで、条件に合うシッターをご紹介します。</div>
+<h2>目黒区のエリアごとの特徴</h2>
+<div class="tbl"><table><tr><th>エリア</th><th>主な駅</th><th>ご依頼で多い内容</th></tr>
+<tr><td>中目黒・祐天寺・学芸大学</td><td>東急東横線</td><td>マンションでの猫・小型犬のお留守番</td></tr>
+<tr><td>自由が丘・都立大学</td><td>東急東横線・大井町線</td><td>小型犬の定期のお散歩</td></tr>
+<tr><td>目黒・不動前・西小山</td><td>JR山手線・東急目黒線</td><td>出張時の長めのお世話</td></tr>
+<tr><td>駒場・大岡山周辺</td><td>京王井の頭線・東急目黒線</td><td>シニア犬・シニア猫のケア</td></tr></table></div>
+<p>目黒川沿いや林試の森公園など、お散歩コースが決まっているワンちゃんも多い地域です。お散歩のルートや、苦手なもの（自転車・ほかの犬など）は打ち合わせで共有しましょう。</p>
+'''+COMMON_AREA+'''<h2>目黒区の飼い主さま向けの手続き</h2>
+<p>犬の登録や狂犬病予防注射の手続きは、目黒区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
+''')
+
+AREAS['edogawa'] = dict(
+ title='江戸川区のペットシッター｜料金の目安・選び方・紹介（無料）',
+ desc='江戸川区でペットシッターを探す方へ。犬・猫のお留守番、定期のお散歩、老犬老猫のケアに対応できる、動物取扱業の登録を確認済みのシッターを無料でご紹介します。',
+ h1='江戸川区でペットシッターを探す方へ',
+ body='''<div class="summary"><b>この記事の要点：</b>江戸川区は戸建て・マンションともにファミリー層が多く、帰省や旅行のときのお留守番、中型犬のお散歩、多頭飼いのご相談が多い地域です。訪問の距離で交通費が変わるため、近くで活動するシッターを選ぶと料金を抑えやすくなります。</div>
+<h2>江戸川区のエリアごとの特徴</h2>
+<div class="tbl"><table><tr><th>エリア</th><th>主な駅</th><th>ご依頼で多い内容</th></tr>
+<tr><td>葛西・西葛西・南葛西</td><td>東京メトロ東西線</td><td>共働き家庭の平日の定期のお散歩</td></tr>
+<tr><td>小岩・北小岩・南小岩</td><td>JR総武線</td><td>猫のお留守番、帰省時のお世話</td></tr>
+<tr><td>一之江・瑞江・船堀</td><td>都営新宿線</td><td>多頭飼いのお留守番</td></tr>
+<tr><td>篠崎・鹿骨</td><td>都営新宿線</td><td>戸建てでの中・大型犬のお散歩</td></tr>
+<tr><td>平井・小松川</td><td>JR総武線</td><td>シニア犬・シニア猫のケア</td></tr></table></div>
+<p>葛西臨海公園や篠崎公園など、広い公園が多いのも江戸川区の特徴です。お散歩の時間や距離の希望は、打ち合わせで決めておきましょう。</p>
+'''+COMMON_AREA+'''<h2>江戸川区の飼い主さま向けの手続き</h2>
+<p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
+''')
+
+# ---------- 記事 ----------
+ARTICLES = []
+def art(slug,title,desc,body):
+    ARTICLES.append((slug,title,desc,body))
+
+art('price','ペットシッターの料金相場はいくら？1回の料金・追加料金・安く頼むコツ',
+ 'ペットシッターの料金の目安を、1回の訪問料金・頭数の追加・交通費・繁忙期の割増に分けて整理しました。ペットホテルとの比べ方や、料金を抑えるコツも紹介します。',
+ '''<div class="summary"><b>結論：</b>ペットシッターの料金は、1回（30〜60分）でおよそ3,000〜5,000円に交通費を足した金額が目安です。比べるときは「1回の料金」だけでなく、頭数の追加、交通費、打ち合わせ料、繁忙期の割増まで含めた<b>合計</b>で比べましょう。</div>
+<h2>料金の内訳と目安</h2>
+<div class="tbl"><table><tr><th>項目</th><th>目安</th><th>ポイント</th></tr>
+<tr><td>基本料金（30〜60分）</td><td>約3,000〜5,000円</td><td>時間が長いほど高くなる</td></tr>
+<tr><td>2頭目以降</td><td>約500〜1,500円/頭</td><td>猫の多頭飼いは割安なことが多い</td></tr>
+<tr><td>交通費</td><td>実費 or 距離で定額</td><td>近くのシッターほど安い</td></tr>
+<tr><td>事前の打ち合わせ</td><td>無料〜数千円</td><td>初回のみが一般的</td></tr>
+<tr><td>鍵の預かり</td><td>無料〜数千円</td><td>定期の依頼で鍵を預ける場合</td></tr>
+<tr><td>繁忙期の割増</td><td>1回あたり数百〜数千円</td><td>年末年始・GW・お盆</td></tr></table></div>
+<p class="note">※一般的な目安です。実際の料金はシッターごとに違います。</p>
+<h2>3泊4日の旅行のときの例</h2>
+<p>猫1匹で、1日1回の訪問を4日間頼む場合、基本料金4,000円×4回＋交通費で、合計はおよそ1.8〜2.2万円になります。犬で1日2回の訪問が必要な場合は、その倍が目安です。</p>
+<h2>ペットホテルとの比べ方</h2>
+<p>ペットホテルは1泊あたりの料金で、送り迎えは飼い主さまが行います。ペットシッターは自宅に来てもらうため、送り迎えがなく、ペットが慣れた環境で過ごせます。多頭飼いや、環境の変化が苦手な猫・シニアの子は、シッターのほうが合計の負担が小さくなることがあります。</p>
+<h2>料金を抑えるコツ</h2>
+<ul><li>近くで活動するシッターを選び、交通費を抑える</li><li>繁忙期を避けるか、早めに予約する</li><li>定期の依頼にして、毎回の打ち合わせ料をなくす</li><li>猫は、体調に問題がなければ1日1回の訪問にする</li></ul>
+''')
+
+art('registration','ペットシッターの「動物取扱業の登録番号」とは？安心なシッターの見分け方',
+ 'ペットシッターは、動物愛護管理法にもとづく第一種動物取扱業（保管）の登録が必要です。登録番号の確認のしかた、標識に書かれていること、安心して頼めるシッターの見分け方を解説します。',
+ '''<div class="summary"><b>結論：</b>お金をもらってペットのお世話をするペットシッターは、動物を預からない訪問型でも、<b>第一種動物取扱業（保管）</b>の登録が必要です。依頼する前に、登録番号・登録した自治体・有効期限を必ず確認しましょう。</div>
+<h2>第一種動物取扱業とは</h2>
+<p>動物の販売・保管・貸出し・訓練・展示などを、事業として行う人や会社は、動物愛護管理法にもとづいて、事業所のある都道府県など（政令指定都市・中核市を含む）の登録を受ける必要があります。ペットシッターは「保管」にあたり、動物や施設を持っていない場合も登録の対象です。</p>
+<h2>登録している事業者が守ること</h2>
+<ul><li>登録番号などを書いた<b>標識</b>を、事業所やウェブサイトなどに掲示する</li><li>事業所ごとに<b>動物取扱責任者</b>を置く</li><li>登録は<b>5年ごと</b>に更新する</li></ul>
+<h2>確認したい項目</h2>
+<div class="tbl"><table><tr><th>項目</th><th>見るポイント</th></tr>
+<tr><td>登録番号</td><td>標識やウェブサイトに書かれているか</td></tr>
+<tr><td>登録した自治体</td><td>東京23区で活動するシッターは、多くが東京都の登録</td></tr>
+<tr><td>種別</td><td>「保管」が含まれているか</td></tr>
+<tr><td>有効期限</td><td>期限が切れていないか</td></tr>
+<tr><td>動物取扱責任者</td><td>名前が書かれているか</td></tr>
+<tr><td>保険</td><td>万一のけが・物損に備える賠償責任保険に入っているか</td></tr></table></div>
+<h2>{NAME}での確認</h2>
+<p>当サービスでは、シッターの登録を受け付ける際に、登録番号・自治体・種別・有効期限・動物取扱責任者と、登録証の写しを確認しています。有効期限が切れたシッターはご紹介しません。</p>
+<p class="note">出典：環境省「第一種動物取扱業者の規制」 https://www.env.go.jp/nature/dobutsu/aigo/1_law/trader.html</p>
+'''.replace('{NAME}',NAME))
+
+art('cat-rusuban','猫のお留守番は何日まで大丈夫？ペットシッターを頼むべきケースと準備',
+ '猫だけでお留守番させられる日数の目安と、ペットシッターを頼んだほうがよいケース、頼むときの準備をまとめました。旅行や帰省の前にご確認ください。',
+ '''<div class="summary"><b>結論：</b>健康な成猫でも、ごはん・お水・トイレの状態を考えると、猫だけでのお留守番は<b>1泊2日まで</b>を目安にする方が多いです。2泊以上、または子猫・シニア猫・持病のある猫は、ペットシッターに毎日見てもらうと安心です。</div>
+<h2>シッターを頼んだほうがよいケース</h2>
+<ul><li>2泊以上家を空ける</li><li>子猫、シニア猫、持病やお薬のある猫</li><li>多頭飼いで、ごはんの取り合いがある</li><li>夏・冬で、エアコンが止まると危ない時期</li><li>トイレが汚れていると我慢してしまう猫</li></ul>
+<h2>ペットホテルよりシッターが向いている理由</h2>
+<p>猫は環境の変化に敏感で、移動やほかの動物の気配がストレスになることがあります。いつもの家で過ごせるシッターのほうが、落ち着いて過ごせる猫が多いです。</p>
+<h2>頼むときの準備</h2>
+<ol class="steps"><li>ごはん・おやつ・お薬の量と保管場所を書き出す</li><li>トイレの砂とゴミの捨て方を決める</li><li>隠れやすい場所を伝えておく（姿が見えないときの確認のため）</li><li>かかりつけの動物病院と緊急連絡先を伝える</li><li>エアコンの設定と、窓・ドアの開け閉めのルールを決める</li></ol>
+''')
+
+art('senior','老犬・老猫の介護はペットシッターに頼める？できること・できないこと',
+ 'シニア犬・シニア猫のお世話をペットシッターに頼むときに、できること・できないこと、頼み方のポイントをまとめました。仕事や入院でお世話が難しいときの参考にしてください。',
+ '''<div class="summary"><b>結論：</b>食事の介助、トイレのお世話、体位変換、様子の見守りなどは、ペットシッターに頼めることが多いです。注射や点滴などの<b>医療行為は獣医師の仕事</b>なので、シッターには頼めません。お薬は、獣医師の指示がある飲み薬などに限り、シッターと相談して決めましょう。</div>
+<h2>頼めることが多いこと</h2>
+<ul><li>食事・水分補給の介助（ふやかしたフード、流動食など）</li><li>おむつ交換、トイレの補助</li><li>寝たきりの子の体位変換、床ずれの予防</li><li>短いお散歩、歩行の補助</li><li>獣医師の指示がある飲み薬の投与（シッターによる）</li><li>様子の記録と、飼い主さまへの報告</li></ul>
+<h2>頼めないこと</h2>
+<ul><li>注射・点滴・皮下輸液などの医療行為</li><li>診断や、お薬の量の判断</li></ul>
+<h2>頼み方のポイント</h2>
+<ol class="steps"><li>かかりつけの獣医師に、お世話の内容と注意点を確認しておく</li><li>シニア期のお世話の経験があるシッターを選ぶ</li><li>急に具合が悪くなったときの連絡の順番と、病院に連れて行くかどうかを決めておく</li><li>同じシッターに定期的に来てもらい、普段の様子を知ってもらう</li></ol>
+''')
+
+art('first-meeting','ペットシッターの事前打ち合わせ（顔合わせ）で確認すること｜鍵の預け方も',
+ 'ペットシッターに初めて頼むときの事前打ち合わせで確認すること、鍵の預け方・返し方、当日の報告のもらい方をチェックリストにまとめました。',
+ '''<div class="summary"><b>結論：</b>初めてのシッターには、お世話の前に必ず<b>ご自宅で打ち合わせ</b>をしてもらいましょう。ペットとの相性を見るだけでなく、お世話の手順・鍵・緊急時の対応を決めておくことで、当日のトラブルを防げます。</div>
+<h2>打ち合わせで確認すること</h2>
+<ul><li>ごはん・おやつ・お薬の量と時間</li><li>トイレの片付け方、ゴミの出し方</li><li>お散歩のコース・時間、苦手なもの</li><li>エアコン・照明・カーテンの扱い</li><li>入ってはいけない部屋</li><li>かかりつけの動物病院、緊急連絡先</li><li>報告のしかた（写真・動画・メッセージ）</li><li>キャンセルの規定と、料金の支払い方法</li></ul>
+<h2>鍵の預け方</h2>
+<ul><li>打ち合わせのときに手渡しし、<b>預かり証</b>をもらう</li><li>返してもらう方法（最終日にポストへ、など）を決める</li><li>定期の依頼で鍵を預けたままにする場合は、保管方法を確認する</li></ul>
+<h2>契約の前に確認すること</h2>
+<p>第一種動物取扱業（保管）の登録番号、賠償責任保険の加入、料金とキャンセル規定を、書面かメッセージで確認しておきましょう。</p>
+''')
+
+art('hotel-vs-sitter','ペットシッターとペットホテルの違い｜どっちがいい？選び方の目安',
+ 'ペットシッターとペットホテルの違いを、料金・ペットの負担・送り迎え・向いているケースで比べました。旅行や出張の前に、どちらを選ぶか迷っている方向けです。',
+ '''<div class="summary"><b>結論：</b>猫、シニアの子、多頭飼い、環境の変化が苦手な子は<b>ペットシッター</b>、人や動物に慣れていて、長い時間そばに人がいてほしい子は<b>ペットホテル</b>が向いていることが多いです。</div>
+<div class="tbl"><table><tr><th></th><th>ペットシッター</th><th>ペットホテル</th></tr>
+<tr><th>過ごす場所</th><td>いつもの自宅</td><td>ホテルの部屋・ケージ</td></tr>
+<tr><th>送り迎え</th><td>不要</td><td>飼い主さまが行う</td></tr>
+<tr><th>人がいる時間</th><td>訪問の30〜60分</td><td>営業時間中はスタッフがいる</td></tr>
+<tr><th>多頭飼い</th><td>割安になりやすい</td><td>頭数分かかる</td></tr>
+<tr><th>向いている子</th><td>猫、シニア、多頭、環境変化が苦手な子</td><td>人なつこい犬、長時間の見守りが必要な子</td></tr></table></div>
+<h2>迷ったときの考え方</h2>
+<ul><li>移動や知らない場所でストレスを感じやすい → シッター</li><li>1日に何度も様子を見る必要がある → ホテルか、シッターに1日2〜3回訪問してもらう</li><li>鍵を他人に預けたくない → ホテル</li></ul>
+''')
+
+# ---------- 共通部品 ----------
+def sd_org():
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
+
+FAQ = [
+ ('飼い主の利用料はかかりますか？','かかりません。シッターの紹介は無料です。お世話の料金は、各シッターに直接お支払いいただきます。'),
+ ('どんなシッターを紹介してもらえますか？','第一種動物取扱業（保管）の登録を確認したシッターだけをご紹介します。登録番号・有効期限・登録証の写しと、賠償責任保険の加入状況を確認しています。'),
+ ('どの地域に対応していますか？','東京23区から始めています。周辺の市区も、対応できるシッターがいればご紹介します。'),
+ ('犬・猫以外でも頼めますか？','うさぎ・小鳥・ハムスターなどの小動物も、対応できるシッターがいればご紹介します。ご依頼のときにお知らせください。'),
+ ('契約は誰と結びますか？','お世話の契約・料金のお支払いは、飼い主さまとシッターの間で直接行います。当サービスは紹介と日程の調整のお手伝いをします。'),
+]
+def sd_faq():
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},ensure_ascii=False)+'</script>\n'
+
+def area_grid():
+    out=[]
+    for s,name in WARDS:
+        if s in AREAS: out.append(f'<a class="area pub" href="/area/{s}/">{name}<small>くわしく見る</small></a>')
+        else: out.append(f'<a class="area" href="/request.html?area={name}">{name}<small>依頼を受付中</small></a>')
+    return '<div class="grid areas">'+''.join(out)+'</div>'
+
+def guide_cards():
+    return '<div class="grid">'+''.join(f'<a class="card" href="/guide/{s}/"><h3>{t.split("｜")[0].split("？")[0]}</h3><p>{d[:60]}…</p></a>' for s,t,d,_ in ARTICLES)+'</div>'
+
+# ---------- トップ ----------
+top = head(f'{NAME}｜東京23区のペットシッター紹介（登録確認済み・飼い主は無料）',
+ '東京23区で、犬・猫のお留守番や定期のお散歩、老犬老猫のケアを頼めるペットシッターを無料でご紹介します。動物取扱業の登録番号と保険を確認したシッターだけ。ペットシッターの登録も受付中です。','/',sd_org()+sd_faq())+f'''
+<div class="hero"><div class="wrap">
+<span class="badge">東京23区 ／ 飼い主さまは無料</span>
+<h1>旅行も、お仕事の日も。<br>おうちに来てくれるペットシッターを探そう</h1>
+<p>動物取扱業の登録を確認したペットシッターを、地域・ペット・日程に合わせてご紹介します。お世話の契約はシッターと直接。紹介料はかかりません。</p>
+<ul><li>登録番号を確認済み</li><li>保険の加入を確認</li><li>事前に顔合わせ</li></ul>
+<div class="doors">
+<a class="door" href="/request.html"><b>飼い主さま：シッターを探す →</b><span>地域・日程・ペットの情報を入力（約2分・無料）</span></a>
+<a class="door s" href="/sitter/"><b>シッターの方：登録する →</b><span>登録無料。成約したときだけ手数料</span></a>
+</div></div></div>
+
+<section class="white" id="menu"><div class="wrap"><h2>こんなときに頼めます</h2><p class="lead">一度きりのお留守番から、毎週の定期のお世話まで。</p>
+<div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in MENUS)}</div></div></section>
+
+<section id="flow"><div class="wrap"><h2>ご利用の流れ（飼い主さま）</h2><p class="lead">ご依頼から最短で数日。初めての方も、打ち合わせをしてから決められます。</p>
+<ol class="steps"><li><b>依頼フォームに入力</b>：地域・ペットの種類・日程・内容を書いて送信（無料）</li><li><b>シッターのご紹介</b>：{REPLY}に、条件に合うシッターをメールでご紹介（料金・登録番号・経験）</li><li><b>事前の打ち合わせ</b>：ご自宅でシッターと顔合わせ。お世話の手順と鍵の受け渡しを決めます</li><li><b>シッターと直接契約</b>：料金はシッターに直接お支払い。お世話の様子は写真などで報告</li></ol>
+{DISCLOSE}</div></section>
+
+<section class="white" id="safe"><div class="wrap"><h2>安心して頼めるしくみ</h2>
+<div class="grid">
+<div class="card"><h3>登録番号を確認</h3><p>第一種動物取扱業（保管）の登録番号・有効期限・登録証の写しを確認したシッターだけをご紹介します。</p></div>
+<div class="card"><h3>保険の加入を確認</h3><p>お世話中のけがや物損に備える賠償責任保険の加入を確認しています。</p></div>
+<div class="card"><h3>必ず事前に顔合わせ</h3><p>初めてのシッターとは、お世話の前にご自宅で打ち合わせ。相性が合わなければお断りできます。</p></div>
+<div class="card"><h3>同じ人に続けて頼める</h3><p>気に入ったシッターには、定期のお世話や次の旅行も続けてお願いできます。</p></div>
+</div></div></section>
+
+<section id="areas"><div class="wrap"><h2>区からペットシッターを探す</h2><p class="lead">東京23区すべてで依頼を受け付けています。</p>{area_grid()}</div></section>
+
+<section class="white"><div class="wrap"><h2>ペットシッターの選び方ガイド</h2><p class="lead">料金の相場、登録番号の見方、猫のお留守番、シニア期のお世話など。</p>{guide_cards()}</div></section>
+
+<section><div class="wrap"><h2>よくあるご質問</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}{CTA}</div></section>
+'''+FOOT
+w('/index.html', top)
+
+# ---------- 区ページ ----------
+for s,name in WARDS:
+    if s not in AREAS: continue
+    a = AREAS[s]; path=f'/area/{s}/'
+    cb, cld = crumb([('トップ','/'),('区から探す','/#areas'),(f'{name}のペットシッター',None)])
+    others = ''.join(f'<a href="/area/{o}/">{n}</a>　' for o,n in WARDS if o in AREAS and o!=s)
+    w(path, head(a['title'],a['desc'],path,cld+sd_org())+f'''<div class="page-head"><div class="wrap">{cb}<h1>{a['h1']}</h1><p class="meta">更新日：{TODAY}</p></div></div>
+<section><div class="wrap article">{a['body']}{area_faq(name)}{DISCLOSE}
+<div class="cta-box"><b>{name}のペットシッターを探す</b><p>地域・ペット・日程を書くだけで、条件に合うシッターをご紹介します（無料）。</p><a class="btn" href="/request.html?area={name}">{name}で探す</a></div>
+<p class="note">ほかの区：{others}<a href="/#areas">23区の一覧</a></p></div></section>'''+FOOT)
+
+# ---------- 記事 ----------
+for s,t,d,body in ARTICLES:
+    path=f'/guide/{s}/'
+    cb, cld = crumb([('トップ','/'),('ガイド','/guide/'),(t.split('｜')[0],None)])
+    ald = '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"datePublished":TODAY,"dateModified":TODAY,"author":{"@type":"Organization","name":NAME},"publisher":{"@type":"Organization","name":NAME},"mainEntityOfPage":DOM+path},ensure_ascii=False)+'</script>\n'
+    rel = ''.join(f'<li><a href="/guide/{o}/">{ot.split("｜")[0]}</a></li>' for o,ot,_,_ in ARTICLES if o!=s)
+    w(path, head(t,d,path,cld+ald,'article')+f'''<div class="page-head"><div class="wrap">{cb}<h1>{t}</h1><p class="meta">更新日：{TODAY}　監修：{NAME}編集部</p></div></div>
+<section><div class="wrap article">{body}{CTA}<h2>ほかのガイド</h2><ul>{rel}</ul></div></section>'''+FOOT)
+
+cb, cld = crumb([('トップ','/'),('ガイド',None)])
+w('/guide/', head(f'ペットシッターの選び方ガイド｜{NAME}','ペットシッターを初めて頼む飼い主さま向けに、料金の相場、登録番号の見方、猫のお留守番、シニア期のお世話、事前の打ち合わせのポイントをまとめました。','/guide/',cld)+
+ f'<div class="page-head"><div class="wrap">{cb}<h1>ペットシッターの選び方ガイド</h1></div></div><section><div class="wrap">{guide_cards()}{CTA}</div></section>'+FOOT)
+
+# ---------- 依頼フォーム（飼い主） ----------
+ward_opts = ''.join(f'<option>{n}</option>' for _,n in WARDS)+'<option>23区以外の東京都</option><option>神奈川県</option><option>埼玉県</option><option>千葉県</option>'
+def form_js(kind, done):
+    return f'''<script>
+const p=new URLSearchParams(location.search);const a=p.get('area');if(a){{const s=document.querySelector('[name=area]');if(s)s.value=a;}}
+document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('msg');
+const d=Object.fromEntries(new FormData(f));d.kind='{kind}';d.pets=[...f.querySelectorAll('[name=pets]:checked')].map(x=>x.value).join('、');d.menus=[...f.querySelectorAll('[name=menus]:checked')].map(x=>x.value).join('、');
+b.disabled=true;b.textContent='送信中…';
+try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
+if(j.ok){{f.style.display='none';m.innerHTML='{done}';}}else{{m.textContent=j.error||'送信できませんでした。';b.disabled=false;b.textContent='送信する';}}}}
+catch(_){{m.textContent='送信できませんでした。時間をおいて再度お試しください。';b.disabled=false;b.textContent='送信する';}}}});
+</script>'''
+PETS = ['犬（小型）','犬（中型）','犬（大型）','猫','うさぎ・小動物','鳥','その他']
+MENU_OPTS = ['旅行・帰省のお留守番','定期の訪問（お散歩・お世話）','入院・出張のときの長めのお世話','老犬・老猫のケア']
+pets_chk = ''.join(f'<label><input type="checkbox" name="pets" value="{x}">{x}</label>' for x in PETS)
+menus_chk = ''.join(f'<label><input type="checkbox" name="menus" value="{x}">{x}</label>' for x in MENU_OPTS)
+
+cb, cld = crumb([('トップ','/'),('シッターを探す',None)])
+w('/request.html', head(f'ペットシッターを探す（無料の依頼フォーム）｜{NAME}',f'ペットシッターの依頼フォームです。地域・ペットの種類・日程・お世話の内容をお知らせください。{REPLY}に条件に合うシッターをメールでご紹介します。','/request.html',cld+'<style>.fixed-cta{display:none!important}</style>')+f'''
+<div class="page-head"><div class="wrap">{cb}<h1>ペットシッターを探す（無料）</h1><p class="meta">入力は約2分。{REPLY}にメールでご返信します。ご住所や鍵のことは、シッターが決まってからで大丈夫です。</p></div></div>
+<section><div class="wrap" style="max-width:760px">
+<form id="f">
+<label>お名前<span class="req">必須</span></label><input name="name" required maxlength="60" autocomplete="name">
+<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" required maxlength="120" autocomplete="email">
+<label>お住まいの地域<span class="req">必須</span></label><select name="area" required><option value="">選んでください</option>{ward_opts}</select>
+<label>町名・最寄り駅<span class="opt">任意</span></label><input name="town" maxlength="80" placeholder="例：三軒茶屋駅の近く">
+<label>ペットの種類<span class="req">必須</span></label><div class="chk">{pets_chk}</div>
+<label>頭数・年齢・性格・持病など<span class="opt">任意</span></label><input name="petinfo" maxlength="200" placeholder="例：猫2匹（3歳・12歳）、12歳の子は腎臓の薬あり">
+<label>頼みたい内容<span class="req">必須</span></label><div class="chk">{menus_chk}</div>
+<label>日程・頻度<span class="req">必須</span></label><input name="when" required maxlength="120" placeholder="例：12/28〜1/3、1日1回／毎週火・木の夕方">
+<label>ご予算の目安<span class="opt">任意</span></label><select name="budget"><option value="">選んでください</option><option>1回3,000円以内</option><option>1回3,000〜5,000円</option><option>1回5,000円以上でもよい</option><option>わからない・相談したい</option></select>
+<label>そのほかのご要望<span class="opt">任意</span></label><textarea name="body" rows="5" maxlength="3000" placeholder="例：女性のシッターを希望／お散歩は30分くらい／写真で報告がほしい"></textarea>
+<input name="website" style="display:none" tabindex="-1" autocomplete="off">
+<div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/terms.html" target="_blank">利用規約</a>と<a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意し、ご依頼内容をシッターの紹介のためにシッターへ伝えることに同意します。</label></div>
+<p style="margin-top:24px"><button class="btn" type="submit">送信する</button></p>
+</form><p id="msg"></p>{DISCLOSE}</div></section>
+'''+form_js('owner','<div class="cta-box"><b>ご依頼を受け付けました。</b><p>'+REPLY+'に、ご入力のメールアドレスへご連絡します。届かない場合は迷惑メールフォルダもご確認ください。</p></div>')+FOOT)
+
+# ---------- シッターの方へ ----------
+cb, cld = crumb([('トップ','/'),('ペットシッターの方へ',None)])
+w('/sitter/', head(f'ペットシッターの登録（無料）｜東京23区の依頼をご紹介｜{NAME}',f'東京23区で活動するペットシッターの方へ。登録は無料で、飼い主さまとの契約が決まったときだけ手数料をいただきます。第一種動物取扱業（保管）の登録がある方が対象です。','/sitter/',cld)+f'''
+<div class="page-head"><div class="wrap">{cb}<h1>ペットシッターの方へ：登録して、近くの依頼を受けませんか</h1><p class="meta">登録無料 ／ 成約したときだけ手数料 ／ 東京23区</p></div></div>
+<section><div class="wrap article">
+<div class="summary"><b>こんな方に：</b>個人で開業しているペットシッターの方、空いている曜日を埋めたい方、定期のお客さまを増やしたい方。集客は{NAME}が行い、ご自身の料金・やり方のまま、飼い主さまと直接契約していただけます。</div>
+<h2>登録の条件</h2>
+<ul><li><b>第一種動物取扱業（保管）の登録</b>があること（有効期限内）</li><li>お世話中の事故に備える<b>賠償責任保険</b>に加入していること</li><li>動物愛護管理法にもとづく<b>標識の掲示・契約前の説明</b>などのルールを守っていること</li><li>初めての飼い主さまとは、お世話の前に<b>事前の打ち合わせ</b>を行うこと</li></ul>
+<h2>しくみと手数料</h2>
+<div class="tbl"><table><tr><th>登録料・月額</th><td>無料</td></tr>
+<tr><th>手数料</th><td>ご紹介した飼い主さまとの契約が決まった場合、その飼い主さまからのお世話の料金（税抜・交通費を除く）の<b>{FEE}</b>。定期のお世話で続いた場合も、同じ飼い主さまについては<b>最初の12か月分</b>まで</td></tr>
+<tr><th>支払い</th><td>月末締め、翌月にご請求（銀行振込）</td></tr>
+<tr><th>料金の決め方</th><td>シッターご自身で決めてください。飼い主さまへのご紹介のときにお伝えします</td></tr>
+<tr><th>契約</th><td>飼い主さまとシッターの直接契約。当サービスは紹介と日程調整のお手伝いをします</td></tr></table></div>
+<h2>登録の流れ</h2>
+<ol class="steps g"><li><b>登録フォームを送信</b>：登録番号・自治体・有効期限・活動エリアなどを入力</li><li><b>書類の確認</b>：ご返信のメールに、登録証と保険証券の写しを添付してください</li><li><b>確認が終わったら登録完了</b>：活動エリアの依頼が来たら、メールでお知らせします</li><li><b>受けるかどうかはご自身で判断</b>：日程・内容が合う依頼だけ受けてください</li></ol>
+<h2>よくあるご質問</h2>
+<details><summary>ほかのマッチングサイトや自分のお客さまと並行できますか？</summary><p>はい、並行して問題ありません。ご自身のお客さまには手数料はかかりません。</p></details>
+<details><summary>依頼は必ず受けないといけませんか？</summary><p>いいえ。日程や内容が合わない依頼はお断りいただけます。</p></details>
+<details><summary>23区以外で活動していても登録できますか？</summary><p>はい。23区の近くで活動している方はご登録いただけます。依頼の地域が合えばご紹介します。</p></details>
+<div class="cta-box"><b>ペットシッターとして登録する（無料）</b><p>入力は約3分。{REPLY}に確認のメールをお送りします。</p><a class="btn g" href="/sitter-entry.html">登録フォームへ</a></div>
+</div></section>'''+FOOT)
+
+cb, cld = crumb([('トップ','/'),('ペットシッターの方へ','/sitter/'),('登録フォーム',None)])
+w('/sitter-entry.html', head(f'ペットシッター登録フォーム｜{NAME}','ペットシッターの登録フォームです。第一種動物取扱業（保管）の登録番号・有効期限・活動エリアなどをご入力ください。','/sitter-entry.html',cld+'<style>.fixed-cta{display:none!important}</style>')+f'''
+<div class="page-head"><div class="wrap">{cb}<h1>ペットシッター登録フォーム（無料）</h1><p class="meta">送信後、{REPLY}に確認のメールをお送りします。登録証・保険証券の写しは、そのメールへのご返信で添付してください。</p></div></div>
+<section><div class="wrap" style="max-width:760px">
+<form id="f">
+<label>お名前（屋号があれば併記）<span class="req">必須</span></label><input name="name" required maxlength="80">
+<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" required maxlength="120">
+<label>第一種動物取扱業の登録番号<span class="req">必須</span></label><input name="regno" required maxlength="60" placeholder="例：東京都 動愛第○○○○号">
+<label>登録した自治体<span class="req">必須</span></label><input name="regpref" required maxlength="40" placeholder="例：東京都">
+<label>種別<span class="req">必須</span></label><div class="chk"><label><input type="checkbox" name="hokan" value="1" required>「保管」を含む</label></div>
+<label>登録の有効期限<span class="req">必須</span></label><input name="regexp" type="date" required>
+<label>動物取扱責任者のお名前<span class="req">必須</span></label><input name="manager" required maxlength="60">
+<label>賠償責任保険<span class="req">必須</span></label><select name="insurance" required><option value="">選んでください</option><option>加入している</option><option>加入していない（登録までに加入予定）</option></select>
+<label>活動エリア（区・市）<span class="req">必須</span></label><input name="area" required maxlength="200" placeholder="例：世田谷区、目黒区、渋谷区">
+<label>対応できる動物<span class="req">必須</span></label><div class="chk">{pets_chk}</div>
+<label>対応できる内容<span class="req">必須</span></label><div class="chk">{menus_chk}</div>
+<label>料金の目安<span class="req">必須</span></label><input name="price" required maxlength="200" placeholder="例：猫1回40分 3,500円＋交通費、2匹目+500円">
+<label>経験・資格・自己紹介<span class="opt">任意</span></label><textarea name="body" rows="5" maxlength="3000" placeholder="例：シッター歴5年。愛玩動物飼養管理士。シニア猫の投薬に対応できます。"></textarea>
+<label>ウェブサイト・SNS<span class="opt">任意</span></label><input name="url" maxlength="200">
+<input name="website" style="display:none" tabindex="-1" autocomplete="off">
+<div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/terms.html" target="_blank">利用規約</a>（シッター向けの条件・手数料を含む）と<a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意します。</label></div>
+<p style="margin-top:24px"><button class="btn g" type="submit">送信する</button></p>
+</form><p id="msg"></p></div></section>
+'''+form_js('sitter','<div class="cta-box"><b>登録の申込みを受け付けました。</b><p>'+REPLY+'に確認のメールをお送りします。登録証と保険証券の写しを、そのメールへのご返信で添付してください。</p></div>')+FOOT)
+
+# ---------- 運営者・規約・プライバシー ----------
+w('/about.html', head(f'運営者情報｜{NAME}',f'{NAME}の運営者情報と、紹介のしくみ、手数料についてご説明します。','/about.html',sd_org())+f'''<div class="page-head"><div class="wrap"><h1>運営者情報</h1></div></div>
+<section><div class="wrap article"><div class="tbl"><table>
+<tr><th>サービス名</th><td>{NAME}</td></tr><tr><th>運営者</th><td>田中 賢斗（個人事業）</td></tr><tr><th>所在地</th><td>東京都目黒区</td></tr>
+<tr><th>サービス内容</th><td>飼い主さまと、第一種動物取扱業（保管）の登録を受けたペットシッターの紹介</td></tr>
+<tr><th>対応地域</th><td>東京23区を中心とした首都圏</td></tr><tr><th>お問い合わせ</th><td><a href="/request.html">依頼フォーム</a> ／ <a href="/sitter-entry.html">シッター登録フォーム</a>（{REPLY}にメールでご返信）</td></tr></table></div>
+<h2>当サービスの役割</h2><p>当サービスは、飼い主さまとペットシッターをおつなぎする紹介サービスです。動物をお預かりすることはなく、お世話は登録を受けたシッターが行います。お世話の契約・料金のお支払いは、飼い主さまとシッターの間で直接行われます。</p>
+{DISCLOSE}</div></section>'''+FOOT)
+
+w('/terms.html', head(f'利用規約｜{NAME}',f'{NAME}の利用規約です。飼い主さま・ペットシッターの方それぞれの条件、手数料、責任の範囲を定めています。','/terms.html')+f'''<div class="page-head"><div class="wrap"><h1>利用規約</h1><p class="meta">制定日：{TODAY}</p></div></div>
+<section><div class="wrap article">
+<h2>第1条（本サービス）</h2><p>{NAME}（以下「本サービス」）は、ペットのお世話を依頼したい方（以下「飼い主」）と、第一種動物取扱業（保管）の登録を受けたペットシッター（以下「シッター」）を紹介するサービスです。運営者（以下「当方」）は、動物の保管・お世話を行いません。</p>
+<h2>第2条（契約の当事者）</h2><p>お世話の契約は、飼い主とシッターの間で直接成立します。料金・キャンセル・鍵の取扱い・お世話の内容は、両者の間で決めていただきます。当方は契約の当事者ではありません。</p>
+<h2>第3条（飼い主の利用料）</h2><p>飼い主の本サービスの利用は無料です。</p>
+<h2>第4条（シッターの登録条件）</h2><ol><li>有効な第一種動物取扱業（保管）の登録を受けていること</li><li>賠償責任保険に加入していること</li><li>動物愛護管理法その他の法令（標識の掲示、契約前の説明、動物取扱責任者の選任等）を守ること</li><li>初めての飼い主とは、お世話の前に事前の打ち合わせを行うこと</li><li>登録内容（登録番号・有効期限・保険等）に変更があった場合、すぐに当方へ届け出ること</li></ol>
+<p>当方は、登録時および必要に応じて、登録証・保険証券の写しの提出を求めます。条件を満たさないことがわかった場合、登録を停止します。</p>
+<h2>第5条（シッターの手数料）</h2><ol><li>シッターは、本サービスで紹介を受けた飼い主との間で契約が成立した場合、その飼い主から受け取るお世話の料金（税抜・交通費を除く）の{FEE}を、手数料として当方に支払います。</li><li>同じ飼い主との継続した契約については、最初の契約から12か月の間に受け取った料金を対象とします。</li><li>シッターは毎月末に、紹介を受けた飼い主からの当月の受注内容を当方へ報告し、当方の請求にもとづき翌月末までに支払います。</li><li>本サービスで紹介を受けた飼い主と、紹介から12か月以内に本サービスを通さずに直接契約した場合も、本条の対象となります。</li></ol>
+<h2>第6条（責任の範囲）</h2><p>当方は、シッターの登録の確認に努めますが、お世話の結果、事故、物損、ペットのけが・病気等について、当方の故意または重大な過失による場合を除き責任を負いません。お世話中の事故等は、飼い主とシッターの間で、シッターの加入する保険等により解決していただきます。</p>
+<h2>第7条（禁止事項）</h2><ul><li>虚偽の情報の登録</li><li>法令に違反する行為、動物の虐待や不適切な飼養</li><li>本サービスで知った個人情報を、お世話以外の目的で使うこと</li><li>そのほか、当方が不適切と判断する行為</li></ul>
+<h2>第8条（変更・停止）</h2><p>当方は、本規約や本サービスの内容を変更し、または本サービスを停止することがあります。重要な変更は、本サイトでお知らせします。</p>
+<h2>第9条（準拠法・管轄）</h2><p>本規約は日本法に準拠し、本サービスに関する紛争は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+</div></section>'''+FOOT)
+
+w('/privacy.html', head(f'プライバシーポリシー｜{NAME}',f'{NAME}における個人情報の取り扱いについて。','/privacy.html')+f'''<div class="page-head"><div class="wrap"><h1>プライバシーポリシー</h1></div></div>
+<section><div class="wrap article">
+<h2>1. 取得する情報</h2><p>お名前、メールアドレス、地域、ペットの情報、ご依頼の内容、シッターの方の登録番号・保険・活動内容など、フォームでご入力いただいた情報を取得します。</p>
+<h2>2. 利用目的</h2><ul><li>飼い主さまとシッターの紹介、日程の調整、ご連絡のため</li><li>シッターの登録内容の確認のため</li><li>手数料の請求のため</li><li>サービスの改善のため（個人を特定しない形での集計）</li></ul>
+<h2>3. 第三者への提供</h2><p>飼い主さまのご依頼内容は、ご同意のうえ、紹介のためにシッターへお伝えします。シッターのプロフィール・料金・登録番号は、紹介のために飼い主さまへお伝えします。法令にもとづく場合を除き、ご本人の同意なく、それ以外の第三者へ提供しません。</p>
+<h2>4. 管理</h2><p>取得した情報は、漏えい・紛失がないよう適切に管理し、目的を終えた後は削除します。</p>
+<h2>5. 外部サービス</h2><p>フォームの送信にはメール送信サービス、サイトの運営にはホスティングサービスを利用しています。</p>
+<h2>6. 開示・訂正・削除</h2><p>ご本人からの開示・訂正・利用停止・削除のご依頼には、ご本人確認のうえ対応します。<a href="/request.html">依頼フォーム</a>からご連絡ください。</p>
+<h2>7. 運営者</h2><p>{NAME}　運営者 田中 賢斗（東京都目黒区）</p>
+</div></section>'''+FOOT)
+
+# ---------- css / robots / sitemap ----------
+os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
+open(os.path.join(OUT,'assets','style.css'),'w').write(CSS)
+open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
+urls = ['/','/guide/','/request.html','/sitter/','/sitter-entry.html','/about.html','/terms.html','/privacy.html']+[f'/area/{s}/' for s in AREAS]+[f'/guide/{s}/' for s,*_ in ARTICLES]
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+print('ok', len(urls), 'pages')

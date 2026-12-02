@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ペットシッター登録フォーム｜ペットシッターさがし</title>
+<meta name="description" content="ペットシッターの登録フォームです。第一種動物取扱業（保管）の登録番号・有効期限・活動エリアなどをご入力ください。">
+<link rel="canonical" href="https://petsitter-sagashi.com/sitter-entry.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ペットシッターさがし"><meta property="og:title" content="ペットシッター登録フォーム｜ペットシッターさがし"><meta property="og:description" content="ペットシッターの登録フォームです。第一種動物取扱業（保管）の登録番号・有効期限・活動エリアなどをご入力ください。"><meta property="og:url" content="https://petsitter-sagashi.com/sitter-entry.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://petsitter-sagashi.com/"}, {"@type": "ListItem", "position": 2, "name": "ペットシッターの方へ", "item": "https://petsitter-sagashi.com/sitter/"}, {"@type": "ListItem", "position": 3, "name": "登録フォーム", "item": "https://petsitter-sagashi.com"}]}</script>
+<style>.fixed-cta{display:none!important}</style><link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><div class="wrap"><a class="logo" href="/"><i>🐾</i><span>ペットシッターさがし<small>東京23区のペットシッター紹介</small></span></a>
+<nav><a href="/#areas">区から探す</a><a href="/guide/">ガイド</a><a href="/sitter/">シッターの方へ</a><a href="/about.html">運営者</a><a class="cta" href="/request.html">シッターを探す</a></nav></div></header>
+
+<div class="page-head"><div class="wrap"><div class="crumb"><a href="/">トップ</a> › <a href="/sitter/">ペットシッターの方へ</a> › 登録フォーム</div><h1>ペットシッター登録フォーム（無料）</h1><p class="meta">送信後、1営業日以内に確認のメールをお送りします。登録証・保険証券の写しは、そのメールへのご返信で添付してください。</p></div></div>
+<section><div class="wrap" style="max-width:760px">
+<form id="f">
+<label>お名前（屋号があれば併記）<span class="req">必須</span></label><input name="name" required maxlength="80">
+<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" required maxlength="120">
+<label>第一種動物取扱業の登録番号<span class="req">必須</span></label><input name="regno" required maxlength="60" placeholder="例：東京都 動愛第○○○○号">
+<label>登録した自治体<span class="req">必須</span></label><input name="regpref" required maxlength="40" placeholder="例：東京都">
+<label>種別<span class="req">必須</span></label><div class="chk"><label><input type="checkbox" name="hokan" value="1" required>「保管」を含む</label></div>
+<label>登録の有効期限<span class="req">必須</span></label><input name="regexp" type="date" required>
+<label>動物取扱責任者のお名前<span class="req">必須</span></label><input name="manager" required maxlength="60">
+<label>賠償責任保険<span class="req">必須</span></label><select name="insurance" required><option value="">選んでください</option><option>加入している</option><option>加入していない（登録までに加入予定）</option></select>
+<label>活動エリア（区・市）<span class="req">必須</span></label><input name="area" required maxlength="200" placeholder="例：世田谷区、目黒区、渋谷区">
+<label>対応できる動物<span class="req">必須</span></label><div class="chk"><label><input type="checkbox" name="pets" value="犬（小型）">犬（小型）</label><label><input type="checkbox" name="pets" value="犬（中型）">犬（中型）</label><label><input type="checkbox" name="pets" value="犬（大型）">犬（大型）</label><label><input type="checkbox" name="pets" value="猫">猫</label><label><input type="checkbox" name="pets" value="うさぎ・小動物">うさぎ・小動物</label><label><input type="checkbox" name="pets" value="鳥">鳥</label><label><input type="checkbox" name="pets" value="その他">その他</label></div>
+<label>対応できる内容<span class="req">必須</span></label><div class="chk"><label><input type="checkbox" name="menus" value="旅行・帰省のお留守番">旅行・帰省のお留守番</label><label><input type="checkbox" name="menus" value="定期の訪問（お散歩・お世話）">定期の訪問（お散歩・お世話）</label><label><input type="checkbox" name="menus" value="入院・出張のときの長めのお世話">入院・出張のときの長めのお世話</label><label><input type="checkbox" name="menus" value="老犬・老猫のケア">老犬・老猫のケア</label></div>
+<label>料金の目安<span class="req">必須</span></label><input name="price" required maxlength="200" placeholder="例：猫1回40分 3,500円＋交通費、2匹目+500円">
+<label>経験・資格・自己紹介<span class="opt">任意</span></label><textarea name="body" rows="5" maxlength="3000" placeholder="例：シッター歴5年。愛玩動物飼養管理士。シニア猫の投薬に対応できます。"></textarea>
+<label>ウェブサイト・SNS<span class="opt">任意</span></label><input name="url" maxlength="200">
+<input name="website" style="display:none" tabindex="-1" autocomplete="off">
+<div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/terms.html" target="_blank">利用規約</a>（シッター向けの条件・手数料を含む）と<a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意します。</label></div>
+<p style="margin-top:24px"><button class="btn g" type="submit">送信する</button></p>
+</form><p id="msg"></p></div></section>
+<script>
+const p=new URLSearchParams(location.search);const a=p.get('area');if(a){const s=document.querySelector('[name=area]');if(s)s.value=a;}
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('msg');
+const d=Object.fromEntries(new FormData(f));d.kind='sitter';d.pets=[...f.querySelectorAll('[name=pets]:checked')].map(x=>x.value).join('、');d.menus=[...f.querySelectorAll('[name=menus]:checked')].map(x=>x.value).join('、');
+b.disabled=true;b.textContent='送信中…';
+try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();
+if(j.ok){f.style.display='none';m.innerHTML='<div class="cta-box"><b>登録の申込みを受け付けました。</b><p>1営業日以内に確認のメールをお送りします。登録証と保険証券の写しを、そのメールへのご返信で添付してください。</p></div>';}else{m.textContent=j.error||'送信できませんでした。';b.disabled=false;b.textContent='送信する';}}
+catch(_){m.textContent='送信できませんでした。時間をおいて再度お試しください。';b.disabled=false;b.textContent='送信する';}});
+</script><footer><div class="wrap">
+<p><a href="/">トップ</a><a href="/#areas">区から探す</a><a href="/guide/">ペットシッターの選び方ガイド</a><a href="/sitter/">ペットシッターの方へ（登録）</a><a href="/terms.html">利用規約</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a></p>
+<p>ペットシッターさがしは、飼い主さまと、第一種動物取扱業（保管）の登録を受けたペットシッターをおつなぎする紹介サービスです。お世話の契約は飼い主さまとシッターの間で直接結ばれ、当サービスは動物をお預かりしません。飼い主さまのご利用は無料です。</p>
+<p>© ペットシッターさがし</p></div></footer>
+<div class="fixed-cta"><a class="btn" href="/request.html">シッターを探す（無料）</a><a class="btn g" href="/sitter/">シッター登録</a></div>
+</body></html>
