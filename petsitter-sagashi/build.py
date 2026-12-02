@@ -369,6 +369,7 @@ def form_js(kind, done):
 const p=new URLSearchParams(location.search);const a=p.get('area');if(a){{const s=document.querySelector('[name=area]');if(s)s.value=a;}}
 document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('msg');
 const d=Object.fromEntries(new FormData(f));d.kind='{kind}';d.pets=[...f.querySelectorAll('[name=pets]:checked')].map(x=>x.value).join('、');d.menus=[...f.querySelectorAll('[name=menus]:checked')].map(x=>x.value).join('、');
+const T={{area:'地域',town:'町名・駅',pets:'ペット',petinfo:'ペット詳細',menus:'内容',when:'日程・頻度',budget:'予算',regno:'登録番号',regpref:'登録自治体',hokan:'保管を含む',regexp:'有効期限',manager:'動物取扱責任者',insurance:'保険',price:'料金'}};const ls=[];for(const k of Object.keys(d)){{if(['name','email','body','consent','website','kind'].indexOf(k)>=0||!d[k])continue;ls.push((T[k]||k)+': '+d[k])}}d.type=d.kind==='sitter'?'シッター登録申込（petsitter-sagashi.com）':'飼い主の依頼（petsitter-sagashi.com）';d.company=d.area||'';d.body=['【ペットシッターさがし】'+(d.kind==='sitter'?'シッター登録申込':'新規依頼')].concat(ls,['','--- 内容 ---',d.body||'（記入なし）']).join('\\n');
 b.disabled=true;b.textContent='送信中…';
 try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
 if(j.ok){{f.style.display='none';m.innerHTML='{done}';}}else{{m.textContent=j.error||'送信できませんでした。';b.disabled=false;b.textContent='送信する';}}}}

@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/contact", "destination": "https://www.chusho-dx.com/api/contact" }
+  ]
+}
