@@ -43,6 +43,13 @@ form input,form select,form textarea{width:100%;padding:12px;border:1px solid #d
 form .chk label{display:inline-block;font-weight:400;margin:4px 16px 4px 0}form .chk input{width:auto;margin-right:6px;transform:scale(1.2)}
 footer{background:#33302c;color:#e2dbd3;padding:36px 0 90px;font-size:14px}footer a{color:#e2dbd3;margin-right:16px}
 .disclose{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--sub);margin:18px 0}
+.hero .wrap.two{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero-ph{position:relative}.hero-ph img{width:100%;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.25);display:block;aspect-ratio:4/3;object-fit:cover}
+.hero-ph .sm{position:absolute;width:42%;border:5px solid #fff;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.2);aspect-ratio:1;object-fit:cover}.hero-ph .sm.a{left:-26px;bottom:-26px}.hero-ph .sm.b{right:-14px;top:-22px;width:34%}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
+.banner{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin:0 0 22px;display:block}
+.credit{font-size:12px;color:var(--sub);margin-top:6px}
 .fixed-cta{display:none}
+@media(max-width:860px){.hero .wrap.two{grid-template-columns:1fr}.hero-ph{display:none}}
 @media(max-width:700px){nav{display:none}.logo{font-size:17px}.logo small{display:none}
 .fixed-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px;z-index:20}.fixed-cta .btn{flex:1;padding:12px 6px;font-size:15px;text-align:center}}

@@ -54,7 +54,14 @@ form input,form select,form textarea{width:100%;padding:12px;border:1px solid #d
 form .chk label{display:inline-block;font-weight:400;margin:4px 16px 4px 0}form .chk input{width:auto;margin-right:6px;transform:scale(1.2)}
 footer{background:#33302c;color:#e2dbd3;padding:36px 0 90px;font-size:14px}footer a{color:#e2dbd3;margin-right:16px}
 .disclose{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--sub);margin:18px 0}
+.hero .wrap.two{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero-ph{position:relative}.hero-ph img{width:100%;border-radius:22px;box-shadow:0 12px 36px rgba(0,0,0,.25);display:block;aspect-ratio:4/3;object-fit:cover}
+.hero-ph .sm{position:absolute;width:42%;border:5px solid #fff;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.2);aspect-ratio:1;object-fit:cover}.hero-ph .sm.a{left:-26px;bottom:-26px}.hero-ph .sm.b{right:-14px;top:-22px;width:34%}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
+.banner{width:100%;max-height:340px;object-fit:cover;border-radius:16px;margin:0 0 22px;display:block}
+.credit{font-size:12px;color:var(--sub);margin-top:6px}
 .fixed-cta{display:none}
+@media(max-width:860px){.hero .wrap.two{grid-template-columns:1fr}.hero-ph{display:none}}
 @media(max-width:700px){nav{display:none}.logo{font-size:17px}.logo small{display:none}
 .fixed-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px;z-index:20}.fixed-cta .btn{flex:1;padding:12px 6px;font-size:15px;text-align:center}}
 """
@@ -76,7 +83,7 @@ def head(title, desc, path, extra='', og='website', noindex=False):
 FOOT = f'''<footer><div class="wrap">
 <p><a href="/">トップ</a><a href="/#areas">区から探す</a><a href="/guide/">ペットシッターの選び方ガイド</a><a href="/sitter/">ペットシッターの方へ（登録）</a><a href="/terms.html">利用規約</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a></p>
 <p>{NAME}は、飼い主さまと、第一種動物取扱業（保管）の登録を受けたペットシッターをおつなぎする紹介サービスです。お世話の契約は飼い主さまとシッターの間で直接結ばれ、当サービスは動物をお預かりしません。飼い主さまのご利用は無料です。</p>
-<p>© {NAME}</p></div></footer>
+<p class="credit">写真：Pexels（Pexels License）</p><p>© {NAME}</p></div></footer>
 <div class="fixed-cta"><a class="btn" href="/request.html">シッターを探す（無料）</a><a class="btn g" href="/sitter/">シッター登録</a></div>
 </body></html>
 '''
@@ -144,6 +151,7 @@ AREAS['setagaya'] = dict(
 ''')
 
 AREAS['meguro'] = dict(
+ img='cat-eyes',
  title='目黒区のペットシッター｜料金の目安・選び方・紹介（無料）',
  desc='目黒区でペットシッターを探す方へ。犬・猫のお留守番、平日の定期のお散歩、老犬老猫のケアに対応できる、動物取扱業の登録を確認済みのシッターを無料でご紹介します。',
  h1='目黒区でペットシッターを探す方へ',
@@ -160,6 +168,7 @@ AREAS['meguro'] = dict(
 ''')
 
 AREAS['edogawa'] = dict(
+ img='cavalier',
  title='江戸川区のペットシッター｜料金の目安・選び方・紹介（無料）',
  desc='江戸川区でペットシッターを探す方へ。犬・猫のお留守番、定期のお散歩、老犬老猫のケアに対応できる、動物取扱業の登録を確認済みのシッターを無料でご紹介します。',
  h1='江戸川区でペットシッターを探す方へ',
@@ -176,6 +185,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
+ARTIMG={'price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -294,7 +304,7 @@ def guide_cards():
 # ---------- トップ ----------
 top = head(f'{NAME}｜東京23区のペットシッター紹介（登録確認済み・飼い主は無料）',
  '東京23区で、犬・猫のお留守番や定期のお散歩、老犬老猫のケアを頼めるペットシッターを無料でご紹介します。動物取扱業の登録番号と保険を確認したシッターだけ。ペットシッターの登録も受付中です。','/',sd_org()+sd_faq())+f'''
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap two"><div>
 <span class="badge">東京23区 ／ 飼い主さまは無料</span>
 <h1>旅行も、お仕事の日も。<br>おうちに来てくれるペットシッターを探そう</h1>
 <p>動物取扱業の登録を確認したペットシッターを、地域・ペット・日程に合わせてご紹介します。お世話の契約はシッターと直接。紹介料はかかりません。</p>
@@ -302,10 +312,11 @@ top = head(f'{NAME}｜東京23区のペットシッター紹介（登録確認�
 <div class="doors">
 <a class="door" href="/request.html"><b>飼い主さま：シッターを探す →</b><span>地域・日程・ペットの情報を入力（約2分・無料）</span></a>
 <a class="door s" href="/sitter/"><b>シッターの方：登録する →</b><span>登録無料。成約したときだけ手数料</span></a>
-</div></div></div>
+</div></div>
+<div class="hero-ph"><img src="/assets/img/hero.jpg" alt="笑顔のゴールデンレトリバー"><img class="sm a" src="/assets/img/cat-orange.jpg" alt="窓辺の茶トラ猫" loading="lazy"><img class="sm b" src="/assets/img/shiba.jpg" alt="窓辺でくつろぐ柴犬" loading="lazy"></div></div></div>
 
 <section class="white" id="menu"><div class="wrap"><h2>こんなときに頼めます</h2><p class="lead">一度きりのお留守番から、毎週の定期のお世話まで。</p>
-<div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in MENUS)}</div></div></section>
+<div class="grid">{''.join(f'<div class="card"><img src="/assets/img/{im}.jpg" alt="{a}" loading="lazy"><h3>{a}</h3><p>{b}</p></div>' for (a,b),im in zip(MENUS,['two-dogs','shiba','cavalier','white-dog','cat-scarf']))}</div></div></section>
 
 <section id="flow"><div class="wrap"><h2>ご利用の流れ（飼い主さま）</h2><p class="lead">ご依頼から最短で数日。初めての方も、打ち合わせをしてから決められます。</p>
 <ol class="steps"><li><b>依頼フォームに入力</b>：地域・ペットの種類・日程・内容を書いて送信（無料）</li><li><b>シッターのご紹介</b>：{REPLY}に、条件に合うシッターをメールでご紹介（料金・登録番号・経験）</li><li><b>事前の打ち合わせ</b>：ご自宅でシッターと顔合わせ。お世話の手順と鍵の受け渡しを決めます</li><li><b>シッターと直接契約</b>：料金はシッターに直接お支払い。お世話の様子は写真などで報告</li></ol>
@@ -334,7 +345,7 @@ for s,name in WARDS:
     cb, cld = crumb([('トップ','/'),('区から探す','/#areas'),(f'{name}のペットシッター',None)])
     others = ''.join(f'<a href="/area/{o}/">{n}</a>　' for o,n in WARDS if o in AREAS and o!=s)
     w(path, head(a['title'],a['desc'],path,cld+sd_org())+f'''<div class="page-head"><div class="wrap">{cb}<h1>{a['h1']}</h1><p class="meta">更新日：{TODAY}</p></div></div>
-<section><div class="wrap article">{a['body']}{area_faq(name)}{DISCLOSE}
+<section><div class="wrap article"><img class="banner" src="/assets/img/{a.get('img','puppies')}.jpg" alt="{name}のペットシッター" loading="lazy">{a['body']}{area_faq(name)}{DISCLOSE}
 <div class="cta-box"><b>{name}のペットシッターを探す</b><p>地域・ペット・日程を書くだけで、条件に合うシッターをご紹介します（無料）。</p><a class="btn" href="/request.html?area={name}">{name}で探す</a></div>
 <p class="note">ほかの区：{others}<a href="/#areas">23区の一覧</a></p></div></section>'''+FOOT)
 
@@ -345,7 +356,7 @@ for s,t,d,body in ARTICLES:
     ald = '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"datePublished":TODAY,"dateModified":TODAY,"author":{"@type":"Organization","name":NAME},"publisher":{"@type":"Organization","name":NAME},"mainEntityOfPage":DOM+path},ensure_ascii=False)+'</script>\n'
     rel = ''.join(f'<li><a href="/guide/{o}/">{ot.split("｜")[0]}</a></li>' for o,ot,_,_ in ARTICLES if o!=s)
     w(path, head(t,d,path,cld+ald,'article')+f'''<div class="page-head"><div class="wrap">{cb}<h1>{t}</h1><p class="meta">更新日：{TODAY}　監修：{NAME}編集部</p></div></div>
-<section><div class="wrap article">{body}{CTA}<h2>ほかのガイド</h2><ul>{rel}</ul></div></section>'''+FOOT)
+<section><div class="wrap article"><img class="banner" src="/assets/img/{ARTIMG.get(s,'puppies')}.jpg" alt="{t.split('｜')[0]}" loading="lazy">{body}{CTA}<h2>ほかのガイド</h2><ul>{rel}</ul></div></section>'''+FOOT)
 
 cb, cld = crumb([('トップ','/'),('ガイド',None)])
 w('/guide/', head(f'ペットシッターの選び方ガイド｜{NAME}','ペットシッターを初めて頼む飼い主さま向けに、料金の相場、登録番号の見方、猫のお留守番、シニア期のお世話、事前の打ち合わせのポイントをまとめました。','/guide/',cld)+
