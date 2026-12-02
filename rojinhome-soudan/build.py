@@ -1,0 +1,392 @@
+# 老人ホーム入居相談室 静的サイト生成。使い方: python3 build.py <出力先> <ドメイン 例 https://rojinhome-soudan.com>
+# 区ページは AREAS、記事は art() を足して再生成すれば、sitemap・一覧・内部リンクまで自動で更新される。
+import sys, os, json, shutil
+OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
+NAME = '老人ホーム入居相談室'
+TODAY = '2026-12-02'
+REPLY = '1営業日以内'
+os.makedirs(OUT, exist_ok=True)
+
+CSS = """:root{--ink:#24323a;--sub:#5e6b72;--main:#2f6f62;--main2:#3f8a7a;--acc:#f2b84b;--bg:#f6f8f6;--card:#fff;--line:#dfe6e2;--soft:#e9f3ef}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);line-height:1.9;background:var(--bg);font-size:17px}
+a{color:var(--main)}img{max-width:100%}.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;line-height:1.3}
+.logo i{display:inline-block;width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:17px;text-align:center;line-height:36px;flex:none}
+.logo small{display:block;font-size:11.5px;font-weight:400;color:var(--sub)}
+nav a{margin-left:16px;text-decoration:none;color:var(--ink);font-size:15px}nav a.cta{background:var(--acc);color:#24323a;padding:9px 18px;border-radius:999px;font-weight:800}
+.hero{background:linear-gradient(135deg,#2f6f62,#4b9583);color:#fff;padding:72px 0 64px}
+.hero .badge{display:inline-block;background:#fff;color:var(--main);font-weight:800;padding:4px 14px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.45;margin:0 0 16px}.hero p{font-size:18px;opacity:.97;margin:0 0 26px;max-width:720px}
+.hero ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}.hero ul li:before{content:"✓ ";color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#24323a;padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:17px;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;margin-left:8px}
+section{padding:60px 0}section.white{background:#fff}h2{font-size:clamp(23px,3.5vw,29px);margin:0 0 8px;line-height:1.5}.lead{color:var(--sub);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid.areas{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);display:block}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--main)}.card p{margin:0;font-size:15px;color:var(--sub)}
+a.card:hover{border-color:var(--main);box-shadow:0 2px 10px rgba(47,111,98,.12)}
+.area{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;text-decoration:none;color:var(--ink);font-weight:700}
+a.area{border-color:var(--main);color:var(--main)}a.area:hover{background:var(--soft)}.area small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 60px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;text-align:center;line-height:30px;font-weight:800}
+.page-head{background:#fff;border-bottom:1px solid var(--line);padding:28px 0}.page-head h1{margin:0;font-size:clamp(23px,4vw,31px);line-height:1.5}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:6px}.crumb a{color:var(--sub)}
+.article{max-width:780px}.article h2{margin-top:2em;padding-left:12px;border-left:5px solid var(--main)}.article h3{margin-top:1.5em}
+table{width:100%;border-collapse:collapse;margin:1em 0;background:#fff}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;font-size:15.5px}th{background:var(--soft)}
+.tbl{overflow-x:auto}
+.summary{background:#fff8e6;border-left:5px solid var(--acc);padding:14px 18px;border-radius:8px}
+.meta{color:var(--sub);font-size:14px}.note{color:var(--sub);font-size:14px}
+.cta-box{background:#fff;border:2px solid var(--main);border-radius:14px;padding:22px;margin:2em 0;text-align:center}.cta-box p{margin:.4em 0 1em}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+form label{display:block;font-weight:700;margin:20px 0 6px}form .req{background:#c8553d;color:#fff;font-size:12px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+form .opt{background:#9aa5ab;color:#fff;font-size:12px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+form input,form select,form textarea{width:100%;padding:12px;border:1px solid #c5cfca;border-radius:8px;font-size:17px;font-family:inherit;background:#fff}
+form .chk label{display:inline-block;font-weight:400;margin:4px 16px 4px 0}form .chk input{width:auto;margin-right:6px;transform:scale(1.2)}
+footer{background:#24323a;color:#d5dde0;padding:36px 0 90px;font-size:14px}footer a{color:#d5dde0;margin-right:16px}
+.disclose{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--sub);margin:18px 0}
+.fixed-cta{display:none}
+@media(max-width:700px){nav{display:none}.logo{font-size:17px}.btn.ghost{margin:10px 0 0}.logo small{display:none}
+.fixed-cta{display:block;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 16px;z-index:20;text-align:center}.fixed-cta .btn{display:block;padding:13px}}
+"""
+
+def head(title, desc, path, extra='', og='website'):
+    url = DOM + path
+    return f'''<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
+{extra}<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><div class="wrap"><a class="logo" href="/"><i>入</i><span>{NAME}<small>東京23区の老人ホーム・介護施設探し</small></span></a>
+<nav><a href="/#areas">区から探す</a><a href="/guide/">施設選びガイド</a><a href="/#flow">相談の流れ</a><a href="/about.html">運営者</a><a class="cta" href="/contact.html">無料で相談</a></nav></div></header>
+'''
+FOOT = f'''<footer><div class="wrap">
+<p><a href="/">トップ</a><a href="/#areas">区から探す</a><a href="/guide/">施設選びガイド</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">ご相談フォーム</a></p>
+<p>当相談室は、ご紹介した施設へのご入居が決まった場合に、施設の運営事業者から紹介料を受け取ることがあります。ご相談者さまのご負担はありません。入居の契約は、ご本人・ご家族と施設の間で直接結ばれます。</p>
+<p>© {NAME}</p></div></footer>
+<div class="fixed-cta"><a class="btn" href="/contact.html">無料で入居相談する（24時間受付）</a></div>
+</body></html>
+'''
+DISCLOSE = '<div class="disclose">【紹介料の表示】当相談室は、ご相談内容に合う老人ホーム・介護施設をご紹介し、ご入居が決まった場合に施設の運営事業者から紹介料を受け取ることがあります。ご相談・ご紹介・見学の同行調整は無料で、紹介料がご相談者さまの負担になることはありません。紹介料の有無や金額によって、おすすめする施設を変えることはありません。</div>'
+
+def crumb(items):
+    lis = ' › '.join(f'<a href="{u}">{t}</a>' if u else t for t,u in items)
+    ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"item":DOM+(u or '')} for i,(t,u) in enumerate(items) if u is not None or i==len(items)-1]}
+    return f'<div class="crumb">{lis}</div>', '<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>\n'
+
+def w(path, html):
+    p = os.path.join(OUT, path.lstrip('/'))
+    if p.endswith('/'): p += 'index.html'
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p,'w',encoding='utf-8').write(html)
+
+CTA = f'<div class="cta-box"><b>施設探しに迷ったら、まずはご相談ください</b><p>ご本人の状態・ご予算・希望の地域を書くだけで大丈夫です。{REPLY}にメールでご返信します。</p><a class="btn" href="/contact.html">無料で入居相談する</a></div>'
+
+# ---------- 施設の種類 ----------
+TYPES = [
+ ('特別養護老人ホーム（特養）','公的な介護施設。原則として要介護3以上。費用は比較的安いが、地域によっては入居まで待つことがある。'),
+ ('介護付き有料老人ホーム','施設の職員が介護サービスを行う民間の施設。要介護度が上がっても住み続けやすい。'),
+ ('住宅型有料老人ホーム','食事などの生活支援がある民間の施設。介護は外部の訪問介護などを利用する。'),
+ ('サービス付き高齢者向け住宅（サ高住）','安否確認と生活相談が付いた賃貸住宅。自立〜軽度の方向けが多いが、介護体制は住宅ごとに違う。'),
+ ('グループホーム','認知症の診断がある方が少人数で共同生活する施設。原則として施設のある区市町村に住民票がある方が対象。'),
+ ('介護老人保健施設（老健）','病院を退院した後などに、在宅復帰を目指してリハビリを行う施設。長く住み続ける場所ではない。'),
+]
+
+# ---------- 区 ----------
+# slug, 区名, 読み, 公開済みか, 本文（公開済みのみ）
+WARDS = [('chiyoda','千代田区'),('chuo','中央区'),('minato','港区'),('shinjuku','新宿区'),('bunkyo','文京区'),('taito','台東区'),('sumida','墨田区'),('koto','江東区'),('shinagawa','品川区'),('meguro','目黒区'),('ota','大田区'),('setagaya','世田谷区'),('shibuya','渋谷区'),('nakano','中野区'),('suginami','杉並区'),('toshima','豊島区'),('kita','北区'),('arakawa','荒川区'),('itabashi','板橋区'),('nerima','練馬区'),('adachi','足立区'),('katsushika','葛飾区'),('edogawa','江戸川区')]
+
+AREAS = {}
+AREAS['edogawa'] = dict(
+ title='江戸川区の老人ホーム・介護施設探し｜費用の目安・特養の申込み・相談先',
+ desc='江戸川区で老人ホーム・介護施設を探す方へ。施設の種類と費用の目安、特養の申込みの流れ、区の補助制度や相談窓口、エリアごとの探し方を整理しました。無料の入居相談も受け付けています。',
+ h1='江戸川区で老人ホーム・介護施設を探す方へ',
+ body='''<div class="summary"><b>この記事の要点：</b>江戸川区は65歳以上の方が約14.7万人と、23区の中でも高齢者の多い区です。特養は施設ごとに申込む方式で、原則として要介護3以上が対象です。すぐに入れる施設を探す場合や、ご予算に合う民間の施設を比べたい場合は、条件を整理してから見学先を絞るのが近道です。</div>
+<h2>江戸川区の高齢者の状況</h2>
+<p>江戸川区の人口は約69.7万人で、そのうち65歳以上の方は約14.7万人（高齢化率 約21%）です（2025年10月 住民基本台帳）。区の計画では、高齢化率は2040年に約27.5%まで上がる見込みです。</p>
+<p>施設の数も多い一方で、駅や地域によって施設の種類・費用の幅が大きく違います。「どの施設が良いか」の前に、「ご本人の状態」「ご予算」「通いやすい場所」の3つを決めると、候補を絞りやすくなります。</p>
+<h2>エリアごとの探し方</h2>
+<div class="tbl"><table><tr><th>エリア</th><th>主な駅</th><th>探すときのポイント</th></tr>
+<tr><td>葛西・西葛西・南葛西</td><td>東西線 葛西・西葛西</td><td>都心への通勤路線沿い。ご家族が仕事帰りに面会しやすい場所を選びやすい。</td></tr>
+<tr><td>小岩・北小岩・南小岩</td><td>JR総武線 小岩</td><td>駅周辺は住宅が密集。千葉県（市川市）側と合わせて探すと候補が増える。</td></tr>
+<tr><td>平井・小松川</td><td>JR総武線 平井</td><td>墨田区・江東区に近い。区境をまたいだ候補も検討できる。</td></tr>
+<tr><td>一之江・瑞江・船堀</td><td>都営新宿線</td><td>新宿線一本で都心に出られる。比較的落ち着いた住宅地。</td></tr>
+<tr><td>篠崎・鹿骨・北葛西</td><td>都営新宿線 篠崎 ほか</td><td>駅から距離のある施設も多い。送迎や面会の交通手段も確認する。</td></tr></table></div>
+<h2>施設の種類と、江戸川区での費用の目安</h2>
+<p>費用は施設ごとに大きく違います。下の表はおおよその目安で、実際の金額は必ず施設の重要事項説明書で確認してください。</p>
+<div class="tbl"><table><tr><th>種類</th><th>入居時の費用</th><th>月額の目安</th><th>向いている方</th></tr>
+<tr><td>特別養護老人ホーム</td><td>なし</td><td>約8〜15万円（所得・部屋のタイプで変わる）</td><td>要介護3以上で、費用を抑えたい方</td></tr>
+<tr><td>介護付き有料老人ホーム</td><td>0円〜数百万円</td><td>約20〜35万円</td><td>介護が必要で、早めに入居したい方</td></tr>
+<tr><td>住宅型有料老人ホーム</td><td>0円〜数十万円</td><td>約15〜25万円＋介護サービス費</td><td>介護は必要に応じて使いたい方</td></tr>
+<tr><td>サ高住</td><td>敷金程度</td><td>約13〜25万円＋介護サービス費</td><td>自立〜軽度で、自由に暮らしたい方</td></tr>
+<tr><td>グループホーム</td><td>0円〜数十万円</td><td>約15〜20万円</td><td>認知症の診断があり、区内に住民票がある方</td></tr></table></div>
+<p class="note">※金額は東京23区東部の一般的な目安です。食費・日用品・医療費・おむつ代などは別にかかることがあります。</p>
+<h2>江戸川区の特養（特別養護老人ホーム）の申込み</h2>
+<ul><li>新しく入所できるのは、原則として<b>要介護3以上</b>の方です。</li>
+<li>申込みは<b>施設ごと</b>に行います。複数の施設に申し込むことができます。</li>
+<li>入所の順番は申込み順ではなく、介護の必要性やご家族の状況などで決まります。</li></ul>
+<p>特養の空きを待つ間、民間の施設に入居して待つ方法もあります。江戸川区には、特養に入れない方が介護付有料老人ホームに入居した場合の居住費の補助制度（江戸川区特別養護老人ホーム待機者解消対策事業）があります。対象や金額は区の福祉推進課で確認してください。</p>
+<h2>江戸川区の公的な相談先</h2>
+<p>江戸川区では、地域包括支援センターにあたる窓口を<b>「熟年相談室」</b>と呼んでいます。介護保険の申請や、在宅介護のサービスの相談は熟年相談室やケアマネジャーに相談できます。</p>
+<p>当相談室は、民間の老人ホーム・介護施設の<b>費用の比較・空き状況の確認・見学の日程調整</b>をお手伝いします。公的な窓口と合わせてご利用ください。</p>
+<h2>よくあるご相談</h2>
+<details><summary>病院から退院を急かされています。すぐ入れる施設はありますか？</summary><p>介護付き有料老人ホームや住宅型有料老人ホームは、空きがあれば1〜2週間程度で入居できることがあります。医療的なケア（たん吸引、胃ろう、インスリンなど）が必要な場合は、受け入れできる施設が限られるため、ご相談時にお知らせください。</p></details>
+<details><summary>月15万円以内で探せますか？</summary><p>江戸川区内でも、住宅型有料老人ホームやサ高住、特養であれば候補があることがあります。介護サービス費や医療費が別にかかるため、合計の金額で比べることが大切です。</p></details>
+<details><summary>江戸川区の外の施設も紹介してもらえますか？</summary><p>はい。葛飾区・江東区・墨田区や、千葉県の市川市・浦安市など、ご家族が通いやすい範囲でご相談に応じます。</p></details>
+''')
+
+AREAS['meguro'] = dict(
+ title='目黒区の老人ホーム・介護施設探し｜費用の目安・特養の申込み・相談先',
+ desc='目黒区で老人ホーム・介護施設を探す方へ。施設の種類と費用の目安、特養の申込みの条件、近くの区もあわせた探し方を整理しました。無料の入居相談も受け付けています。',
+ h1='目黒区で老人ホーム・介護施設を探す方へ',
+ body='''<div class="summary"><b>この記事の要点：</b>目黒区は65歳以上の方が約5.6万人（高齢化率 約19.7%）です。住宅地の地価が高いこともあり、区内の民間の施設は費用が高めになりやすい地域です。ご予算によっては、世田谷区・品川区・大田区など近くの区も合わせて探すと、候補が広がります。</div>
+<h2>目黒区の高齢者の状況</h2>
+<p>目黒区の人口は約28.6万人、65歳以上の方は約5.6万人です（2025年国勢調査）。区の推計では、高齢者人口は今後も増える見込みです。</p>
+<h2>エリアごとの探し方</h2>
+<div class="tbl"><table><tr><th>エリア</th><th>主な駅</th><th>探すときのポイント</th></tr>
+<tr><td>中目黒・祐天寺・学芸大学</td><td>東急東横線</td><td>人気の住宅地で、施設の費用は高めの傾向。駅近の施設は面会しやすい。</td></tr>
+<tr><td>都立大学・自由が丘・八雲</td><td>東急東横線・大井町線</td><td>落ち着いた住宅地。世田谷区側と合わせて探すと候補が増える。</td></tr>
+<tr><td>目黒・不動前・洗足</td><td>JR山手線・東急目黒線</td><td>品川区側の施設も候補にしやすい。</td></tr>
+<tr><td>駒場・大橋・東山</td><td>京王井の頭線・田園都市線</td><td>渋谷区・世田谷区に近い。</td></tr></table></div>
+<h2>施設の種類と費用の目安</h2>
+<div class="tbl"><table><tr><th>種類</th><th>入居時の費用</th><th>月額の目安</th></tr>
+<tr><td>特別養護老人ホーム</td><td>なし</td><td>約8〜15万円（所得・部屋のタイプで変わる）</td></tr>
+<tr><td>介護付き有料老人ホーム</td><td>0円〜数千万円</td><td>約25〜45万円</td></tr>
+<tr><td>住宅型有料老人ホーム</td><td>0円〜数百万円</td><td>約20〜35万円＋介護サービス費</td></tr>
+<tr><td>サ高住</td><td>敷金程度</td><td>約18〜30万円＋介護サービス費</td></tr>
+<tr><td>グループホーム</td><td>0円〜数十万円</td><td>約17〜25万円</td></tr></table></div>
+<p class="note">※金額は一般的な目安です。実際の金額は必ず施設の重要事項説明書で確認してください。</p>
+<h2>目黒区の特養の申込み</h2>
+<p>目黒区の特養は、原則として目黒区に住民票があり、介護保険の<b>要介護3以上</b>の認定を受けた方が対象です。申込みの方法は目黒区の窓口で確認してください。</p>
+<h2>近くの区も合わせて探すと</h2>
+<p>目黒区内だけで探すと、費用が合わなかったり空きがなかったりすることがあります。ご家族が通える範囲であれば、世田谷区・品川区・大田区なども合わせてご相談ください。</p>
+''')
+
+# ---------- 記事 ----------
+ARTICLES = []
+def art(slug,title,desc,body):
+    ARTICLES.append((slug,title,desc,body))
+
+art('types','老人ホームの種類と違い｜特養・有料老人ホーム・サ高住・グループホームをやさしく比較',
+ '老人ホーム・介護施設の種類ごとの違いを、入居の条件・費用・介護の体制・向いている方で比べました。初めて施設を探すご家族向けに、選び方の順番も紹介します。',
+ '<div class="summary"><b>結論：</b>施設の種類は「ご本人の要介護度」「認知症の有無」「ご予算」の3つでほぼ絞れます。まずこの3つを確認してから、施設の種類を選びましょう。</div>'
+ '<h2>主な施設の種類</h2><div class="tbl"><table><tr><th>種類</th><th>特徴</th></tr>'+''.join(f'<tr><th>{a}</th><td>{b}</td></tr>' for a,b in TYPES)+'</table></div>'
+ '''<h2>選ぶ順番</h2><ol class="steps"><li>要介護認定を確認する（まだなら区の窓口で申請）</li><li>認知症の診断や、医療的なケア（たん吸引・胃ろう・インスリンなど）の有無を整理する</li><li>月々払える金額と、入居時に払える金額を決める</li><li>ご家族が通える範囲の地域を決める</li><li>条件に合う施設を3〜5か所に絞って見学する</li></ol>
+<h2>迷いやすいポイント</h2>
+<ul><li><b>介護付きと住宅型の違い：</b>介護付きは施設の職員が介護をします。住宅型は外部の介護サービスを使うため、介護が多く必要になると月額が上がりやすくなります。</li>
+<li><b>サ高住は「住宅」：</b>介護の体制は住宅ごとに大きく違います。夜間の職員体制を必ず確認しましょう。</li>
+<li><b>特養は待つことがある：</b>費用は抑えられますが、すぐに入れないことがあります。待つ間に民間の施設を使う方法もあります。</li></ul>
+''')
+
+art('cost','老人ホームの費用はいくら？東京23区の月額と入居金の目安、費用を抑える方法',
+ '東京23区の老人ホームの費用の目安を、施設の種類ごとに整理しました。月額に含まれるもの・含まれないもの、入居金（前払金）の考え方、費用を抑えるための制度も紹介します。',
+ '''<div class="summary"><b>結論：</b>東京23区の老人ホームは、民間の施設で月額およそ15〜40万円が目安です。比べるときは「月額の表示」ではなく、介護サービス費・医療費・日用品まで含めた<b>実際に毎月出ていく金額</b>で比べましょう。</div>
+<h2>施設の種類ごとの目安（東京23区）</h2>
+<div class="tbl"><table><tr><th>種類</th><th>入居時の費用</th><th>月額の目安</th></tr>
+<tr><td>特別養護老人ホーム</td><td>なし</td><td>約8〜15万円</td></tr>
+<tr><td>介護付き有料老人ホーム</td><td>0円〜数千万円</td><td>約20〜45万円</td></tr>
+<tr><td>住宅型有料老人ホーム</td><td>0円〜数百万円</td><td>約15〜35万円＋介護サービス費</td></tr>
+<tr><td>サ高住</td><td>敷金程度</td><td>約13〜30万円＋介護サービス費</td></tr>
+<tr><td>グループホーム</td><td>0円〜数十万円</td><td>約15〜25万円</td></tr></table></div>
+<p class="note">※区や駅、部屋の広さで大きく変わります。都心・城南エリアは高め、城東・城北エリアは比較的抑えめの傾向があります。</p>
+<h2>月額に含まれないことが多いもの</h2>
+<ul><li>介護保険の自己負担分（住宅型・サ高住では別にかかる）</li><li>医療費・薬代、訪問診療の費用</li><li>おむつ代・日用品・理美容代</li><li>電話代・嗜好品など</li></ul>
+<h2>入居金（前払金）の考え方</h2>
+<p>入居金は、家賃の一部をまとめて先に払うしくみです。入居金が高いプランは月額が安く、入居金0円のプランは月額が高くなるのが一般的です。入居後すぐに退去した場合の返金のルール（いわゆる90日ルールなど）も契約前に確認しましょう。</p>
+<h2>費用を抑えるための制度</h2>
+<ul><li><b>高額介護サービス費：</b>介護保険の自己負担が月の上限を超えた分が戻ります。</li>
+<li><b>負担限度額認定：</b>特養などで、所得に応じて居住費・食費が軽くなります。</li>
+<li><b>区独自の補助：</b>区によっては、特養の待機中に有料老人ホームへ入る場合の補助などがあります。</li>
+<li><b>医療費控除：</b>施設の種類によっては、介護費用の一部が医療費控除の対象になります。</li></ul>
+''')
+
+art('tokuyo-flow','特養（特別養護老人ホーム）に入るまでの流れ｜申込み方法と待っている間の選択肢',
+ '特別養護老人ホームに入るための条件、申込みから入所までの流れ、待機期間の過ごし方を整理しました。東京23区で特養を探しているご家族向けです。',
+ '''<div class="summary"><b>結論：</b>特養は原則として要介護3以上の方が対象で、申込み順ではなく必要性の高い方から入所が決まります。複数の施設に申し込み、待っている間の住まいも並行して考えるのが現実的です。</div>
+<h2>入所の条件</h2><ul><li>原則として<b>要介護3以上</b>（要介護1・2でも、やむを得ない事情があれば特例で入所できることがあります）</li><li>65歳以上（特定の病気があれば40〜64歳でも対象）</li></ul>
+<h2>申込みから入所までの流れ</h2><ol class="steps"><li>要介護認定を受ける</li><li>区の案内や施設一覧を見て、申し込む施設を選ぶ</li><li>施設（または区）に申込書を出す</li><li>施設が入所の優先度を判定する</li><li>順番が来たら面談・契約・入所</li></ol>
+<h2>待っている間の選択肢</h2><ul><li>在宅介護を続け、ショートステイを利用する</li><li>老健（介護老人保健施設）でリハビリをしながら待つ</li><li>介護付き有料老人ホームや住宅型有料老人ホームに入居して待つ</li></ul>
+<p>区によっては、特養を待っている方が民間の施設に入る場合の補助があります。お住まいの区の窓口で確認してください。</p>
+''')
+
+art('discharge','退院後すぐ入れる老人ホームの探し方｜病院から退院を急かされたときの進め方',
+ '病院から退院を求められ、自宅で介護できないときに、すぐ入れる施設を探す手順をまとめました。医療的なケアが必要な場合の注意点や、病院の相談員との連携のしかたも紹介します。',
+ '''<div class="summary"><b>結論：</b>退院まで時間がないときは、まず病院の医療ソーシャルワーカー（相談員）に相談し、必要な医療的ケアを確認します。そのうえで、空きのある介護付き・住宅型有料老人ホームを中心に、同時に複数の施設へ問い合わせるのが近道です。</div>
+<h2>最初の3日でやること</h2><ol class="steps"><li>病院の相談員に、退院の予定日と、必要な医療的ケアを確認する</li><li>要介護認定がまだなら、すぐ申請する（入院中でも申請できます）</li><li>月々払える金額と、通える地域を家族で決める</li><li>条件を整理して、複数の施設に空きを問い合わせる</li></ol>
+<h2>医療的なケアがある場合</h2><p>たん吸引、胃ろう、インスリン注射、在宅酸素、人工透析などが必要な場合は、受け入れできる施設が限られます。看護師の配置時間や、協力医療機関を確認しましょう。</p>
+<h2>急いでいても確認したいこと</h2><ul><li>月額に含まれない費用（介護サービス費・医療費・おむつ代など）</li><li>夜間の職員体制</li><li>入居後に状態が変わったときに住み続けられるか</li><li>短期間で退去したときの返金のルール</li></ul>
+''')
+
+art('visit-checklist','老人ホーム見学のチェックリスト｜見学で必ず確認したい15のポイント',
+ '老人ホーム・介護施設を見学するときに確認したいポイントを、費用・介護体制・医療・生活・契約の5つに分けてまとめました。印刷して見学に持っていけるチェックリストです。',
+ '''<div class="summary"><b>結論：</b>見学では「パンフレットに書いていないこと」を確認するのが大切です。特に、夜間の職員体制、追加でかかる費用、状態が変わったときに住み続けられるかは必ず聞きましょう。</div>
+<h2>費用</h2><ul><li>月額に含まれるもの・含まれないもの</li><li>介護サービス費・医療費・おむつ代のおおよその合計</li><li>入居金の返金のルール</li></ul>
+<h2>介護の体制</h2><ul><li>夜間の職員の人数</li><li>介護が重くなったときに住み続けられるか</li><li>認知症の方への対応</li></ul>
+<h2>医療</h2><ul><li>看護師がいる時間帯</li><li>協力医療機関と訪問診療の頻度</li><li>入院したときの部屋の扱い・費用</li></ul>
+<h2>生活</h2><ul><li>食事（試食できるか、きざみ食などへの対応）</li><li>入浴の回数</li><li>面会・外出のルール</li><li>入居者さんの表情や、職員の声かけの様子</li></ul>
+<h2>契約</h2><ul><li>重要事項説明書をもらえるか</li><li>退去を求められる条件</li><li>体験入居ができるか</li></ul>
+''')
+
+# ---------- 共通部品 ----------
+def sd_org():
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
+
+FAQ = [
+ ('相談は本当に無料ですか？','はい。ご相談・施設のご紹介・見学の日程調整まで無料です。ご入居が決まった場合に施設の運営事業者から紹介料を受け取ることがありますが、ご相談者さまの費用に上乗せされることはありません。'),
+ ('まだ入居するか決めていなくても相談できますか？','はい。「いつかのために費用を知りたい」「在宅と施設のどちらがよいか迷っている」という段階のご相談も歓迎です。'),
+ ('どの地域に対応していますか？','東京23区を中心に、ご家族が通える範囲の近隣の市（千葉県・神奈川県・埼玉県の一部など）もご相談に応じます。'),
+ ('電話で相談できますか？','現在はフォームとメールで受け付けています。フォームは24時間受け付けており、内容を確認して'+REPLY+'にご返信します。'),
+ ('本人が嫌がっています。どうすればいいですか？','いきなり入居を決めず、まず見学や体験入居から始める方法があります。ご家族だけでのご相談も歓迎です。'),
+ ('個人情報はどう扱われますか？','ご相談内容は施設探しのためだけに使います。施設に情報をお伝えするのは、ご相談者さまの同意をいただいてからです。'),
+]
+def sd_faq():
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},ensure_ascii=False)+'</script>\n'
+
+def area_grid():
+    out = []
+    for slug,name in WARDS:
+        if slug in AREAS: out.append(f'<a class="area" href="/area/{slug}/">{name}<small>くわしく見る</small></a>')
+        else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
+    return '<div class="grid areas">'+''.join(out)+'</div>'
+
+def guide_cards():
+    return '<div class="grid">'+''.join(f'<a class="card" href="/guide/{s}/"><h3>{t.split("｜")[0]}</h3><p>{d[:62]}…</p></a>' for s,t,d,b in ARTICLES)+'</div>'
+
+# ---------- トップ ----------
+top = head(f'{NAME}｜東京23区の老人ホーム・介護施設探しを無料でお手伝い','東京23区で老人ホーム・介護施設を探しているご家族のための無料相談窓口です。ご本人の状態・ご予算・希望の地域から、合う施設の候補選び・費用の比較・見学の日程調整までお手伝いします。','/',sd_org()+sd_faq())
+top += f'''<div class="hero"><div class="wrap"><span class="badge">相談無料・フォームで24時間受付</span>
+<h1>老人ホーム探し、<br>ご家族だけで抱えこまないでください。</h1>
+<p>東京23区の老人ホーム・介護施設を、ご本人の状態・ご予算・通いやすさから一緒に探します。施設の比較、空き状況の確認、見学の日程調整までお手伝いします。</p>
+<ul><li>相談・紹介は無料</li><li>{REPLY}にご返信</li><li>無理な勧誘はしません</li></ul>
+<a class="btn" href="/contact.html">無料で入居相談する</a><a class="btn ghost" href="/guide/types/">施設の種類を知る</a></div></div>
+<section class="white"><div class="wrap"><h2>こんなお悩みはありませんか？</h2><p class="lead">施設探しは、多くのご家族にとって初めての経験です。</p>
+<div class="grid">
+<div class="card"><h3>退院までに決めないといけない</h3><p>病院から退院の日を言われたが、自宅で介護するのは難しい。</p></div>
+<div class="card"><h3>費用がいくらかかるか分からない</h3><p>月額や入居金の幅が大きく、何を比べればいいか分からない。</p></div>
+<div class="card"><h3>施設の種類が多すぎる</h3><p>特養・有料老人ホーム・サ高住…どれが合うのか分からない。</p></div>
+<div class="card"><h3>仕事をしながら探す時間がない</h3><p>平日に何か所も問い合わせたり見学したりするのが難しい。</p></div>
+</div></div></section>
+<section id="areas"><div class="wrap"><h2>東京23区の区から探す</h2><p class="lead">区ごとの施設の傾向、費用の目安、公的な相談先をまとめています。ほかの区も、ご相談はすべて受け付けています。</p>
+{area_grid()}</div></section>
+<section class="white"><div class="wrap"><h2>老人ホーム・介護施設の種類</h2><p class="lead">ご本人の要介護度・認知症の有無・ご予算で、合う施設の種類が変わります。</p>
+<div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in TYPES)}</div>
+<p style="margin-top:18px"><a href="/guide/types/">施設の種類と違いをくわしく見る →</a></p></div></section>
+<section id="flow"><div class="wrap"><h2>ご相談の流れ</h2><p class="lead">フォームの入力は3分ほどです。分からない項目は「分からない」で大丈夫です。</p>
+<ol class="steps"><li><b>フォームからご相談</b>　ご本人の状態・ご予算・希望の地域をお知らせください（24時間受付）。</li>
+<li><b>メールでご返信</b>　{REPLY}に、確認したいことや候補の考え方をご連絡します。</li>
+<li><b>候補の施設をご提案</b>　条件に合う施設の費用・特徴・空き状況を比べてお伝えします。</li>
+<li><b>見学の日程調整</b>　ご希望の施設の見学日程を調整します。</li>
+<li><b>ご入居・契約</b>　契約はご本人・ご家族と施設の間で直接結びます。入居後のご相談も受け付けます。</li></ol></div></section>
+<section class="white"><div class="wrap"><h2>当相談室が大切にしていること</h2>
+<div class="grid">
+<div class="card"><h3>ご本人に合うことを最優先</h3><p>紹介料の有無や金額で、おすすめする施設を変えることはありません。</p></div>
+<div class="card"><h3>無理にすすめません</h3><p>情報収集だけ、在宅介護を続けるかの相談だけでも大丈夫です。</p></div>
+<div class="card"><h3>個人情報は同意のうえで</h3><p>施設にご相談内容をお伝えするのは、ご相談者さまの同意をいただいてからです。</p></div>
+</div>{DISCLOSE}</div></section>
+<section><div class="wrap"><h2>施設選びガイド</h2><p class="lead">初めての施設探しで知っておきたいことをまとめました。</p>{guide_cards()}</div></section>
+<section class="white"><div class="wrap"><h2>よくあるご質問</h2>
+{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}
+{CTA}</div></section>
+'''+FOOT
+w('/index.html', top)
+
+# ---------- 区ページ ----------
+for slug,a in AREAS.items():
+    ward = dict(WARDS)[slug]
+    c,cld = crumb([('トップ','/'),('区から探す','/#areas'),(ward,None)])
+    h = head(a['title'],a['desc'],f'/area/{slug}/',cld,'article')
+    others = ' '.join(f'<a href="/area/{s}/">{dict(WARDS)[s]}</a>' for s in AREAS if s!=slug)
+    h += f'''<div class="page-head"><div class="wrap">{c}<h1>{a['h1']}</h1><p class="meta">更新日：{TODAY}</p></div></div>
+<section><div class="wrap article">{a['body']}{CTA}{DISCLOSE}
+<h2>施設選びガイド</h2><ul>{''.join(f'<li><a href="/guide/{s}/">{t.split("｜")[0]}</a></li>' for s,t,d,b in ARTICLES)}</ul>
+<p class="note">ほかの区：{others}　／　<a href="/#areas">23区すべてを見る</a></p></div></section>'''+FOOT
+    w(f'/area/{slug}/', h)
+
+# ---------- 記事 ----------
+for slug,title,desc,body in ARTICLES:
+    short = title.split('｜')[0]
+    c,cld = crumb([('トップ','/'),('施設選びガイド','/guide/'),(short,None)])
+    ld = '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":TODAY,"dateModified":TODAY,"author":{"@type":"Organization","name":NAME},"publisher":{"@type":"Organization","name":NAME},"mainEntityOfPage":DOM+f'/guide/{slug}/'},ensure_ascii=False)+'</script>\n'
+    rel = ''.join(f'<li><a href="/guide/{s}/">{t.split("｜")[0]}</a></li>' for s,t,d,b in ARTICLES if s!=slug)
+    areas = ' '.join(f'<a href="/area/{s}/">{dict(WARDS)[s]}</a>' for s in AREAS)
+    h = head(title,desc,f'/guide/{slug}/',cld+ld,'article')
+    h += f'''<div class="page-head"><div class="wrap">{c}<h1>{title}</h1><p class="meta">更新日：{TODAY}</p></div></div>
+<section><div class="wrap article">{body}{CTA}{DISCLOSE}
+<h2>あわせて読みたい</h2><ul>{rel}</ul><p class="note">区ごとの情報：{areas}　／　<a href="/#areas">23区から探す</a></p></div></section>'''+FOOT
+    w(f'/guide/{slug}/', h)
+
+c,cld = crumb([('トップ','/'),('施設選びガイド',None)])
+w('/guide/', head(f'施設選びガイド｜{NAME}','老人ホーム・介護施設を初めて探すご家族向けに、施設の種類、費用、特養の申込み、退院後の施設探し、見学のポイントをまとめました。','/guide/',cld)+
+  f'<div class="page-head"><div class="wrap">{c}<h1>施設選びガイド</h1></div></div><section><div class="wrap">{guide_cards()}{CTA}</div></section>'+FOOT)
+
+# ---------- 相談フォーム ----------
+opts = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
+form = head(f'無料の入居相談フォーム｜{NAME}','老人ホーム・介護施設の入居相談フォームです。ご本人の状態・ご予算・希望の地域をお知らせください。'+REPLY+'にメールでご返信します。','/contact.html','<style>.fixed-cta{display:none!important}</style>')
+form += f'''<div class="page-head"><div class="wrap"><h1>無料の入居相談フォーム</h1></div></div>
+<section><div class="wrap article">
+<p>3分ほどで入力できます。分からない項目は「分からない」を選んでください。内容を確認し、{REPLY}にメールでご返信します。</p>{DISCLOSE}
+<form id="f" novalidate>
+<label>ご相談者さまのお名前<span class="req">必須</span></label><input name="name" autocomplete="name" required>
+<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" autocomplete="email" required>
+<label>入居を考えている方とのご関係<span class="req">必須</span></label><select name="relation" required><option value="">選んでください</option>{opts(['ご本人','子','配偶者','子の配偶者','兄弟姉妹','その他のご親族','ケアマネジャー・病院の相談員','その他'])}</select>
+<label>入居を考えている方の年齢<span class="opt">任意</span></label><select name="age"><option value="">選んでください</option>{opts(['64歳以下','65〜74歳','75〜84歳','85〜94歳','95歳以上'])}</select>
+<label>要介護度<span class="req">必須</span></label><select name="care" required><option value="">選んでください</option>{opts(['自立','要支援1・2','要介護1','要介護2','要介護3','要介護4','要介護5','申請中','分からない'])}</select>
+<label>いまどちらにいらっしゃいますか<span class="req">必須</span></label><select name="now" required><option value="">選んでください</option>{opts(['ご自宅','病院（入院中）','老健など別の施設','その他'])}</select>
+<label>希望の地域（区・市・駅など）<span class="req">必須</span></label><input name="area" id="area" placeholder="例：江戸川区、小岩駅の近く" required>
+<label>月々のご予算（目安）<span class="opt">任意</span></label><select name="budget"><option value="">選んでください</option>{opts(['15万円未満','15〜20万円','20〜25万円','25〜30万円','30〜40万円','40万円以上','分からない'])}</select>
+<label>入居の希望時期<span class="opt">任意</span></label><select name="when"><option value="">選んでください</option>{opts(['できるだけ早く（1か月以内）','1〜3か月以内','半年以内','情報収集の段階'])}</select>
+<label>気になること<span class="opt">任意・複数可</span></label><div class="chk">{''.join(f'<label><input type="checkbox" name="needs" value="{x}">{x}</label>' for x in ['認知症がある','医療的なケアが必要','退院の日が決まっている','費用を抑えたい','夫婦で入りたい','本人が入居に前向きでない'])}</div>
+<label>ご相談内容<span class="req">必須</span></label><textarea name="body" rows="6" required placeholder="例：母（82歳・要介護2）が来月退院予定です。自宅での介護が難しく、江戸川区か近くで月20万円くらいの施設を探しています。"></textarea>
+<p class="note">病名など詳しい内容は、ご返信のあとに必要な範囲で伺います。ここでは書ける範囲で大丈夫です。</p>
+<input name="website" style="display:none" tabindex="-1" autocomplete="off">
+<div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意し、ご相談内容（健康状態や要介護度を含む）を施設探しのために取り扱うことに同意します。施設に情報を伝える前には、あらためて確認のご連絡をいただきます。</label></div>
+<p style="text-align:center;margin-top:24px"><button class="btn" type="submit" id="sb">この内容で相談する（無料）</button></p>
+<p id="msg" style="text-align:center;font-weight:700"></p>
+</form></div></section>
+<script>
+const q=new URLSearchParams(location.search).get('area');if(q)document.getElementById('area').value=q;
+document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,m=document.getElementById('msg'),b=document.getElementById('sb');
+const d=Object.fromEntries(new FormData(f));d.needs=[...f.querySelectorAll('[name=needs]:checked')].map(x=>x.value).join('、');d.consent=f.consent.checked;
+if(!d.name||!d.email||!d.relation||!d.care||!d.now||!d.area||!d.body||!d.consent){{m.textContent='必須の項目と同意のチェックをご確認ください。';m.style.color='#c8553d';return}}
+b.disabled=true;m.textContent='送信しています…';m.style.color='';
+try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
+if(j.ok){{f.innerHTML='<div class="cta-box"><b>ご相談を受け付けました。</b><p>{REPLY}に、ご入力のメールアドレスへご返信します。迷惑メールフォルダもご確認ください。</p></div>';scrollTo(0,0)}}else{{m.textContent=j.error||'送信に失敗しました。';m.style.color='#c8553d';b.disabled=false}}}}
+catch(_){{m.textContent='送信に失敗しました。時間をおいて再度お試しください。';m.style.color='#c8553d';b.disabled=false}}}});
+</script>'''+FOOT
+w('/contact.html', form)
+
+# ---------- 運営者・プライバシー ----------
+w('/about.html', head(f'運営者情報｜{NAME}',f'{NAME}の運営者情報と、相談・紹介のしくみ、紹介料についてご説明します。','/about.html',sd_org())+f'''<div class="page-head"><div class="wrap"><h1>運営者情報</h1></div></div>
+<section><div class="wrap article"><table>
+<tr><th>名称</th><td>{NAME}</td></tr><tr><th>運営者</th><td>田中 賢斗（個人事業）</td></tr><tr><th>所在地</th><td>東京都目黒区</td></tr>
+<tr><th>事業内容</th><td>老人ホーム・介護施設の入居相談、施設の情報提供・ご紹介、見学の日程調整</td></tr>
+<tr><th>対応地域</th><td>東京23区を中心とした首都圏</td></tr><tr><th>お問い合わせ</th><td><a href="/contact.html">相談フォーム</a>（{REPLY}にメールでご返信）</td></tr></table>
+<h2>相談・紹介のしくみ</h2><p>当相談室は、老人ホーム・介護施設を運営する事業者ではありません。ご相談内容をもとに、条件に合う施設の候補を比べてお伝えし、ご希望があれば見学の日程を調整します。入居の契約は、ご本人・ご家族と施設の間で直接結ばれます。</p>
+<p>当相談室は介護保険の居宅介護支援（ケアプランの作成）や、医療に関する判断は行いません。介護保険のサービスについてはケアマネジャーや区の窓口に、医療についてはかかりつけ医にご相談ください。</p>
+<h2>紹介料について</h2>{DISCLOSE}
+<p>入居お祝い金などの金品の提供は行っていません。</p></div></section>'''+FOOT)
+
+w('/privacy.html', head(f'プライバシーポリシー｜{NAME}',f'{NAME}における個人情報の取り扱いについて。','/privacy.html')+f'''<div class="page-head"><div class="wrap"><h1>プライバシーポリシー</h1></div></div>
+<section><div class="wrap article"><p>{NAME}（運営者：田中 賢斗、以下「当相談室」）は、ご相談者さまの個人情報を次のとおり取り扱います。</p>
+<h2>1. 取得する情報</h2><p>お名前、メールアドレス、入居を考えている方とのご関係・年齢・要介護度・お住まいの状況、希望の地域・ご予算・時期、ご相談内容。ご相談内容には、健康状態など、個人情報保護法上の「要配慮個人情報」が含まれることがあります。</p>
+<h2>2. 利用目的</h2><ul><li>ご相談への回答、施設の候補のご提案</li><li>施設への空き状況の確認、見学の日程調整</li><li>サービス改善のための統計的な分析（個人を特定しない形）</li></ul>
+<h2>3. 第三者への提供</h2><p>施設への空き状況の確認や見学の調整のため、ご相談内容を施設に伝えることがあります。その場合は、<b>伝える施設と内容について、事前にご相談者さまの同意をいただきます</b>。法令に基づく場合を除き、同意なく第三者に提供することはありません。</p>
+<h2>4. 要配慮個人情報</h2><p>健康状態などの要配慮個人情報は、ご相談フォームでの同意をいただいたうえで、施設探しに必要な範囲でのみ取得・利用します。</p>
+<h2>5. 安全管理</h2><p>個人情報は、アクセスできる人を限定し、漏えい・紛失を防ぐための措置をとって管理します。不要になった情報は適切に削除します。</p>
+<h2>6. 外部サービスの利用</h2><p>フォームの送信にはメール送信サービスを、サイトの利用状況の把握にはアクセス解析ツールを利用することがあります。</p>
+<h2>7. 開示・訂正・削除</h2><p>ご本人からの開示・訂正・利用停止・削除のご依頼には、ご本人確認のうえ対応します。<a href="/contact.html">相談フォーム</a>からご連絡ください。</p>
+<p class="meta">制定日：{TODAY}</p></div></section>'''+FOOT)
+
+# ---------- css / robots / sitemap ----------
+os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
+open(os.path.join(OUT,'assets/style.css'),'w').write(CSS)
+open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
+urls = ['/','/guide/','/contact.html','/about.html','/privacy.html']+[f'/area/{s}/' for s in AREAS]+[f'/guide/{s}/' for s,*_ in ARTICLES]
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+print('built', len(urls), 'pages ->', OUT)
