@@ -75,7 +75,7 @@ def head(title, desc, path, extra='', og='website', noindex=False):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {ni}<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
-{extra}<link rel="stylesheet" href="/assets/style.css">
+{extra}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
 </head><body>
 <header><div class="wrap"><a class="logo" href="/"><i>🐾</i><span>{NAME}<small>{TAG}</small></span></a>
 <nav><a href="/#areas">区から探す</a><a href="/guide/">ガイド</a><a href="/sitter/">シッターの方へ</a><a href="/about.html">運営者</a><a class="cta" href="/request.html">シッターを探す</a></nav></div></header>
