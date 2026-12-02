@@ -49,6 +49,24 @@ form .chk label{display:inline-block;font-weight:400;margin:4px 16px 4px 0}form 
 footer{background:#24323a;color:#d5dde0;padding:36px 0 90px;font-size:14px}footer a{color:#d5dde0;margin-right:16px}
 .disclose{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--sub);margin:18px 0}
 .fixed-cta{display:none}
+.logo img{height:46px;width:auto;display:block}
+.hero2{background:#fff;overflow:hidden}.hero2 .in{display:grid;grid-template-columns:1.05fr 1fr;min-height:520px}
+.hero2 .txt{padding:64px 40px 56px max(20px,calc((100vw - 1040px)/2 + 20px));background:linear-gradient(160deg,#f2f8f5,#fff)}
+.hero2 .badge{display:inline-block;background:var(--soft);color:var(--main);font-weight:800;padding:5px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.hero2 h1{font-size:clamp(27px,3vw,38px);line-height:1.45;margin:0 0 18px;color:#1f3d36}.hero2 h1 em{font-style:normal;color:var(--main);background:linear-gradient(transparent 62%,#ffe3a3 62%)}
+.hero2 p{font-size:17.5px;color:var(--sub);margin:0 0 22px}
+.hero2 ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px}.hero2 ul li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}.hero2 ul li:before{content:"✓ ";color:var(--main)}
+.hero2 .ph{background:url(/assets/img/hero.webp) center/cover no-repeat;position:relative}
+.hero2 .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f6fbf8 0,rgba(255,255,255,0) 18%)}
+.btn.line{background:#fff;color:var(--main);border:2px solid var(--main);margin-left:8px}
+.trust{background:var(--main);color:#fff}.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 20px;text-align:center;font-weight:700;font-size:15px}.trust b{display:block;font-size:24px;color:var(--acc)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.split img{width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(36,50,58,.12);aspect-ratio:4/3;object-fit:cover}
+.card.ph{padding:0;overflow:hidden}.card.ph img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.card.ph div{padding:16px 18px}
+.icon{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px}
+.page-hero{height:220px;background-size:cover;background-position:center;position:relative}.page-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(31,61,54,.55),rgba(31,61,54,.05))}
+.article img.eye{width:100%;border-radius:14px;aspect-ratio:16/7;object-fit:cover;margin:0 0 20px}
+.credit{font-size:12px;color:#9aa5ab}
+@media(max-width:900px){.hero2 .in{grid-template-columns:1fr}.hero2 .ph{height:260px;order:-1}.hero2 .ph:after{background:linear-gradient(0deg,#f2f8f5 0,rgba(255,255,255,0) 30%)}.hero2 .txt{padding:28px 20px 36px}.split{grid-template-columns:1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.btn.line{margin:10px 0 0}}
 @media(max-width:700px){nav{display:none}.logo{font-size:17px}.btn.ghost{margin:10px 0 0}.logo small{display:none}
 .fixed-cta{display:block;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 16px;z-index:20;text-align:center}.fixed-cta .btn{display:block;padding:13px}}
 """
@@ -60,16 +78,16 @@ def head(title, desc, path, extra='', og='website'):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOM}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#2f6f62">
 {extra}<link rel="stylesheet" href="/assets/style.css">
 </head><body>
-<header><div class="wrap"><a class="logo" href="/"><i>入</i><span>{NAME}<small>東京23区の老人ホーム・介護施設探し</small></span></a>
+<header><div class="wrap"><a class="logo" href="/" aria-label="{NAME} トップ"><img src="/assets/img/logo-t.webp" alt="{NAME}" width="140" height="51"></a>
 <nav><a href="/#areas">区から探す</a><a href="/guide/">施設選びガイド</a><a href="/#flow">相談の流れ</a><a href="/about.html">運営者</a><a class="cta" href="/contact.html">無料で相談</a></nav></div></header>
 '''
 FOOT = f'''<footer><div class="wrap">
 <p><a href="/">トップ</a><a href="/#areas">区から探す</a><a href="/guide/">施設選びガイド</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">ご相談フォーム</a></p>
 <p>当相談室は、ご紹介した施設へのご入居が決まった場合に、施設の運営事業者から紹介料を受け取ることがあります。ご相談者さまのご負担はありません。入居の契約は、ご本人・ご家族と施設の間で直接結ばれます。</p>
-<p>© {NAME}</p></div></footer>
+<p class="credit">写真：Pexels（商用利用可のフリー素材）</p><p>© {NAME}</p></div></footer>
 <div class="fixed-cta"><a class="btn" href="/contact.html">無料で入居相談する（24時間受付）</a></div>
 </body></html>
 '''
@@ -103,7 +121,7 @@ TYPES = [
 WARDS = [('chiyoda','千代田区'),('chuo','中央区'),('minato','港区'),('shinjuku','新宿区'),('bunkyo','文京区'),('taito','台東区'),('sumida','墨田区'),('koto','江東区'),('shinagawa','品川区'),('meguro','目黒区'),('ota','大田区'),('setagaya','世田谷区'),('shibuya','渋谷区'),('nakano','中野区'),('suginami','杉並区'),('toshima','豊島区'),('kita','北区'),('arakawa','荒川区'),('itabashi','板橋区'),('nerima','練馬区'),('adachi','足立区'),('katsushika','葛飾区'),('edogawa','江戸川区')]
 
 AREAS = {}
-AREAS['edogawa'] = dict(
+AREAS['edogawa'] = dict(img='care',
  title='江戸川区の老人ホーム・介護施設探し｜費用の目安・特養の申込み・相談先',
  desc='江戸川区で老人ホーム・介護施設を探す方へ。施設の種類と費用の目安、特養の申込みの流れ、区の補助制度や相談窓口、エリアごとの探し方を整理しました。無料の入居相談も受け付けています。',
  h1='江戸川区で老人ホーム・介護施設を探す方へ',
@@ -141,7 +159,7 @@ AREAS['edogawa'] = dict(
 <details><summary>江戸川区の外の施設も紹介してもらえますか？</summary><p>はい。葛飾区・江東区・墨田区や、千葉県の市川市・浦安市など、ご家族が通いやすい範囲でご相談に応じます。</p></details>
 ''')
 
-AREAS['meguro'] = dict(
+AREAS['meguro'] = dict(img='home',
  title='目黒区の老人ホーム・介護施設探し｜費用の目安・特養の申込み・相談先',
  desc='目黒区で老人ホーム・介護施設を探す方へ。施設の種類と費用の目安、特養の申込みの条件、近くの区もあわせた探し方を整理しました。無料の入居相談も受け付けています。',
  h1='目黒区で老人ホーム・介護施設を探す方へ',
@@ -255,35 +273,37 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
+GIMG={'types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
 def guide_cards():
-    return '<div class="grid">'+''.join(f'<a class="card" href="/guide/{s}/"><h3>{t.split("｜")[0]}</h3><p>{d[:62]}…</p></a>' for s,t,d,b in ARTICLES)+'</div>'
+    return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
 # ---------- トップ ----------
 top = head(f'{NAME}｜東京23区の老人ホーム・介護施設探しを無料でお手伝い','東京23区で老人ホーム・介護施設を探しているご家族のための無料相談窓口です。ご本人の状態・ご予算・希望の地域から、合う施設の候補選び・費用の比較・見学の日程調整までお手伝いします。','/',sd_org()+sd_faq())
-top += f'''<div class="hero"><div class="wrap"><span class="badge">相談無料・フォームで24時間受付</span>
-<h1>老人ホーム探し、<br>ご家族だけで抱えこまないでください。</h1>
-<p>東京23区の老人ホーム・介護施設を、ご本人の状態・ご予算・通いやすさから一緒に探します。施設の比較、空き状況の確認、見学の日程調整までお手伝いします。</p>
-<ul><li>相談・紹介は無料</li><li>{REPLY}にご返信</li><li>無理な勧誘はしません</li></ul>
-<a class="btn" href="/contact.html">無料で入居相談する</a><a class="btn ghost" href="/guide/types/">施設の種類を知る</a></div></div>
+top += f'''<div class="hero2"><div class="in"><div class="txt"><span class="badge">東京23区・相談無料・24時間受付</span>
+<h1>老人ホーム探し、<br><em>ご家族だけで</em><br>抱えこまないでください。</h1>
+<p>ご本人の状態・ご予算・通いやすさから、東京23区の老人ホーム・介護施設を一緒に探します。費用の比較、空き状況の確認、見学の日程調整までお手伝いします。</p>
+<ul><li>相談・紹介は無料</li><li>{REPLY}にご返信</li><li>無理な勧誘なし</li></ul>
+<a class="btn" href="/contact.html">無料で入居相談する</a><a class="btn line" href="/guide/types/">施設の種類を知る</a></div><div class="ph" role="img" aria-label="笑顔で寄り添う母と娘"></div></div></div>
+<div class="trust"><div class="wrap"><div><b>0円</b>相談・紹介・見学調整</div><div><b>23区</b>どの区でも相談OK</div><div><b>24時間</b>フォームで受付</div><div><b>{REPLY.replace('以内','')}</b>以内にご返信</div></div></div>
 <section class="white"><div class="wrap"><h2>こんなお悩みはありませんか？</h2><p class="lead">施設探しは、多くのご家族にとって初めての経験です。</p>
 <div class="grid">
-<div class="card"><h3>退院までに決めないといけない</h3><p>病院から退院の日を言われたが、自宅で介護するのは難しい。</p></div>
-<div class="card"><h3>費用がいくらかかるか分からない</h3><p>月額や入居金の幅が大きく、何を比べればいいか分からない。</p></div>
-<div class="card"><h3>施設の種類が多すぎる</h3><p>特養・有料老人ホーム・サ高住…どれが合うのか分からない。</p></div>
-<div class="card"><h3>仕事をしながら探す時間がない</h3><p>平日に何か所も問い合わせたり見学したりするのが難しい。</p></div>
+<div class="card"><div class="icon">🏥</div><h3>退院までに決めないといけない</h3><p>病院から退院の日を言われたが、自宅で介護するのは難しい。</p></div>
+<div class="card"><div class="icon">💴</div><h3>費用がいくらかかるか分からない</h3><p>月額や入居金の幅が大きく、何を比べればいいか分からない。</p></div>
+<div class="card"><div class="icon">🏠</div><h3>施設の種類が多すぎる</h3><p>特養・有料老人ホーム・サ高住…どれが合うのか分からない。</p></div>
+<div class="card"><div class="icon">⏰</div><h3>仕事をしながら探す時間がない</h3><p>平日に何か所も問い合わせたり見学したりするのが難しい。</p></div>
 </div></div></section>
 <section id="areas"><div class="wrap"><h2>東京23区の区から探す</h2><p class="lead">区ごとの施設の傾向、費用の目安、公的な相談先をまとめています。ほかの区も、ご相談はすべて受け付けています。</p>
 {area_grid()}</div></section>
 <section class="white"><div class="wrap"><h2>老人ホーム・介護施設の種類</h2><p class="lead">ご本人の要介護度・認知症の有無・ご予算で、合う施設の種類が変わります。</p>
-<div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in TYPES)}</div>
+<img src="/assets/img/facility.webp" alt="介護施設の共用スペース" loading="lazy" style="width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px;margin-bottom:18px"><div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in TYPES)}</div>
 <p style="margin-top:18px"><a href="/guide/types/">施設の種類と違いをくわしく見る →</a></p></div></section>
-<section id="flow"><div class="wrap"><h2>ご相談の流れ</h2><p class="lead">フォームの入力は3分ほどです。分からない項目は「分からない」で大丈夫です。</p>
+<section id="flow"><div class="wrap split"><div><h2>ご相談の流れ</h2><p class="lead">フォームの入力は3分ほどです。分からない項目は「分からない」で大丈夫です。</p>
 <ol class="steps"><li><b>フォームからご相談</b>　ご本人の状態・ご予算・希望の地域をお知らせください（24時間受付）。</li>
 <li><b>メールでご返信</b>　{REPLY}に、確認したいことや候補の考え方をご連絡します。</li>
 <li><b>候補の施設をご提案</b>　条件に合う施設の費用・特徴・空き状況を比べてお伝えします。</li>
 <li><b>見学の日程調整</b>　ご希望の施設の見学日程を調整します。</li>
-<li><b>ご入居・契約</b>　契約はご本人・ご家族と施設の間で直接結びます。入居後のご相談も受け付けます。</li></ol></div></section>
-<section class="white"><div class="wrap"><h2>当相談室が大切にしていること</h2>
+<li><b>ご入居・契約</b>　契約はご本人・ご家族と施設の間で直接結びます。入居後のご相談も受け付けます。</li></ol></div><img src="/assets/img/consult.webp" alt="施設探しの相談をする家族" loading="lazy"></div></section>
+<section class="white"><div class="wrap"><div class="split" style="margin-bottom:28px"><img src="/assets/img/family.webp" alt="寄り添う高齢の母と娘" loading="lazy"><div><h2>当相談室が大切にしていること</h2><p>施設選びは、ご本人のこれからの暮らしを決める大切なことです。私たちは、ご本人とご家族の気持ちを第一に、中立の立場で候補を一緒に考えます。</p></div></div>
 <div class="grid">
 <div class="card"><h3>ご本人に合うことを最優先</h3><p>紹介料の有無や金額で、おすすめする施設を変えることはありません。</p></div>
 <div class="card"><h3>無理にすすめません</h3><p>情報収集だけ、在宅介護を続けるかの相談だけでも大丈夫です。</p></div>
@@ -302,7 +322,7 @@ for slug,a in AREAS.items():
     c,cld = crumb([('トップ','/'),('区から探す','/#areas'),(ward,None)])
     h = head(a['title'],a['desc'],f'/area/{slug}/',cld,'article')
     others = ' '.join(f'<a href="/area/{s}/">{dict(WARDS)[s]}</a>' for s in AREAS if s!=slug)
-    h += f'''<div class="page-head"><div class="wrap">{c}<h1>{a['h1']}</h1><p class="meta">更新日：{TODAY}</p></div></div>
+    h += f'''<div class="page-hero" style="background-image:url(/assets/img/{a.get('img','care')}.webp)"></div><div class="page-head"><div class="wrap">{c}<h1>{a['h1']}</h1><p class="meta">更新日：{TODAY}</p></div></div>
 <section><div class="wrap article">{a['body']}{CTA}{DISCLOSE}
 <h2>施設選びガイド</h2><ul>{''.join(f'<li><a href="/guide/{s}/">{t.split("｜")[0]}</a></li>' for s,t,d,b in ARTICLES)}</ul>
 <p class="note">ほかの区：{others}　／　<a href="/#areas">23区すべてを見る</a></p></div></section>'''+FOOT
@@ -317,7 +337,7 @@ for slug,title,desc,body in ARTICLES:
     areas = ' '.join(f'<a href="/area/{s}/">{dict(WARDS)[s]}</a>' for s in AREAS)
     h = head(title,desc,f'/guide/{slug}/',cld+ld,'article')
     h += f'''<div class="page-head"><div class="wrap">{c}<h1>{title}</h1><p class="meta">更新日：{TODAY}</p></div></div>
-<section><div class="wrap article">{body}{CTA}{DISCLOSE}
+<section><div class="wrap article"><img class="eye" src="/assets/img/{GIMG.get(slug,'family')}.webp" alt="" loading="lazy">{body}{CTA}{DISCLOSE}
 <h2>あわせて読みたい</h2><ul>{rel}</ul><p class="note">区ごとの情報：{areas}　／　<a href="/#areas">23区から探す</a></p></div></section>'''+FOOT
     w(f'/guide/{slug}/', h)
 
