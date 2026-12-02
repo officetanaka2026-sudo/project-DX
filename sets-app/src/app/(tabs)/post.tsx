@@ -13,7 +13,7 @@ import { C, F } from '../../lib/theme';
 import { Chip, T } from '../../components/ui';
 import { Sea } from '../../components/Sea';
 
-const MAX_SEC = 15;
+const MAX_SEC = 60; // セット間隔（波が来る周期）を待てるよう最大60秒
 
 function Preview({ uri }: { uri: string }) {
   const player = useVideoPlayer(uri, (p) => { p.loop = true; p.muted = true; p.play(); });
@@ -99,7 +99,7 @@ export default function PostScreen() {
 
         <View style={s.badge}>
           <View style={[s.recDot, recording && { backgroundColor: '#FF3B30' }]} />
-          <Text style={s.badgeText}>0:{String(sec).padStart(2, '0')}</Text>
+          <Text style={s.badgeText}>{Math.floor(sec / 60)}:{String(sec % 60).padStart(2, '0')} / 1:00</Text>
         </View>
         {uri && (
           <Pressable style={s.retake} onPress={() => { setUri(undefined); setSec(0); }}>
