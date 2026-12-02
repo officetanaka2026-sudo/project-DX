@@ -374,6 +374,7 @@ const q=new URLSearchParams(location.search).get('area');if(q)document.getElemen
 document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,m=document.getElementById('msg'),b=document.getElementById('sb');
 const d=Object.fromEntries(new FormData(f));d.needs=[...f.querySelectorAll('[name=needs]:checked')].map(x=>x.value).join('、');d.consent=f.consent.checked;
 if(!d.name||!d.email||!d.relation||!d.care||!d.now||!d.area||!d.body||!d.consent){{m.textContent='必須の項目と同意のチェックをご確認ください。';m.style.color='#c8553d';return}}
+const T={{relation:'ご関係',age:'年齢',care:'要介護度',now:'現在の場所',area:'希望地域',budget:'予算(月)',when:'希望時期',needs:'気になること'}};const ls=[];for(const k of Object.keys(T)){{if(d[k])ls.push(T[k]+': '+d[k])}}d.type='老人ホーム入居相談室（rojinhome-soudan.com）';d.company=d.area;d.body=['【老人ホーム入居相談室の相談】'].concat(ls,['','--- 内容 ---',d.body,'','※要配慮個人情報の取扱いに同意済み。施設へ伝える前に本人の再同意を取ること']).join('\\n');
 b.disabled=true;m.textContent='送信しています…';m.style.color='';
 try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
 if(j.ok){{f.innerHTML='<div class="cta-box"><b>ご相談を受け付けました。</b><p>{REPLY}に、ご入力のメールアドレスへご返信します。迷惑メールフォルダもご確認ください。</p></div>';scrollTo(0,0)}}else{{m.textContent=j.error||'送信に失敗しました。';m.style.color='#c8553d';b.disabled=false}}}}
