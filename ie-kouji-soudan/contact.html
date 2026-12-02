@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無料で相談する｜家の工事相談所</title>
+<meta name="description" content="家の工事のご相談フォーム。屋根・外壁・水回り・伐採・空き家や民泊化など。内容を確認し、2営業日以内にご返信します。">
+<link rel="canonical" href="https://ie-kouji-soudan.com/contact.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="家の工事相談所"><meta property="og:title" content="無料で相談する｜家の工事相談所"><meta property="og:description" content="家の工事のご相談フォーム。屋根・外壁・水回り・伐採・空き家や民泊化など。内容を確認し、2営業日以内にご返信します。"><meta property="og:url" content="https://ie-kouji-soudan.com/contact.html"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+<header><div class="wrap"><a class="logo" href="/"><i>家</i>家の工事相談所</a>
+<nav><a href="/#kinds">工事の種類</a><a href="/guide/">工事ガイド</a><a href="/#flow">相談の流れ</a><a href="/about.html">運営者</a><a class="cta" href="/contact.html">無料で相談</a></nav></div></header>
+<div class="page-head"><div class="wrap"><h1>無料で相談する</h1></div></div><section><div class="wrap"><div class="article">
+<p>内容を確認し、2営業日以内にメールでご返信します。ご相談・ご紹介までは無料です。電話でのご連絡はしていません。</p><div class="disclose">【広告・紹介料の表示】当サイトは、ご相談内容に合う工事会社をご紹介し、成約時に工事会社から紹介料を受け取る場合があります。ご相談は無料で、紹介料が依頼者の負担になることはありません。</div>
+<form id="f">
+<input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<label>お名前（必須）</label><input name="name" required>
+<label>メールアドレス（必須）</label><input name="email" type="email" required>
+<label>物件の所在地（都道府県・市区町村）（必須）</label><input name="area" required placeholder="例）静岡県賀茂郡東伊豆町">
+<label>相談したい工事（複数選べます）</label><div class="chk"><label><input type="checkbox" name="kinds" value="屋根の工事">屋根の工事</label><label><input type="checkbox" name="kinds" value="外壁の工事">外壁の工事</label><label><input type="checkbox" name="kinds" value="水回りの工事">水回りの工事</label><label><input type="checkbox" name="kinds" value="内装の工事">内装の工事</label><label><input type="checkbox" name="kinds" value="伐採・外構">伐採・外構</label><label><input type="checkbox" name="kinds" value="コンクリート・基礎">コンクリート・基礎</label><label><input type="checkbox" name="kinds" value="空き家・古家の再生">空き家・古家の再生</label><label><input type="checkbox" name="kinds" value="空き家を宿にする">空き家を宿にする</label><label><input type="checkbox" name="kinds" value="まだ分からない">まだ分からない</label></div>
+<label>物件の状態</label><select name="stage"><option>すでに持っている・住んでいる</option><option>購入を検討している</option><option>購入済みで、これから使う</option><option>その他</option></select>
+<label>民泊・宿にする予定</label><select name="minpaku"><option>なし</option><option>検討している</option><option>予定している</option></select>
+<label>築年数（分かれば）</label><input name="age" placeholder="例）築40年">
+<label>希望時期（任意）</label><input name="when" placeholder="例）3か月以内／未定">
+<label>ご相談内容（必須）</label><textarea name="body" rows="7" required placeholder="例）屋根から雨漏りがしています。直す方法と、おおまかな費用を知りたいです。"></textarea>
+<p class="note">写真がある場合は、ご返信後にメールでお送りいただけます。</p>
+<label style="font-weight:400"><input type="checkbox" name="consent" required style="width:auto"> ご相談内容を、ご紹介する工事会社に提供することに同意します（必須）。<a href="/privacy.html">プライバシーポリシー</a></label>
+<p><button class="btn" type="submit" id="sb">送信する</button></p><p id="msg" role="status"></p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('msg'),b=document.getElementById('sb');b.disabled=true;m.textContent='送信中です…';
+const fd=new FormData(f);const o=Object.fromEntries(fd);o.kinds=fd.getAll('kinds').join('、');
+try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});const j=await r.json();
+if(j.ok){f.reset();m.textContent='送信しました。2営業日以内にメールでご返信します。';}else{m.textContent=j.error||'送信に失敗しました。';b.disabled=false;}}catch(_){m.textContent='送信に失敗しました。時間をおいて再度お試しください。';b.disabled=false;}});
+</script></div></div></section><footer><div class="wrap">
+<p><a href="/">トップ</a><a href="/guide/">工事ガイド</a><a href="/about.html">運営者情報</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a></p>
+<p>当サイトは工事会社から紹介料を受け取る場合があります。工事の契約は、依頼者と工事会社の間で直接結ばれます。</p>
+<p>© 家の工事相談所</p></div></footer>
+</body></html>
