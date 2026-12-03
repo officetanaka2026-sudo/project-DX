@@ -1,6 +1,8 @@
 # ペットシッターさがし 静的サイト生成。使い方: python3 build.py <出力先> <ドメイン 例 https://petsitter-sagashi.com>
 # 区ページは AREAS、記事は art() を足して再生成すれば、sitemap・一覧・内部リンクまで自動で更新される。
 import sys, os, json
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
@@ -66,6 +68,8 @@ footer{background:#33302c;color:#e2dbd3;padding:36px 0 90px;font-size:14px}foote
 .fixed-cta{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px;z-index:20}.fixed-cta .btn{flex:1;padding:12px 6px;font-size:15px;text-align:center}}
 """
 
+CSS += RICH_CSS + '.rh .badge{background:#fff;color:var(--main)}.chips li:before{color:#fff}.fin .btn{background:#fff;color:var(--main)}.btn.shine:after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent)}'
+
 def head(title, desc, path, extra='', og='website', noindex=False):
     url = DOM + path
     ni = '<meta name="robots" content="noindex">\n' if noindex else ''
@@ -75,7 +79,7 @@ def head(title, desc, path, extra='', og='website', noindex=False):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {ni}<meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
-{extra}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">
+{extra}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css">{js_flag()}<script src="/assets/rich.js" defer></script>
 </head><body>
 <header><div class="wrap"><a class="logo" href="/"><i>🐾</i><span>{NAME}<small>{TAG}</small></span></a>
 <nav><a href="/#areas">区から探す</a><a href="/guide/">ガイド</a><a href="/sitter/">シッターの方へ</a><a href="/about.html">運営者</a><a class="cta" href="/request.html">シッターを探す</a></nav></div></header>
@@ -382,39 +386,48 @@ def guide_cards():
 
 # ---------- トップ ----------
 top = head(f'{NAME}｜東京23区のペットシッター紹介（登録確認済み・飼い主は無料）',
- '東京23区で、犬・猫のお留守番や定期のお散歩、老犬老猫のケアを頼めるペットシッターを、無料で探しておつなぎします。動物取扱業の登録番号と保険を確認したシッターだけ。ペットシッターの登録も受付中です。','/',sd_org()+sd_faq())+f'''
-<div class="hero"><div class="wrap two"><div>
-<span class="badge">東京23区 ／ 飼い主さまは無料</span>
-<h1>旅行も、お仕事の日も。<br>おうちに来てくれるペットシッターを探そう</h1>
-<p>どこで何をしたいかを教えてください。動物取扱業の登録を確認したペットシッターの中から、合う人を探しておつなぎします。お世話の契約はシッターと直接。紹介料はかかりません。</p>
-<ul><li>登録番号を確認済み</li><li>保険の加入を確認</li><li>事前に顔合わせ</li></ul>
-<div class="doors">
-<a class="door" href="/request.html"><b>飼い主さま：シッターを探す →</b><span>地域・日程・ペットの情報を入力（約2分・無料）</span></a>
-<a class="door s" href="/sitter/"><b>シッターの方：登録する →</b><span>登録無料。成約したときだけ手数料</span></a>
-</div></div>
-<div class="hero-ph"><img src="/assets/img/hero.jpg" alt="笑顔のゴールデンレトリバー"><img class="sm a" src="/assets/img/cat-orange.jpg" alt="窓辺の茶トラ猫" loading="lazy"><img class="sm b" src="/assets/img/shiba.jpg" alt="窓辺でくつろぐ柴犬" loading="lazy"></div></div></div>
-
-<section class="white" id="menu"><div class="wrap"><h2>こんなときに頼めます</h2><p class="lead">一度きりのお留守番から、毎週の定期のお世話まで。</p>
+ '東京23区で、犬・猫のお留守番や定期のお散歩、老犬老猫のケアを頼めるペットシッターを、無料で探しておつなぎします。動物取扱業の登録番号と保険を確認したシッターだけ。ペットシッターの登録も受付中です。','/',sd_org()+sd_faq())
+ward_opts = ''.join(f'<option>{n}</option>' for _,n in WARDS)+'<option>23区以外の東京都</option><option>神奈川県</option><option>埼玉県</option><option>千葉県</option>'
+_qf = quickform('飼い主の依頼（petsitter-sagashi.com）',
+  f'<label>お住まいの地域</label><select name="area" data-l="地域" required><option value="">選んでください</option>{ward_opts}</select>'
+  '<label>ペットの種類</label><select name="pet" data-l="ペット"><option value="">選ばない</option>'+''.join(f'<option>{x}</option>' for x in ['犬（小型）','犬（中型）','犬（大型）','猫','うさぎ・小動物','鳥','その他'])+'</select>'
+  '<label>日程・頻度</label><input name="when" data-l="日程・頻度" required placeholder="例）12/28〜1/3 の旅行中／毎週火・木の夕方">'
+  '<label>メールアドレス</label><input name="email" type="email" required placeholder="返信を受け取るアドレス">',
+  title='まずは30秒で、シッターを探す', sub='詳しいことや住所は、シッターが決まってからで大丈夫です。', btn='無料でシッターを探す', note='送信すると、ご依頼内容をシッターの紹介のためにシッターへ伝えることに同意したものとします。')
+top += rich_hero('/assets/img/hero.jpg','東京23区 ／ 飼い主さまは無料',
+  '旅行も、お仕事の日も。<br><em>おうちに来てくれるシッターを探そう</em>',
+  '地域・ペット・日程を送るだけ。動物取扱業の登録を確認したペットシッターの中から、合う人を探しておつなぎします。お世話の契約はシッターと直接です。',
+  ['登録番号を確認済み','保険の加入を確認','事前に顔合わせ','飼い主さまは無料'], _qf)
+top += trust([('free','飼い主さまは無料','紹介料もかかりません'),('shield','登録番号・保険を確認','確認できたシッターだけ'),('mail','電話しなくてOK','フォームとメールだけ'),('clock',f'{REPLY}にご返信','最短で数日で依頼できます')])
+top += f'''<section id="flow"><div class="wrap">{sec_head('HOW IT WORKS','連絡したあと、どうなる？','フォームを送ったあとのことは、こちらで進めます。')}
+{timeline([('フォームを送る','地域・ペット・日程だけ。住所は後で大丈夫です。','30秒'),('シッターをおつなぎ',f'合うシッターを探して、料金・登録番号・経験をメールでお知らせします。',REPLY),('顔合わせして、決める','ご自宅でシッターと顔合わせ。お世話の手順と鍵の受け渡しを決めます。','相性が合わなければお断りOK')])}
+<div class="two"><div class="me"><h3>飼い主さまがやること</h3><ul><li>フォームに地域・ペット・日程を書く</li><li>おつなぎされたシッターを見比べる</li><li>顔合わせして、納得できたら直接契約</li></ul></div><div class="we"><h3>こちらがやること</h3><ul><li>登録番号・保険を確認したシッターを探す</li><li>料金や経験を整理して、お知らせする</li><li>顔合わせまでの疑問に相談に乗る</li></ul></div></div>
+{DISCLOSE}
+<p style="text-align:center;margin-top:20px"><a class="btn shine" href="/request.html">無料でシッターを探す</a></p></div></section>
+<section class="white" id="menu"><div class="wrap">{sec_head('MENU','こんなときに頼めます','一度きりのお留守番から、毎週の定期のお世話まで。')}
 <div class="grid">{''.join(f'<div class="card"><img src="/assets/img/{im}.jpg" alt="{a}" loading="lazy"><h3>{a}</h3><p>{b}</p></div>' for (a,b),im in zip(MENUS,['two-dogs','shiba','cavalier','white-dog','cat-scarf']))}</div></div></section>
-
-<section id="flow"><div class="wrap"><h2>ご利用の流れ（飼い主さま）</h2><p class="lead">ご依頼から最短で数日。初めての方も、打ち合わせをしてから決められます。</p>
-<ol class="steps"><li><b>依頼フォームに入力</b>：地域・ペットの種類・日程・内容を書いて送信（無料）</li><li><b>シッターとのおつなぎ</b>：{REPLY}に、合うシッターを探して、メールでおつなぎ（料金・登録番号・経験）</li><li><b>事前の打ち合わせ</b>：ご自宅でシッターと顔合わせ。お世話の手順と鍵の受け渡しを決めます</li><li><b>シッターと直接契約</b>：料金はシッターに直接お支払い。お世話の様子は写真などで報告</li></ol>
-{DISCLOSE}</div></section>
-
-<section class="white" id="safe"><div class="wrap"><h2>安心して頼めるしくみ</h2>
+<section id="compare"><div class="wrap">{sec_head('COMPARE','ほかの預け方と比べて','どれが良い悪いではなく、ペットの性格や日程で選びやすいように並べました。')}
+{compare(['ペットシッターさがし','ペットホテル・預かり','自分で個人シッターを探す'],[
+ ('ペットの過ごす場所','いつものおうち','施設','いつものおうち'),
+ ('送り迎えの手間','なし','あり','なし'),
+ ('登録番号・保険の確認','確認したシッターだけ','施設による','自分で確認'),
+ ('事前の顔合わせ','◎','○','△'),
+ ('探す手間','フォームを送るだけ','施設を比べて予約','SNSなどで探して連絡'),
+ ('サービスの利用料','飼い主さまは無料（シッター料金のみ）','施設の料金','シッター料金のみ'),
+])}
+<p class="note" style="margin-top:12px">比較は一般的な傾向をまとめたものです。サービスによって異なります。</p></div></section>
+<section class="white" id="safe"><div class="wrap">{sec_head('SAFETY','安心して頼めるしくみ')}
 <div class="grid">
 <div class="card"><h3>登録番号を確認</h3><p>第一種動物取扱業（保管）の登録番号・有効期限・登録証の写しを確認したシッターだけをご紹介します。</p></div>
 <div class="card"><h3>保険の加入を確認</h3><p>お世話中のけがや物損に備える賠償責任保険の加入を確認しています。</p></div>
 <div class="card"><h3>必ず事前に顔合わせ</h3><p>初めてのシッターとは、お世話の前にご自宅で打ち合わせ。相性が合わなければお断りできます。</p></div>
 <div class="card"><h3>同じ人に続けて頼める</h3><p>気に入ったシッターには、定期のお世話や次の旅行も続けてお願いできます。</p></div>
 </div></div></section>
-
-<section id="areas"><div class="wrap"><h2>区からペットシッターを探す</h2><p class="lead">東京23区すべてで依頼を受け付けています。</p>{area_grid()}</div></section>
-
-<section class="white"><div class="wrap"><h2>ペットシッターの選び方ガイド</h2><p class="lead">料金の相場、登録番号の見方、猫のお留守番、シニア期のお世話など。</p>{guide_cards()}</div></section>
-
-<section><div class="wrap"><h2>よくあるご質問</h2>{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}{CTA}</div></section>
-'''+FOOT
+<section id="areas"><div class="wrap">{sec_head('AREA','区からペットシッターを探す','東京23区すべてで依頼を受け付けています。')}{area_grid()}</div></section>
+<section class="white"><div class="wrap">{sec_head('GUIDE','ペットシッターの選び方ガイド','料金の相場、登録番号の見方、猫のお留守番、シニア期のお世話など。')}{guide_cards()}</div></section>
+<section><div class="wrap" style="max-width:820px">{sec_head('FAQ','よくあるご質問')}{faq(FAQ)}</div></section>
+<section class="white"><div class="wrap" style="max-width:820px;text-align:center"><h2>ペットシッターの方へ</h2><p class="lead">登録は無料。第一種動物取扱業（保管）の登録がある方が対象です。飼い主さまとの契約が決まったときだけ手数料をいただきます。</p><a class="btn" href="/sitter/" style="background:var(--acc)">シッター登録について見る</a></div></section>
+'''+final_cta('大切なペットのお世話、まず気軽にご相談ください。','相談だけでも大丈夫です。フォームは30秒で送れます。',label='無料でシッターを探す',href='/request.html')+FOOT
 w('/index.html', top)
 
 # ---------- 区ページ ----------
@@ -447,7 +460,7 @@ def form_js(kind, done):
     return f'''<script>
 const p=new URLSearchParams(location.search);const a=p.get('area');if(a){{const s=document.querySelector('[name=area]');if(s)s.value=a;}}
 document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('msg');
-const d=Object.fromEntries(new FormData(f));d.kind='{kind}';d.pets=[...f.querySelectorAll('[name=pets]:checked')].map(x=>x.value).join('、');d.menus=[...f.querySelectorAll('[name=menus]:checked')].map(x=>x.value).join('、');
+const d=Object.fromEntries(new FormData(f));d.name=d.name||'（未記入）';d.kind='{kind}';d.pets=[...f.querySelectorAll('[name=pets]:checked')].map(x=>x.value).join('、');d.menus=[...f.querySelectorAll('[name=menus]:checked')].map(x=>x.value).join('、');
 const T={{area:'地域',town:'町名・駅',pets:'ペット',petinfo:'ペット詳細',menus:'内容',when:'日程・頻度',budget:'予算',regno:'登録番号',regpref:'登録自治体',hokan:'保管を含む',regexp:'有効期限',manager:'動物取扱責任者',insurance:'保険',price:'料金'}};const ls=[];for(const k of Object.keys(d)){{if(['name','email','body','consent','website','kind'].indexOf(k)>=0||!d[k])continue;ls.push((T[k]||k)+': '+d[k])}}d.type=d.kind==='sitter'?'シッター登録申込（petsitter-sagashi.com）':'飼い主の依頼（petsitter-sagashi.com）';d.company=d.area||'';d.body=['【ペットシッターさがし】'+(d.kind==='sitter'?'シッター登録申込':'新規依頼')].concat(ls,['','--- 内容 ---',d.body||'（記入なし）']).join('\\n');
 b.disabled=true;b.textContent='送信中…';
 try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
@@ -461,19 +474,19 @@ menus_chk = ''.join(f'<label><input type="checkbox" name="menus" value="{x}">{x}
 
 cb, cld = crumb([('トップ','/'),('シッターを探す',None)])
 w('/request.html', head(f'ペットシッターを探す（無料の依頼フォーム）｜{NAME}',f'ペットシッターの依頼フォームです。地域・ペットの種類・日程・お世話の内容をお知らせください。{REPLY}に、合うシッターをメールでおつなぎします。','/request.html',cld+'<style>.fixed-cta{display:none!important}</style>')+f'''
-<div class="page-head"><div class="wrap">{cb}<h1>ペットシッターを探す（無料）</h1><p class="meta">入力は約2分。{REPLY}にメールでご返信します。ご住所や鍵のことは、シッターが決まってからで大丈夫です。</p></div></div>
+<div class="page-head"><div class="wrap">{cb}<h1>ペットシッターを探す（無料）</h1><p class="meta">必須は地域・日程・メールの3つだけ。{REPLY}にメールでご返信します。ご住所や鍵のことは、シッターが決まってからで大丈夫です。</p></div></div>
 <section><div class="wrap" style="max-width:760px">
 <form id="f">
-<label>お名前<span class="req">必須</span></label><input name="name" required maxlength="60" autocomplete="name">
-<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" required maxlength="120" autocomplete="email">
 <label>お住まいの地域<span class="req">必須</span></label><select name="area" required><option value="">選んでください</option>{ward_opts}</select>
 <label>町名・最寄り駅<span class="opt">任意</span></label><input name="town" maxlength="80" placeholder="例：三軒茶屋駅の近く">
-<label>ペットの種類<span class="req">必須</span></label><div class="chk">{pets_chk}</div>
+<label>ペットの種類<span class="opt">任意</span></label><div class="chk">{pets_chk}</div>
 <label>頭数・年齢・性格・持病など<span class="opt">任意</span></label><input name="petinfo" maxlength="200" placeholder="例：猫2匹（3歳・12歳）、12歳の子は腎臓の薬あり">
-<label>頼みたい内容<span class="req">必須</span></label><div class="chk">{menus_chk}</div>
+<label>頼みたい内容<span class="opt">任意</span></label><div class="chk">{menus_chk}</div>
 <label>日程・頻度<span class="req">必須</span></label><input name="when" required maxlength="120" placeholder="例：12/28〜1/3、1日1回／毎週火・木の夕方">
 <label>ご予算の目安<span class="opt">任意</span></label><select name="budget"><option value="">選んでください</option><option>1回3,000円以内</option><option>1回3,000〜5,000円</option><option>1回5,000円以上でもよい</option><option>わからない・相談したい</option></select>
 <label>そのほかのご要望<span class="opt">任意</span></label><textarea name="body" rows="5" maxlength="3000" placeholder="例：女性のシッターを希望／お散歩は30分くらい／写真で報告がほしい"></textarea>
+<label>メールアドレス<span class="req">必須（返信先）</span></label><input name="email" type="email" required maxlength="120" autocomplete="email">
+<label>お名前<span class="opt">任意（ニックネーム可）</span></label><input name="name" maxlength="60" autocomplete="name">
 <input name="website" style="display:none" tabindex="-1" autocomplete="off">
 <div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/terms.html" target="_blank">利用規約</a>と<a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意し、ご依頼内容をシッターの紹介のためにシッターへ伝えることに同意します。</label></div>
 <p style="margin-top:24px"><button class="btn" type="submit">送信する</button></p>
@@ -565,6 +578,7 @@ w('/privacy.html', head(f'プライバシーポリシー｜{NAME}',f'{NAME}に�
 # ---------- css / robots / sitemap ----------
 os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
 open(os.path.join(OUT,'assets','style.css'),'w').write(CSS)
+open(os.path.join(OUT,'assets','rich.js'),'w',encoding='utf-8').write(RICH_JS)
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 urls = ['/','/guide/','/request.html','/sitter/','/sitter-entry.html','/about.html','/terms.html','/privacy.html']+[f'/area/{s}/' for s in AREAS]+[f'/guide/{s}/' for s,*_ in ARTICLES]
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
