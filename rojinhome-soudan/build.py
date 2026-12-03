@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-03'
+TODAY = '2026-12-04'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -329,6 +329,83 @@ art('taikyo-jouken-yuryo','老人ホームを退去しなくてはならない�
 <p>契約前のチェックは<a href="/guide/yuryo-contract-check/">有料老人ホームの契約前に確認したいこと</a>にもまとめています。</p>
 ''')
 
+art('mitori-taiou-shisetsu','看取り（ターミナルケア）に対応している老人ホームの選び方',
+ '老人ホームで最期まで暮らせるかを確認するために、看取り対応の意味、施設の種類ごとの傾向、見学・契約前に聞きたい質問をまとめました。',
+ '''<div class="summary"><b>結論：</b>「看取り対応あり」と書かれていても、対応の範囲は施設ごとに違います。どんな状態まで・どんな医療体制で・ご家族がどう関わるのかを、契約前に具体的に確認することが大切です。</div>
+<h2>看取り対応とは</h2>
+<p>病状が重くなったとき、施設の職員や協力する医師・訪問看護と連携し、できるだけ住み慣れた部屋で最期を迎えられるようにする対応です。施設によって、体制や基準が大きく異なります。</p>
+<h2>種類ごとの傾向（一般的な傾向）</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>種類</th><th>傾向</th></tr>
+<tr><td>特養</td><td>看取りに取り組む施設が多いとされるが、施設ごとに体制は異なる</td></tr>
+<tr><td>介護付き有料老人ホーム</td><td>看護職員の配置や医療連携の体制は施設で差がある</td></tr>
+<tr><td>住宅型有料・サ高住</td><td>外部の訪問診療・訪問看護と連携して対応する形が多い</td></tr>
+<tr><td>グループホーム</td><td>対応する施設もあるが、医療的ケアの範囲に限りがある場合がある</td></tr></table>
+<h2>見学・契約前に聞きたい質問</h2>
+<ol class="steps"><li>これまでの看取りの実績（件数・どんな状態の方か）</li><li>看護職員の夜間の配置と、緊急時の連絡・医師の駆けつけ体制</li><li>対応できない医療的ケア（例：点滴、経管栄養、酸素など）があるか</li><li>最期が近づいたとき、ご家族は付き添い・宿泊できるか</li><li>看取りの方針について、本人・家族の意思をいつ、どう確認するか</li></ol>
+<p class="note">医療の判断は、主治医・ケアマネジャーとご相談ください。</p>
+<h2>退去の条件もあわせて確認</h2>
+<p>看取り対応の有無とあわせて、どんな状態になったら退去になるのかも重要です。<a href="/guide/taikyo-jouken-yuryo/">老人ホームを退去しなくてはならないのはどんなとき？</a>と、<a href="/guide/yuryo-contract-check/">有料老人ホームの契約前に確認したいこと</a>もご覧ください。見学の確認点は<a href="/guide/visit-checklist/">見学のチェックリスト</a>にまとめています。</p>
+''')
+
+art('sako-ju-erabikata','サービス付き高齢者向け住宅（サ高住）の選び方｜向いている方と確認点',
+ 'サ高住の仕組み、介護サービスの受け方、費用の考え方、契約前に確認したい点を、他の施設との違いとあわせて整理しました。',
+ '''<div class="summary"><b>結論：</b>サ高住は、「安否確認と生活相談」が付いた賃貸住宅で、介護が必要になったときは外部の介護サービスを使うのが基本です。要介護度が重くなったときの対応と、費用の内訳を契約前に確認しておくと安心です。</div>
+<h2>サ高住の特徴</h2>
+<ul><li>賃貸借契約（または利用権契約）で入居する住宅で、バリアフリーの構造</li><li>安否確認と生活相談のサービスが付く</li><li>食事、掃除、見守りなどのサービスは、住宅によってオプション</li><li>介護が必要な場合は、外部の介護事業所と契約して利用する形が基本</li></ul>
+<h2>向いている方・向かない場合</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>向いている</th><td>自立〜軽い介護の方で、自由度の高い暮らしを望む方</td></tr>
+<tr><th>注意が必要</th><td>介護度が重い、夜間の見守りが多く必要、認知症が進んでいる場合（住宅によって対応が異なる）</td></tr></table>
+<h2>費用の見方</h2>
+<p>家賃・共益費・生活支援サービス費・食費のほか、介護サービスの自己負担が別にかかります。月額の総額は、介護度や使うサービスで変わります。<a href="/guide/cost/">老人ホームの費用の目安</a>も参考にしてください。</p>
+<h2>契約前に確認したいこと</h2>
+<ol class="steps"><li>敷金・家賃以外に、入居時の費用がないか</li><li>夜間の職員の体制（常駐か、緊急通報か）</li><li>介護が重くなったとき、住み続けられるか</li><li>併設の介護事業所以外も選べるか</li><li>退去・住み替えのときの条件</li></ol>
+<p>種類の違いは<a href="/guide/types/">老人ホームの種類と違い</a>で比べています。</p>
+''')
+
+art('kaigotsuki-vs-jutakugata','介護付き有料老人ホームと住宅型有料老人ホームの違い｜費用と介護の受け方',
+ '介護付きと住宅型の違いを、介護サービスの受け方、費用の考え方、向いている方の面から整理しました。選ぶ前に確認したいことも解説します。',
+ '''<div class="summary"><b>結論：</b>介護付きは、施設の職員が介護サービスを提供し、費用が定額に近い形が多いのが特徴です。住宅型は、必要な介護サービスを外部の事業所から使う形で、使う量によって費用が変わります。</div>
+<h2>違いの整理</h2>
+<table><colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<tr><th>項目</th><th>介護付き</th><th>住宅型</th></tr>
+<tr><td>介護サービス</td><td>施設の職員が提供（特定施設入居者生活介護の指定）</td><td>外部の介護事業所と個別に契約して利用</td></tr>
+<tr><td>費用の形</td><td>介護度ごとの定額で、月額の見通しが立てやすい</td><td>家賃・食費などに加え、使った介護サービス分が必要</td></tr>
+<tr><td>介護が重くなったとき</td><td>施設内で対応する体制がある</td><td>サービスの量が増え、費用も増える。限界の基準を確認</td></tr></table>
+<h2>どちらを選ぶかの考え方</h2>
+<ul><li>今は元気で、将来に備えたい：住宅型で、必要になってから介護を足す選択肢も</li><li>すでに介護度が高い：介護付き、または特養など、介護体制を重視</li><li>費用を読みやすくしたい：定額に近い介護付き</li></ul>
+<h2>確認したいこと</h2>
+<p>どちらも、入居時の費用（前払金）と、退去・状態が変わったときの対応を確認してください。<a href="/guide/yuryo-contract-check/">契約前に確認したいこと</a>に詳しくまとめています。特養や老健との違いは<a href="/guide/roken-vs-tokuyo/">老健と特養の違い</a>をご覧ください。</p>
+''')
+
+art('short-stay-tsukaikata','ショートステイの使い方｜在宅介護の負担を軽くする方法と、申込みの流れ',
+ 'ショートステイ（短期入所）の仕組み、使える場面、申込みの流れ、利用前に確認したいことを整理しました。在宅介護を続けながら休息をとる方法として解説します。',
+ '''<div class="summary"><b>結論：</b>ショートステイは、介護するご家族の用事や休息のために、数日〜数週間、施設に泊まって介護を受けられる介護保険のサービスです。ケアマネジャーに相談して早めに予約を取ると、使いやすくなります。</div>
+<h2>ショートステイとは</h2>
+<p>要介護・要支援の認定を受けた方が、特養などの施設に短期間宿泊するサービスです。食事・入浴・排せつなどの介護や、機能訓練を受けられます。使える日数や費用は、要介護度や支給限度額などの条件で変わります。</p>
+<h2>使われる主な場面</h2>
+<ul><li>介護するご家族の病気・冠婚葬祭・出張</li><li>介護の疲れで、休息が必要なとき</li><li>退院後、自宅の準備が整うまでの間</li><li>施設入居を検討していて、体験として使いたいとき</li></ul>
+<h2>申込みの流れ</h2>
+<ol class="steps"><li>担当のケアマネジャーに相談する（ケアプランに組み込む）</li><li>利用したい施設に、空き状況を確認して予約する</li><li>持ち物・服薬・医療情報を施設に伝える</li><li>利用後は、本人の様子をケアマネジャーと共有する</li></ol>
+<h2>注意したいこと</h2>
+<ul><li>人気のある時期（年末年始・連休）は、早めに予約が埋まる</li><li>食費・滞在費などは、介護保険の自己負担とは別にかかる</li><li>慣れない環境で、本人が不安になる場合がある。短い日数から試す方法も</li></ul>
+<p>要介護認定がまだの場合は、<a href="/guide/youkaigo-nintei-flow/">要介護認定の申請から結果まで</a>をご覧ください。施設入居を考え始めたら、<a href="/guide/types/">施設の種類と違い</a>もあわせてご確認ください。</p>
+''')
+
+art('zaitaku-kaigo-genkai','在宅介護の限界を感じたら｜施設を考えるサインと、家族でできる準備',
+ '在宅介護が難しくなってきたときのサイン、施設入居を考え始める目安、ご家族でできる準備、ケアマネジャーへの相談の仕方を整理しました。',
+ '''<div class="summary"><b>結論：</b>「介護する人の心身が限界に近い」「本人の安全を守れなくなってきた」と感じたら、施設を考え始めるタイミングです。一人で抱えず、ケアマネジャーや地域包括支援センターに早めに相談してください。</div>
+<h2>施設を考え始めるサインの例</h2>
+<ul><li>介護する人の睡眠不足・疲れが続き、体調をくずしている</li><li>夜間の見守りや排せつの介助が増え、休めない</li><li>転倒や徘徊など、本人の安全に不安がある</li><li>仕事や自分の生活との両立が難しい</li><li>介護で、家族の関係がぎくしゃくしてきた</li></ul>
+<h2>家族でできる準備</h2>
+<ol class="steps"><li><b>状況を書き出す</b>：いつ・何に困っているかを記録する</li><li><b>家族で話し合う</b>：誰が何をどこまでできるか、費用はどう分担するか</li><li><b>相談する</b>：ケアマネジャー・地域包括支援センターに現状を伝える</li><li><b>情報を集める</b>：費用・施設の種類・見学を、早めに</li></ol>
+<h2>施設以外の選択肢も</h2>
+<p>デイサービスやショートステイを増やす、訪問介護を入れるなどで、在宅を続けられる場合もあります。<a href="/guide/short-stay-tsukaikata/">ショートステイの使い方</a>も参考にしてください。</p>
+<h2>本人の気持ちを大切に</h2>
+<p>ご本人が施設を望まないこともあります。いきなり決めず、見学や体験から始める方法があります。<a href="/guide/visit-checklist/">見学のチェックリスト</a>と、<a href="/guide/ninchisho-group-home/">認知症の方の施設の選び方</a>もご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -351,7 +428,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
+GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
