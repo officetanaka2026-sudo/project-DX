@@ -1,6 +1,8 @@
 # 老人ホーム入居相談室 静的サイト生成。使い方: python3 build.py <出力先> <ドメイン 例 https://rojinhome-soudan.com>
 # 区ページは AREAS、記事は art() を足して再生成すれば、sitemap・一覧・内部リンクまで自動で更新される。
 import sys, os, json, shutil
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
 TODAY = '2026-12-03'
@@ -71,6 +73,8 @@ footer{background:#24323a;color:#d5dde0;padding:36px 0 90px;font-size:14px}foote
 .fixed-cta{display:block;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 16px;z-index:20;text-align:center}.fixed-cta .btn{display:block;padding:13px}}
 """
 
+CSS += RICH_CSS
+
 def head(title, desc, path, extra='', og='website'):
     url = DOM + path
     return f'''<!DOCTYPE html>
@@ -79,7 +83,7 @@ def head(title, desc, path, extra='', og='website'):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og}"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOM}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#2f6f62">
-{extra}<link rel="stylesheet" href="/assets/style.css">
+{extra}<link rel="stylesheet" href="/assets/style.css">{js_flag()}<script src="/assets/rich.js" defer></script>
 </head><body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="{NAME} トップ"><img src="/assets/img/logo-t.webp" alt="{NAME}" width="140" height="51"></a>
 <nav><a href="/#areas">区から探す</a><a href="/guide/">施設選びガイド</a><a href="/#flow">相談の流れ</a><a href="/about.html">運営者</a><a class="cta" href="/contact.html">無料で相談</a></nav></div></header>
@@ -353,41 +357,53 @@ def guide_cards():
 
 # ---------- トップ ----------
 top = head(f'{NAME}｜東京23区の老人ホーム・介護施設探しを無料でお手伝い','東京23区で老人ホーム・介護施設を探しているご家族のための無料相談窓口です。ご本人の状態・ご予算・希望の地域から、合う施設の候補選び・費用の比較・見学の日程調整までお手伝いします。','/',sd_org()+sd_faq())
-top += f'''<div class="hero2"><div class="in"><div class="txt"><span class="badge">東京23区・相談無料・24時間受付</span>
-<h1>老人ホーム探し、<br><em>ご家族だけで</em><br>抱えこまないでください。</h1>
-<p>どの地域で、どんな施設を探しているかを教えてください。ご本人の状態・ご予算・通いやすさに合う東京23区の老人ホーム・介護施設を探して、おつなぎします。費用の比較、空き状況の確認、見学の日程調整までお手伝いします。</p>
-<ul><li>相談・施設探しは無料</li><li>{REPLY}にご返信</li><li>無理な勧誘なし</li></ul>
-<a class="btn" href="/contact.html">無料で入居相談する</a><a class="btn line" href="/guide/types/">施設の種類を知る</a></div><div class="ph" role="img" aria-label="笑顔で寄り添う母と娘"></div></div></div>
-<div class="trust"><div class="wrap"><div><b>0円</b>相談・施設探し・見学調整</div><div><b>23区</b>どの区でも相談OK</div><div><b>24時間</b>フォームで受付</div><div><b>{REPLY.replace('以内','')}</b>以内にご返信</div></div></div>
-<section class="white"><div class="wrap"><h2>こんなお悩みはありませんか？</h2><p class="lead">施設探しは、多くのご家族にとって初めての経験です。</p>
+_qf = quickform('老人ホーム入居相談室（rojinhome-soudan.com）',
+  '<label>希望の地域（区・市・駅など）</label><input name="area" data-l="希望地域" required placeholder="例）江戸川区、小岩駅の近く">'
+  '<label>ご本人の状態</label><select name="care" data-l="要介護度"><option value="">選ばない</option>'+''.join(f'<option>{x}</option>' for x in ['自立','要支援1・2','要介護1','要介護2','要介護3','要介護4','要介護5','申請中','分からない'])+'</select>'
+  '<label>メールアドレス</label><input name="email" type="email" required placeholder="返信を受け取るアドレス">'
+  '<label>困っていること <span style="font-weight:400;color:#777">（任意）</span></label><textarea name="body0" data-l="内容" rows="2" placeholder="例）母が来月退院予定で、自宅での介護が難しい"></textarea>',
+  title='まずは30秒で、気軽に相談', btn='無料で入居相談する', note='送信すると、ご相談内容を施設探しのために取り扱うことに同意したものとします。施設に情報を伝える前には、あらためて確認のご連絡をします。')
+top += rich_hero('/assets/img/consult.webp','東京23区・相談無料・24時間受付',
+  '老人ホーム探し、<br><em>ご家族だけで抱えこまないでください。</em>',
+  '地域とご本人の状態を送るだけ。ご予算・通いやすさに合う施設を探して、費用の比較から見学の日程調整までお手伝いします。',
+  ['相談・施設探しは無料',f'{REPLY}にご返信','無理な勧誘なし','電話不要'], _qf)
+top += trust([('free','相談も施設探しも無料','ご相談者さまの負担はありません'),('mail','電話しなくてOK','フォームとメールだけ'),('clock','24時間受付',f'{REPLY}にご返信'),('hand','無理にすすめません','情報収集だけでも大丈夫')])
+top += f'''<section id="flow"><div class="wrap">{sec_head('HOW IT WORKS','連絡したあと、どうなる？','フォームを送ったあとのことは、こちらで進めます。あなたがやることは、最初の連絡だけです。')}
+{timeline([('フォームを送る','地域とご本人の状態だけ。分からない項目は空欄で大丈夫です。','30秒〜3分'),('メールでご返信',f'確認したいことと、候補の考え方をご連絡します。',REPLY),('候補の提案・見学調整','条件に合う施設の費用・特徴・空き状況を比べてお伝えし、見学日程を調整します。','状況に合わせて')])}
+<div class="two"><div class="me"><h3>ご家族がやること</h3><ul><li>フォームに地域とご本人の状態を書く</li><li>提案された候補を見比べる</li><li>見学して、納得できた施設を選ぶ</li></ul></div><div class="we"><h3>こちらがやること</h3><ul><li>条件に合う施設を探す</li><li>費用・空き状況の確認、見学の日程調整</li><li>契約までの疑問に、中立の立場で相談に乗る</li></ul></div></div>
+<p class="note" style="text-align:center;margin-top:14px">契約は、ご本人・ご家族と施設の間で直接結びます。入居後のご相談も受け付けます。</p>
+<p style="text-align:center;margin-top:20px"><a class="btn shine" href="/contact.html">無料で入居相談する</a></p></div></section>
+<section class="white"><div class="wrap">{sec_head('WORRIES','こんなお悩みはありませんか？','施設探しは、多くのご家族にとって初めての経験です。')}
 <div class="grid">
 <div class="card"><div class="icon">🏥</div><h3>退院までに決めないといけない</h3><p>病院から退院の日を言われたが、自宅で介護するのは難しい。</p></div>
 <div class="card"><div class="icon">💴</div><h3>費用がいくらかかるか分からない</h3><p>月額や入居金の幅が大きく、何を比べればいいか分からない。</p></div>
 <div class="card"><div class="icon">🏠</div><h3>施設の種類が多すぎる</h3><p>特養・有料老人ホーム・サ高住…どれが合うのか分からない。</p></div>
 <div class="card"><div class="icon">⏰</div><h3>仕事をしながら探す時間がない</h3><p>平日に何か所も問い合わせたり見学したりするのが難しい。</p></div>
 </div></div></section>
-<section id="areas"><div class="wrap"><h2>東京23区の区から探す</h2><p class="lead">区ごとの施設の傾向、費用の目安、公的な相談先をまとめています。ほかの区も、ご相談はすべて受け付けています。</p>
+<section id="compare"><div class="wrap">{sec_head('COMPARE','ほかの探し方と比べて','どれが良い悪いではなく、「まず何から始めるか」で選びやすいように並べました。')}
+{compare(['老人ホーム入居相談室','老人ホーム検索・紹介サイト','自分で施設に問い合わせ'],[
+ ('最初にすること','地域とご本人の状態を送るだけ','条件を入力して施設を検索','施設を調べて、1か所ずつ連絡'),
+ ('費用の比較・空き状況の確認','お手伝いします','○','自分で確認'),
+ ('見学日程の調整','お手伝いします','サイトによる','自分で調整'),
+ ('電話番号の入力','不要（メールで返信）','サイトによる','施設ごとに電話'),
+ ('おすすめの決め方','紹介料の有無で変えません','サイトによる','－'),
+ ('相談の費用','無料','無料のサイトが多い','－'),
+])}
+<p class="note" style="margin-top:12px">比較は一般的な傾向をまとめたものです。サービスによって異なります。</p></div></section>
+<section class="white" id="areas"><div class="wrap">{sec_head('AREA','東京23区の区から探す','区ごとの施設の傾向、費用の目安、公的な相談先をまとめています。ほかの区も、ご相談はすべて受け付けています。')}
 {area_grid()}</div></section>
-<section class="white"><div class="wrap"><h2>老人ホーム・介護施設の種類</h2><p class="lead">ご本人の要介護度・認知症の有無・ご予算で、合う施設の種類が変わります。</p>
-<img src="/assets/img/facility.webp" alt="介護施設の共用スペース" loading="lazy" style="width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px;margin-bottom:18px"><div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in TYPES)}</div>
-<p style="margin-top:18px"><a href="/guide/types/">施設の種類と違いをくわしく見る →</a></p></div></section>
-<section id="flow"><div class="wrap split"><div><h2>ご相談の流れ</h2><p class="lead">フォームの入力は3分ほどです。分からない項目は「分からない」で大丈夫です。</p>
-<ol class="steps"><li><b>フォームからご相談</b>　ご本人の状態・ご予算・希望の地域をお知らせください（24時間受付）。</li>
-<li><b>メールでご返信</b>　{REPLY}に、確認したいことや候補の考え方をご連絡します。</li>
-<li><b>候補の施設をご提案</b>　条件に合う施設の費用・特徴・空き状況を比べてお伝えします。</li>
-<li><b>見学の日程調整</b>　ご希望の施設の見学日程を調整します。</li>
-<li><b>ご入居・契約</b>　契約はご本人・ご家族と施設の間で直接結びます。入居後のご相談も受け付けます。</li></ol></div><img src="/assets/img/consult.webp" alt="施設探しの相談をする家族" loading="lazy"></div></section>
-<section class="white"><div class="wrap"><div class="split" style="margin-bottom:28px"><img src="/assets/img/family.webp" alt="寄り添う高齢の母と娘" loading="lazy"><div><h2>当相談室が大切にしていること</h2><p>施設選びは、ご本人のこれからの暮らしを決める大切なことです。私たちは、ご本人とご家族の気持ちを第一に、中立の立場で候補を一緒に考えます。</p></div></div>
+<section><div class="wrap">{sec_head('TYPES','老人ホーム・介護施設の種類','ご本人の要介護度・認知症の有無・ご予算で、合う施設の種類が変わります。')}
+<img src="/assets/img/facility.webp" alt="穏やかに過ごす高齢の方々" loading="lazy" style="width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:16px;margin-bottom:18px"><div class="grid">{''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a,b in TYPES)}</div>
+<p style="margin-top:18px;text-align:center"><a href="/guide/types/">施設の種類と違いをくわしく見る →</a></p></div></section>
+<section class="white"><div class="wrap">{sec_head('OUR POLICY','当相談室が大切にしていること','施設選びは、ご本人のこれからの暮らしを決める大切なことです。ご本人とご家族の気持ちを第一に、中立の立場で候補を一緒に考えます。')}
 <div class="grid">
 <div class="card"><h3>ご本人に合うことを最優先</h3><p>紹介料の有無や金額で、おすすめする施設を変えることはありません。</p></div>
 <div class="card"><h3>無理にすすめません</h3><p>情報収集だけ、在宅介護を続けるかの相談だけでも大丈夫です。</p></div>
 <div class="card"><h3>個人情報は同意のうえで</h3><p>施設にご相談内容をお伝えするのは、ご相談者さまの同意をいただいてからです。</p></div>
 </div>{DISCLOSE}</div></section>
-<section><div class="wrap"><h2>施設選びガイド</h2><p class="lead">初めての施設探しで知っておきたいことをまとめました。</p>{guide_cards()}</div></section>
-<section class="white"><div class="wrap"><h2>よくあるご質問</h2>
-{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}
-{CTA}</div></section>
-'''+FOOT
+<section><div class="wrap">{sec_head('GUIDE','施設選びガイド','初めての施設探しで知っておきたいことをまとめました。')}{guide_cards()}</div></section>
+<section class="white"><div class="wrap" style="max-width:820px">{sec_head('FAQ','よくあるご質問')}{faq(FAQ)}</div></section>
+'''+final_cta('老人ホーム探しは、まず気軽にご相談ください。','情報収集だけでも大丈夫です。フォームは30秒から送れます。',label='無料で入居相談する')+FOOT
 w('/index.html', top)
 
 # ---------- 区ページ ----------
@@ -421,34 +437,37 @@ w('/guide/', head(f'施設選びガイド｜{NAME}','老人ホーム・介護施
 
 # ---------- 相談フォーム ----------
 opts = lambda xs: ''.join(f'<option>{x}</option>' for x in xs)
-form = head(f'無料の入居相談フォーム｜{NAME}','老人ホーム・介護施設の入居相談フォームです。ご本人の状態・ご予算・希望の地域をお知らせください。'+REPLY+'にメールでご返信します。','/contact.html','<style>.fixed-cta{display:none!important}</style>')
-form += f'''<div class="page-head"><div class="wrap"><h1>無料の入居相談フォーム</h1></div></div>
-<section><div class="wrap article">
-<p>3分ほどで入力できます。分からない項目は「分からない」を選んでください。内容を確認し、{REPLY}にメールでご返信します。</p>{DISCLOSE}
-<form id="f" novalidate>
-<label>ご相談者さまのお名前<span class="req">必須</span></label><input name="name" autocomplete="name" required>
-<label>メールアドレス<span class="req">必須</span></label><input name="email" type="email" autocomplete="email" required>
-<label>入居を考えている方とのご関係<span class="req">必須</span></label><select name="relation" required><option value="">選んでください</option>{opts(['ご本人','子','配偶者','子の配偶者','兄弟姉妹','その他のご親族','ケアマネジャー・病院の相談員','その他'])}</select>
-<label>入居を考えている方の年齢<span class="opt">任意</span></label><select name="age"><option value="">選んでください</option>{opts(['64歳以下','65〜74歳','75〜84歳','85〜94歳','95歳以上'])}</select>
-<label>要介護度<span class="req">必須</span></label><select name="care" required><option value="">選んでください</option>{opts(['自立','要支援1・2','要介護1','要介護2','要介護3','要介護4','要介護5','申請中','分からない'])}</select>
-<label>いまどちらにいらっしゃいますか<span class="req">必須</span></label><select name="now" required><option value="">選んでください</option>{opts(['ご自宅','病院（入院中）','老健など別の施設','その他'])}</select>
-<label>希望の地域（区・市・駅など）<span class="req">必須</span></label><input name="area" id="area" placeholder="例：江戸川区、小岩駅の近く" required>
-<label>月々のご予算（目安）<span class="opt">任意</span></label><select name="budget"><option value="">選んでください</option>{opts(['15万円未満','15〜20万円','20〜25万円','25〜30万円','30〜40万円','40万円以上','分からない'])}</select>
-<label>入居の希望時期<span class="opt">任意</span></label><select name="when"><option value="">選んでください</option>{opts(['できるだけ早く（1か月以内）','1〜3か月以内','半年以内','情報収集の段階'])}</select>
-<label>気になること<span class="opt">任意・複数可</span></label><div class="chk">{''.join(f'<label><input type="checkbox" name="needs" value="{x}">{x}</label>' for x in ['認知症がある','医療的なケアが必要','退院の日が決まっている','費用を抑えたい','夫婦で入りたい','本人が入居に前向きでない'])}</div>
-<label>ご相談内容<span class="req">必須</span></label><textarea name="body" rows="6" required placeholder="例：母（82歳・要介護2）が来月退院予定です。自宅での介護が難しく、江戸川区か近くで月20万円くらいの施設を探しています。"></textarea>
-<p class="note">病名など詳しい内容は、ご返信のあとに必要な範囲で伺います。ここでは書ける範囲で大丈夫です。</p>
+form = head(f'無料の入居相談フォーム｜{NAME}','老人ホーム・介護施設の入居相談フォームです。希望の地域とご相談内容だけで送れます。'+REPLY+'にメールでご返信します。','/contact.html','<style>.fixed-cta{display:none!important}</style>')
+form += f'''<div class="page-head"><div class="wrap"><h1>無料の入居相談フォーム</h1><p class="meta" style="margin:6px 0 0">必須は3つだけ。分からない項目は空欄で大丈夫です。</p></div></div>
+<section><div class="wrap"><div class="ct-wrap"><div>
+<form id="f" class="sf" novalidate>
+<label>希望の地域（区・市・駅など）<span class="opt">必須</span></label><input name="area" id="area" placeholder="例）江戸川区、小岩駅の近く" required>
+<label>ご相談内容<span class="opt">必須</span></label><textarea name="body" rows="5" required placeholder="例）母（82歳・要介護2）が来月退院予定です。自宅での介護が難しく、江戸川区か近くで月20万円くらいの施設を探しています。"></textarea>
+<label>メールアドレス<span class="opt">必須（返信先）</span></label><input name="email" type="email" autocomplete="email" required>
+<label>お名前<span class="opt">任意（ニックネーム可）</span></label><input name="name" autocomplete="name">
+<details><summary>もう少し詳しく伝える（任意）</summary>
+<label>入居を考えている方とのご関係</label><select name="relation"><option value="">選ばない</option>{opts(['ご本人','子','配偶者','子の配偶者','兄弟姉妹','その他のご親族','ケアマネジャー・病院の相談員','その他'])}</select>
+<label>年齢</label><select name="age"><option value="">選ばない</option>{opts(['64歳以下','65〜74歳','75〜84歳','85〜94歳','95歳以上'])}</select>
+<label>要介護度</label><select name="care"><option value="">選ばない</option>{opts(['自立','要支援1・2','要介護1','要介護2','要介護3','要介護4','要介護5','申請中','分からない'])}</select>
+<label>いまどちらにいらっしゃいますか</label><select name="now"><option value="">選ばない</option>{opts(['ご自宅','病院（入院中）','老健など別の施設','その他'])}</select>
+<label>月々のご予算（目安）</label><select name="budget"><option value="">選ばない</option>{opts(['15万円未満','15〜20万円','20〜25万円','25〜30万円','30〜40万円','40万円以上','分からない'])}</select>
+<label>入居の希望時期</label><select name="when"><option value="">選ばない</option>{opts(['できるだけ早く（1か月以内）','1〜3か月以内','半年以内','情報収集の段階'])}</select>
+<label>気になること（複数可）</label><div class="chk">{''.join(f'<label><input type="checkbox" name="needs" value="{x}">{x}</label>' for x in ['認知症がある','医療的なケアが必要','退院の日が決まっている','費用を抑えたい','夫婦で入りたい','本人が入居に前向きでない'])}</div>
+</details>
 <input name="website" style="display:none" tabindex="-1" autocomplete="off">
-<div class="chk" style="margin-top:20px"><label><input type="checkbox" name="consent" value="1" required><a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意し、ご相談内容（健康状態や要介護度を含む）を施設探しのために取り扱うことに同意します。施設に情報を伝える前には、あらためて確認のご連絡をいただきます。</label></div>
-<p style="text-align:center;margin-top:24px"><button class="btn" type="submit" id="sb">この内容で相談する（無料）</button></p>
+<div class="chk" style="margin-top:18px"><label><input type="checkbox" name="consent" value="1" required><a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意し、ご相談内容（健康状態や要介護度を含む）を施設探しのために取り扱うことに同意します。施設に情報を伝える前には、あらためて確認のご連絡をします。</label></div>
+<button class="btn shine big" type="submit" id="sb">この内容で相談する（無料）</button>
 <p id="msg" style="text-align:center;font-weight:700"></p>
-</form></div></section>
+<p class="qn">病名など詳しい内容は、ご返信のあとに必要な範囲で伺います。ここでは書ける範囲で大丈夫です。</p>
+{DISCLOSE}
+</form></div>
+<aside class="ct-side"><h3>送信したあとの流れ</h3><ol><li>内容を確認して、{REPLY}にメールで返信します</li><li>条件に合う施設の候補・費用・空き状況をお伝えします</li><li>見学の日程を調整します。契約はご本人・ご家族と施設の間で直接結びます</li></ol><p class="note" style="margin:10px 0 0">相談も施設探しも無料。当相談室から営業の電話をすることはありません。</p></aside></div></div></section>
 <script>
 const q=new URLSearchParams(location.search).get('area');if(q)document.getElementById('area').value=q;
 document.getElementById('f').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,m=document.getElementById('msg'),b=document.getElementById('sb');
 const d=Object.fromEntries(new FormData(f));d.needs=[...f.querySelectorAll('[name=needs]:checked')].map(x=>x.value).join('、');d.consent=f.consent.checked;
-if(!d.name||!d.email||!d.relation||!d.care||!d.now||!d.area||!d.body||!d.consent){{m.textContent='必須の項目と同意のチェックをご確認ください。';m.style.color='#c8553d';return}}
-const T={{relation:'ご関係',age:'年齢',care:'要介護度',now:'現在の場所',area:'希望地域',budget:'予算(月)',when:'希望時期',needs:'気になること'}};const ls=[];for(const k of Object.keys(T)){{if(d[k])ls.push(T[k]+': '+d[k])}}d.type='老人ホーム入居相談室（rojinhome-soudan.com）';d.company=d.area;d.body=['【老人ホーム入居相談室の相談】'].concat(ls,['','--- 内容 ---',d.body,'','※要配慮個人情報の取扱いに同意済み。施設へ伝える前に本人の再同意を取ること']).join('\\n');
+if(!d.email||!d.area||!d.body||!d.consent){{m.textContent='必須の項目と同意のチェックをご確認ください。';m.style.color='#c8553d';return}}
+const T={{relation:'ご関係',age:'年齢',care:'要介護度',now:'現在の場所',area:'希望地域',budget:'予算(月)',when:'希望時期',needs:'気になること'}};const ls=[];for(const k of Object.keys(T)){{if(d[k])ls.push(T[k]+': '+d[k])}}d.name=d.name||'（未記入）';d.type='老人ホーム入居相談室（rojinhome-soudan.com）';d.company=d.area;d.body=['【老人ホーム入居相談室の相談】'].concat(ls,['','--- 内容 ---',d.body,'','※要配慮個人情報の取扱いに同意済み。施設へ伝える前に再確認する。']).join('\\n');
 b.disabled=true;m.textContent='送信しています…';m.style.color='';
 try{{const r=await fetch('/api/contact',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(d)}});const j=await r.json();
 if(j.ok){{f.innerHTML='<div class="cta-box"><b>ご相談を受け付けました。</b><p>{REPLY}に、ご入力のメールアドレスへご返信します。迷惑メールフォルダもご確認ください。</p></div>';scrollTo(0,0)}}else{{m.textContent=j.error||'送信に失敗しました。';m.style.color='#c8553d';b.disabled=false}}}}
@@ -481,6 +500,7 @@ w('/privacy.html', head(f'プライバシーポリシー｜{NAME}',f'{NAME}に�
 # ---------- css / robots / sitemap ----------
 os.makedirs(os.path.join(OUT,'assets'),exist_ok=True)
 open(os.path.join(OUT,'assets/style.css'),'w').write(CSS)
+open(os.path.join(OUT,'assets/rich.js'),'w',encoding='utf-8').write(RICH_JS)
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOM}/sitemap.xml\n')
 urls = ['/','/guide/','/contact.html','/about.html','/privacy.html']+[f'/area/{s}/' for s in AREAS]+[f'/guide/{s}/' for s,*_ in ARTICLES]
 open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{DOM}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n')
