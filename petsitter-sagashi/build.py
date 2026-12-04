@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-04'
+TODAY = '2026-12-05'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies'}
+ARTIMG={'dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -449,6 +449,93 @@ art('hizuke-ippaku-rusuban','日帰り・1泊のお出かけ、ペットの留�
 <h2>シッターに頼むとき</h2>
 <p>1回だけの訪問から頼めるシッターもあります。初めての場合は、顔合わせの時間も必要です。頼むまでの流れは<a href="/guide/first-meeting/">事前打ち合わせで確認すること</a>、犬・猫の考え方は<a href="/guide/dog-rusuban/">犬のお留守番</a>・<a href="/guide/cat-rusuban/">猫のお留守番</a>をご覧ください。</p>
 <p>急な体調不良への備えは<a href="/guide/pet-emergency-rusuban/">留守中にペットの体調が急変したら</a>にまとめています。</p>
+''')
+
+art('rabbit-bird-sitter','うさぎ・小鳥のお世話はシッターに頼める？留守中の温度・食事・ケージの注意',
+ 'うさぎや小鳥など小動物を留守番させるときの注意点、シッターに頼める内容、温度管理や食事、ケージまわりの伝え方、依頼前の確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>うさぎや小鳥は、<b>温度・食事・ケージの清潔</b>が体調に直結するため、数日の留守でも、人が毎日様子を見るほうが安心です。動物ごとに必要な世話が違うので、シッターには、種類ごとの習慣を、事前に具体的に伝えましょう。</div>
+<h2>留守中に気をつけたいこと</h2>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>項目</th><th>注意点</th></tr>
+<tr><td>温度</td><td>暑さ・寒さに弱い。エアコンの設定や、日当たりを確認する</td></tr>
+<tr><td>食事</td><td>牧草・ペレット・水など、量と回数を決めておく。食べない様子は体調不良のサイン</td></tr>
+<tr><td>ケージ</td><td>排せつ物の掃除、床材の交換、脱走防止の確認</td></tr>
+<tr><td>放鳥・運動</td><td>必要な場合は、安全な方法と時間を伝える</td></tr></table>
+<h2>シッターに伝えること</h2>
+<ol class="steps"><li>種類・年齢・性格（人に慣れているか）</li><li>食事の内容・量・与える時間</li><li>かかりつけの動物病院（エキゾチックアニマルに対応しているか）</li><li>触れ方・出し方など、してほしくないこと</li></ol>
+<h2>依頼前の確認</h2>
+<ul><li>小動物の世話の経験があるシッターか</li><li>緊急時の連絡と、病院への連れて行き方</li><li>訪問の頻度と、1回の時間</li></ul>
+<p>同じ小動物の留守番は<a href="/guide/small-animal-rusuban/">うさぎ・ハムスター・小鳥の旅行中の預け方</a>でも解説しています。依頼前の準備は<a href="/guide/travel-pet-checklist/">旅行前のペット準備チェックリスト</a>、登録の確認は<a href="/guide/registration/">動物取扱業の登録番号</a>をご覧ください。</p>
+''')
+
+art('sitter-price-hikaku','ペットシッターの料金の比べ方｜1回の料金・追加料金・キャンセル料の見方',
+ 'ペットシッターの料金を比べるときに確認したい、基本料金・時間・追加料金・交通費・キャンセル料の見方と、見積もりで確認したいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>ペットシッターの料金は、<b>基本料金だけでなく、時間・頭数・交通費・追加料金・キャンセル料</b>を含めた総額で比べると、見落としが減ります。見積もりでは、何が料金に含まれているかを書面で確認しましょう。</div>
+<h2>料金が変わる主な要素</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>要素</th><th>内容</th></tr>
+<tr><td>訪問時間</td><td>1回の長さ（30分・60分など）</td></tr>
+<tr><td>訪問回数</td><td>1日に何回行くか、泊まりの有無</td></tr>
+<tr><td>頭数</td><td>2頭目以降の追加料金の有無</td></tr>
+<tr><td>交通費</td><td>距離やエリアによる加算</td></tr>
+<tr><td>時期</td><td>年末年始など繁忙期の料金</td></tr>
+<tr><td>追加のお世話</td><td>散歩、投薬、掃除、洗濯など</td></tr></table>
+<h2>見積もりで確認すること</h2>
+<ol class="steps"><li>基本料金に含まれる内容と、含まれない内容</li><li>追加料金が出る条件（延長、頭数、投薬など）</li><li>キャンセル料の条件と期限</li><li>支払いの方法とタイミング</li></ol>
+<h2>比べるときの視点</h2>
+<ul><li>総額（日数×回数＋追加分＋交通費）で比べる</li><li>登録番号や保険など、安心の条件も含めて見る（<a href="/guide/registration/">動物取扱業の登録番号</a>）</li><li>顔合わせで、相性と説明の丁寧さも確認する</li></ul>
+<p>料金の一般的な考え方は<a href="/guide/price/">ペットシッターの料金相場</a>、ホテルとの違いは<a href="/guide/hotel-vs-sitter/">ペットシッターとペットホテルの違い</a>をご覧ください。</p>
+''')
+
+art('shiba-kobata-inu-sitter','犬種・性格別のシッター依頼のコツ｜怖がり・やんちゃ・大型犬のときに伝えること',
+ '怖がりな犬、やんちゃな犬、大型犬など、性格や体格に合わせてシッターへ伝えたいこと、顔合わせで確認すること、トラブルを防ぐ工夫を整理しました。',
+ '''<div class="summary"><b>結論：</b>犬の性格や体格によって、シッターに伝えるべきことは変わります。<b>「怖がる場面」「興奮しやすい場面」「力の強さ」</b>を、事前の顔合わせでしっかり共有すると、お世話が安全で、犬も落ち着いて過ごせます。</div>
+<h2>タイプ別に伝えたいこと</h2>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>タイプ</th><th>伝えたいこと</th></tr>
+<tr><td>怖がり・人見知り</td><td>苦手な音・動作、距離の取り方、落ち着く場所。無理に触らない</td></tr>
+<tr><td>やんちゃ・興奮しやすい</td><td>吠え・飛びつきの場面、玄関での出入りの注意</td></tr>
+<tr><td>大型犬</td><td>力の強さ、引っ張りの癖、散歩のコースと注意点</td></tr>
+<tr><td>噛み癖がある</td><td>噛む場面と、避けたい接し方。事前に必ず伝える</td></tr></table>
+<h2>顔合わせで確認すること</h2>
+<ol class="steps"><li>犬がシッターに慣れる様子（距離・におい・おやつ）</li><li>リード・ハーネス・首輪の扱い方</li><li>玄関・鍵・脱走防止の手順</li><li>体調の変化や、困ったときの連絡方法</li></ol>
+<h2>トラブルを防ぐ工夫</h2>
+<ul><li>玄関の二重扉や、ゲートで脱走を防ぐ</li><li>慣れるまで、短い訪問から始める</li><li>気になったことは、記録（写真・メモ）で共有してもらう</li></ul>
+<p>顔合わせの流れは<a href="/guide/first-meeting/">事前打ち合わせで確認すること</a>、散歩を頼む場合は<a href="/guide/dog-sanpo-daiko/">犬の散歩代行</a>、トラブル予防は<a href="/guide/sitter-trouble-prevention/">ペットシッターのトラブルを防ぐには</a>をご覧ください。</p>
+''')
+
+art('pet-kusuri-toyaku','持病・投薬があるペットのシッター依頼｜薬の渡し方と、できる範囲の確認',
+ '持病や投薬が必要なペットをシッターに頼むときに、伝えるべきこと、できる範囲とできない範囲、獣医師への確認、緊急時の備えを整理しました。',
+ '''<div class="summary"><b>結論：</b>持病や投薬があるペットは、シッターに<b>薬の種類・量・時間・与え方</b>を書面で伝え、できる範囲を事前に確認しておくことが大切です。医療行為にあたる内容は、シッターでは対応できないことがあるため、かかりつけの獣医師にも相談しましょう。</div>
+<h2>シッターに伝えること</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>病名・症状</td><td>現在の状態と、悪化のサイン</td></tr>
+<tr><td>薬</td><td>名前、量、与える時間、与え方（食事に混ぜるなど）</td></tr>
+<tr><td>食事</td><td>療法食、与えてはいけない物</td></tr>
+<tr><td>緊急時</td><td>かかりつけの病院、夜間の対応先、連れて行ってよいか</td></tr></table>
+<h2>シッターができる範囲の確認</h2>
+<ul><li>飲み薬・目薬など、一般的な投薬は対応できるか</li><li>注射や皮下点滴など、医療的な処置は、獣医師の指導のもとで、可能かを確認</li><li>無理にできないことは、病院での預かりも検討する</li></ul>
+<h2>事前の準備</h2>
+<ol class="steps"><li>かかりつけの獣医師に、留守中の過ごし方を相談する</li><li>薬は、日数分より多めに用意して、わかる場所に置く</li><li>投薬の手順を、メモや写真で残す</li><li>顔合わせで、実際に与え方を見てもらう</li></ol>
+<p>高齢の子は<a href="/guide/senior/">老犬・老猫の介護はペットシッターに頼める？</a>、体調が急変したときの備えは<a href="/guide/pet-emergency-rusuban/">留守中にペットの体調が急変したら</a>をご覧ください。</p>
+<p class="note">医療の判断は、必ず獣医師にご相談ください。</p>
+''')
+
+art('shucchou-kaerari-sitter','出張・帰省で何泊もペットを残すときのシッター依頼｜日数別の考え方',
+ '出張や帰省で数日〜1週間ほどペットを残す場合の、日数別のお世話の考え方、訪問回数、泊まりのシッターとの違い、依頼の流れを整理しました。',
+ '''<div class="summary"><b>結論：</b>数日以上の留守では、<b>1日1回〜2回の訪問か、泊まりでのお世話か</b>を、ペットの年齢・性格・健康状態で決めます。日数が長くなるほど、見守りの頻度と、緊急時の連絡体制が大切になります。</div>
+<h2>日数別の考え方</h2>
+<table><colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+<tr><th>日数</th><th>考え方の例</th></tr>
+<tr><td>1〜2泊</td><td>1日1〜2回の訪問で、ごはん・水・トイレ・様子の確認</td></tr>
+<tr><td>3〜5泊</td><td>毎日の訪問に加え、遊びや触れ合いの時間も確保</td></tr>
+<tr><td>1週間以上</td><td>訪問の回数を増やす、泊まりの対応など、体制を相談する</td></tr></table>
+<h2>訪問と泊まりの違い</h2>
+<ul><li>訪問：決めた時間に来て、お世話をして帰る。料金は回数と時間で変わる</li><li>泊まり：シッターが家に滞在する。対応できるシッターが限られ、料金も異なる</li></ul>
+<h2>依頼の流れ</h2>
+<ol class="steps"><li>日程と、ペットの情報を整理する（<a href="/guide/travel-pet-checklist/">旅行前のペット準備チェックリスト</a>）</li><li>早めに、シッターへ相談する（繁忙期は埋まりやすい）</li><li>顔合わせで、鍵の預け方・お世話の手順を決める（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li><li>留守中は、写真や報告で様子を確認する</li></ol>
+<p>犬の留守番の考え方は<a href="/guide/dog-rusuban/">犬のお留守番は何時間まで？</a>、猫は<a href="/guide/cat-rusuban/">猫のお留守番は何日まで？</a>、料金は<a href="/guide/price/">ペットシッターの料金相場</a>をご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
