@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-04'
+TODAY = '2026-12-05'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -406,6 +406,93 @@ art('zaitaku-kaigo-genkai','在宅介護の限界を感じたら｜施設を考�
 <p>ご本人が施設を望まないこともあります。いきなり決めず、見学や体験から始める方法があります。<a href="/guide/visit-checklist/">見学のチェックリスト</a>と、<a href="/guide/ninchisho-group-home/">認知症の方の施設の選び方</a>もご覧ください。</p>
 ''')
 
+art('fufu-nyukyo-shisetsu','夫婦で一緒に入れる老人ホームの探し方｜2人部屋の考え方と確認したい条件',
+ '夫婦で一緒に老人ホームへ入居したいときの探し方、2人部屋・隣同士の部屋の考え方、要介護度が違う場合の注意、確認したい条件を整理しました。',
+ '''<div class="summary"><b>結論：</b>夫婦で一緒に入れる施設は、<b>居室の形（2人部屋・隣室）と、片方の介護度が変わったときの対応</b>が選ぶポイントです。施設の種類や空き状況で選択肢が変わるため、早めに条件を整理して、複数の施設を比べましょう。</div>
+<h2>夫婦入居の主な形</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>形</th><th>特徴</th></tr>
+<tr><td>2人部屋（夫婦部屋）</td><td>同じ部屋で暮らせる。数が少なく、空きを待つ場合がある</td></tr>
+<tr><td>隣り合う個室</td><td>プライバシーを保ちつつ、近くで過ごせる</td></tr>
+<tr><td>別々の施設</td><td>介護度が大きく異なる場合などに、選ぶ方法もある</td></tr></table>
+<h2>施設の種類ごとの傾向（一般的な傾向）</h2>
+<ul><li>有料老人ホーム・サ高住：夫婦で入れる部屋がある施設が見られる</li><li>特養：原則として、要介護3以上など、入居条件があり、夫婦での入居は施設で異なる</li><li>グループホーム：認知症の診断など、条件がある</li></ul>
+<p>種類ごとの違いは<a href="/guide/types/">老人ホームの種類と違い</a>で整理しています。</p>
+<h2>確認したいこと</h2>
+<ol class="steps"><li>夫婦が同じ部屋に入れる条件（年齢・要介護度・健康状態）</li><li>片方の介護度が上がったとき、同じ部屋に住み続けられるか</li><li>片方が入院・亡くなったとき、部屋や費用がどうなるか</li><li>2人分の費用の合計と、入居一時金の扱い</li></ol>
+<p>退去の条件は<a href="/guide/taikyo-jouken-yuryo/">老人ホームを退去しなくてはならないのはどんなとき？</a>、契約前の確認は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約前に確認したいこと</a>、費用は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
+''')
+
+art('tokuyo-machi-kikan','特養の待機期間はどのくらい？待っている間にできることと、他の選択肢',
+ '特別養護老人ホーム（特養）の申込みから入居までの待機の考え方、優先される事情、待っている間にできること、他の施設を検討する目安を整理しました。',
+ '''<div class="summary"><b>結論：</b>特養は、費用が比較的抑えやすい一方、<b>待機が長くなる地域・施設があります</b>。待機期間は一律に言えないため、申込み先の施設に状況を聞きつつ、待っている間の過ごし方と、他の施設の検討を並行して進めるのが現実的です。</div>
+<h2>特養の入居条件の考え方</h2>
+<p>特養は、原則として、要介護3以上の方が対象です（やむを得ない事情がある場合は、要介護1・2でも対象になる特例があります）。申込みの順番だけでなく、介護の必要性や家庭の状況を点数にして、入居の優先度を決める施設が多くあります。</p>
+<h2>待っている間にできること</h2>
+<ol class="steps"><li>複数の特養に申し込む（申込みの数に決まりはなく、施設ごとの条件を確認）</li><li>ケアマネジャーに、申込み状況と、在宅の支援について相談する</li><li>ショートステイを利用して、介護の負担を減らす（<a href="/guide/short-stay-tsukaikata/">ショートステイの使い方</a>）</li><li>他の種類の施設も、並行して検討する</li></ol>
+<h2>他の選択肢</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>施設</th><th>特徴</th></tr>
+<tr><td>老健</td><td>在宅復帰を目指す施設。期間に目安がある（<a href="/guide/roken-vs-tokuyo/">老健と特養の違い</a>）</td></tr>
+<tr><td>有料老人ホーム・サ高住</td><td>費用は高めだが、入居までの期間が短い場合がある</td></tr>
+<tr><td>グループホーム</td><td>認知症の方向け（<a href="/guide/ninchisho-group-home/">認知症の方の施設の選び方</a>）</td></tr></table>
+<p>申込みの流れは<a href="/guide/tokuyo-flow/">特養に入るまでの流れ</a>、退院が決まっている場合は<a href="/guide/discharge/">退院後すぐ入れる老人ホームの探し方</a>もご覧ください。</p>
+''')
+
+art('nyukyo-ichijikin-shokyaku','老人ホームの入居一時金とは？償却と、途中で退去したときの返還の考え方',
+ '有料老人ホームの入居一時金（前払金）の仕組み、初期償却と償却期間、短期間で退去した場合の返還の考え方、契約前の確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>入居一時金は、家賃などを前払いする仕組みで、<b>「初期償却」と「償却期間」</b>によって、途中で退去したときに戻る金額が変わります。契約書と重要事項説明書で、返還の計算方法を確認しておくことが大切です。</div>
+<h2>入居一時金（前払金）とは</h2>
+<p>入居時にまとめて支払う費用で、将来の家賃や居住費の一部を前払いする性質があります。施設によって、一時金が不要で月額払いのみの施設もあります。</p>
+<h2>初期償却と償却期間</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>用語</th><th>意味</th></tr>
+<tr><td>初期償却</td><td>入居時に、一時金の一定割合を施設が受け取り、返還の対象にならない部分</td></tr>
+<tr><td>償却期間</td><td>残りの金額を、一定の期間で月ごとに償却していく期間</td></tr>
+<tr><td>返還金</td><td>退去・死亡のとき、未償却の残りが戻る金額</td></tr></table>
+<h2>短期間で退去する場合</h2>
+<p>入居後の一定期間内（目安として、入居後3か月以内）に契約を解除した場合は、一時金が一定の範囲で返還される取り決めが、制度として設けられています。具体的な期間・条件・金額の計算は、契約書で必ず確認してください。</p>
+<h2>契約前に聞きたいこと</h2>
+<ol class="steps"><li>初期償却の割合と、償却期間は何年か</li><li>途中退去・死亡のとき、返還金の計算方法</li><li>一時金が戻る時期と、手続き</li><li>保全措置（施設が倒産した場合の備え）の有無</li></ol>
+<p>全体の確認点は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約前に確認したいこと</a>、費用の考え方は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
+''')
+
+art('kaigo-hoken-futan-wariai','介護保険の自己負担割合（1〜3割）と、施設費用の見通しの立て方',
+ '介護保険サービスの自己負担割合が1〜3割に分かれる仕組み、施設費用で自己負担の対象になる部分とならない部分、確認の方法を整理しました。',
+ '''<div class="summary"><b>結論：</b>介護保険のサービスは、所得などに応じて、自己負担が<b>1割・2割・3割</b>のいずれかになります。ただし、施設の費用のうち、食費・居住費・日常生活費などは、介護保険の対象外の部分もあります。まず自分の負担割合を確認し、施設の見積もりで内訳を見ましょう。</div>
+<h2>負担割合の確認方法</h2>
+<ul><li>要介護認定を受けると、「介護保険負担割合証」が届く</li><li>負担割合は、前年の所得などをもとに、毎年見直される</li><li>わからない場合は、市区町村の介護保険の窓口、またはケアマネジャーに確認する</li></ul>
+<h2>施設費用の内訳のイメージ</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>項目</th><th>介護保険の自己負担</th></tr>
+<tr><td>介護サービス費</td><td>負担割合に応じた自己負担（1〜3割）</td></tr>
+<tr><td>居住費（家賃）・食費</td><td>施設による。介護保険の対象外の場合が多い</td></tr>
+<tr><td>日常生活費</td><td>日用品・理美容代など。実費</td></tr>
+<tr><td>医療費</td><td>別途、医療保険の自己負担</td></tr></table>
+<h2>見積もりで確認すること</h2>
+<ol class="steps"><li>月額の中の、介護サービス費と、それ以外の費用の内訳</li><li>負担割合が変わった場合の、月額の変化</li><li>加算（人員配置・サービスの内容による追加）の有無</li></ol>
+<p>負担が大きくなったときの軽減制度は、市区町村の窓口やケアマネジャーに確認できます。費用の全体像は<a href="/guide/cost/">老人ホームの費用の目安</a>、認定の流れは<a href="/guide/youkaigo-nintei-flow/">要介護認定の申請から結果まで</a>をご覧ください。</p>
+<p class="note">制度の内容や金額は変わることがあります。最新の情報は、お住まいの市区町村の窓口でご確認ください。</p>
+''')
+
+art('kaigo-hiyou-gen-seido','施設の費用が負担になったときに確認したい制度｜高額介護サービス費など',
+ '老人ホーム・介護サービスの費用の負担を軽くする可能性のある制度（高額介護サービス費、負担軽減の仕組みなど）の考え方と、相談先を整理しました。',
+ '''<div class="summary"><b>結論：</b>介護の費用が重いときは、<b>「高額介護サービス費」など、負担を軽くする制度</b>が使える場合があります。対象や金額は、世帯の所得や施設の種類で変わるため、市区町村の窓口やケアマネジャーに、早めに相談してください。</div>
+<h2>確認したい制度の例</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>制度</th><th>内容の目安</th></tr>
+<tr><td>高額介護サービス費</td><td>1か月の介護サービスの自己負担が、世帯の上限額を超えた分が、あとから払い戻される仕組み</td></tr>
+<tr><td>特定入所者介護サービス費</td><td>特養などの施設で、所得が低い方の食費・居住費の負担を軽くする仕組み（条件あり）</td></tr>
+<tr><td>医療費の控除など</td><td>医療・介護の費用は、税の控除の対象になる場合がある</td></tr></table>
+<p>上限額や条件は、所得や世帯の状況で変わります。具体的な金額は、市区町村の介護保険の窓口でご確認ください。</p>
+<h2>申請と相談の進め方</h2>
+<ol class="steps"><li>ケアマネジャーに、費用の負担が重いことを相談する</li><li>市区町村の介護保険の窓口で、対象になる制度と、申請方法を聞く</li><li>必要な書類（所得・通帳の写しなど）を準備する</li><li>申請が必要な制度は、期限に注意する</li></ol>
+<h2>費用を見直す視点</h2>
+<ul><li>施設の種類を見直す（特養・老健・サ高住など）</li><li>月額の内訳を確認し、不要なオプションがないかを確認する</li><li>在宅サービスとの組み合わせを検討する</li></ul>
+<p>費用の全体像は<a href="/guide/cost/">老人ホームの費用の目安</a>、自己負担割合は<a href="/guide/kaigo-hoken-futan-wariai/">介護保険の自己負担割合</a>、種類の違いは<a href="/guide/types/">老人ホームの種類と違い</a>をご覧ください。</p>
+<p class="note">制度は変わることがあります。最新の内容は、窓口でご確認ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -428,7 +515,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
+GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
