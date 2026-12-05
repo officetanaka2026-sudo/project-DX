@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-05'
+TODAY = '2026-12-06'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -493,6 +493,93 @@ art('kaigo-hiyou-gen-seido','施設の費用が負担になったときに確認
 <p class="note">制度は変わることがあります。最新の内容は、窓口でご確認ください。</p>
 ''')
 
+art('kengaku-fukusou-mochimono','老人ホーム見学の服装・持ち物・当日の動き方｜聞き忘れを防ぐ準備',
+ '老人ホームの見学に行くときの服装、持ち物、当日の流れ、確認しておきたい時間帯や質問を整理しました。ご本人と家族の準備にお使いください。',
+ '''<div class="summary"><b>結論：</b>見学は、<b>動きやすい服装と、聞きたいことのメモ</b>があれば十分です。できれば、食事や活動の時間帯に合わせて訪問し、職員の対応・入居者の様子・においや清潔さを、自分の目で確かめましょう。</div>
+<h2>持ち物のチェック</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>持ち物</th><th>理由</th></tr>
+<tr><td>質問のメモ・筆記用具</td><td>聞き忘れを防ぐ。回答をその場で書き留める</td></tr>
+<tr><td>ご本人の状態が分かるメモ</td><td>要介護度、持病、服薬、困りごとを伝えやすい</td></tr>
+<tr><td>介護保険証の写し（あれば）</td><td>要介護度の確認や、費用の説明で使うことがある</td></tr>
+<tr><td>スマートフォン・カメラ</td><td>撮影してよいか、先に必ず確認してから使う</td></tr>
+<tr><td>室内用の靴・靴下</td><td>脱ぎ履きしやすいものが便利</td></tr></table>
+<h2>服装の考え方</h2>
+<ul><li>動きやすく、清潔感のある服装で十分</li><li>強い香水は控える（においに敏感な入居者がいる）</li><li>居室や設備の見学で歩くため、歩きやすい靴で</li></ul>
+<h2>当日の動き方</h2>
+<ol class="steps"><li>可能なら、昼食の時間帯など、普段の様子が分かる時間に予約する</li><li>居室・食堂・浴室・共用部を、順に見せてもらう</li><li>職員が入居者にどう声をかけているかを見る</li><li>費用の内訳と、契約までの流れを、最後に確認する</li></ol>
+<p>聞くべき項目の一覧は<a href="/guide/visit-checklist/">施設見学のチェックリスト</a>、費用の見方は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
+''')
+
+art('ninchisho-shoki-soudan','認知症かもしれないと思ったら｜最初の相談先と、施設探しの前にできること',
+ '家族の物忘れが気になり始めたときの相談先（地域包括支援センター・かかりつけ医など）と、受診・介護の準備、施設探しの考え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>認知症かもしれないと感じたら、<b>まず「地域包括支援センター」か、かかりつけ医に相談</b>してください。早めに相談することで、受診や介護サービスの準備を、落ち着いて進められます。診断は、必ず医療機関で行います。</div>
+<h2>最初の相談先</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>相談先</th><th>できること</th></tr>
+<tr><td>地域包括支援センター</td><td>介護や暮らしの総合相談。介護保険の申請の案内</td></tr>
+<tr><td>かかりつけ医</td><td>最初の受診。専門の医療機関への紹介</td></tr>
+<tr><td>市区町村の窓口</td><td>介護保険や、地域のサービスの情報</td></tr></table>
+<h2>相談の前にメモしておくこと</h2>
+<ul><li>気になる変化（いつ頃から、どんな場面で）</li><li>持病、服用中の薬</li><li>困っていること（火の消し忘れ、金銭管理、外出など）</li></ul>
+<h2>進める順番</h2>
+<ol class="steps"><li>相談先に連絡し、受診や介護保険の申請について聞く</li><li>必要に応じて、要介護認定の申請をする（<a href="/guide/youkaigo-nintei-flow/">要介護認定の流れ</a>）</li><li>在宅での暮らしを続けられるかを、家族とケアマネジャーで検討する</li><li>難しくなったら、施設の種類を比べる（<a href="/guide/ninchisho-group-home/">認知症とグループホーム</a>）</li></ol>
+<p>在宅介護の限界の考え方は<a href="/guide/zaitaku-kaigo-genkai/">在宅介護の限界</a>もご覧ください。</p>
+<p class="note">認知症の診断や治療は、医療機関で行います。ここでは、一般的な相談の進め方を整理しています。</p>
+''')
+
+art('seikatsuhogo-shisetsu-nyukyo','生活保護を受けている場合や、費用が心配な場合の施設探し｜相談の進め方',
+ '生活保護を受けている方や、費用の面で不安がある方が施設を探すときの、相談先・施設の選択肢・確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>費用に不安があっても、施設の選択肢がなくなるわけではありません。<b>市区町村の福祉の窓口やケアマネジャーに、早めに相談</b>し、受け入れ可能な施設の種類や、使える制度を確認しましょう。受け入れの条件は、施設や地域で異なります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>相談先</td><td>市区町村の福祉の窓口、地域包括支援センター、ケアマネジャー</td></tr>
+<tr><td>施設の種類</td><td>特別養護老人ホームなど、費用の負担を抑えやすい施設の可能性。受け入れ条件は施設ごとに確認</td></tr>
+<tr><td>負担を軽くする制度</td><td>（<a href="/guide/kaigo-hiyou-gen-seido/">高額介護サービス費など</a>）。対象は状況で変わる</td></tr></table>
+<h2>進める順番</h2>
+<ol class="steps"><li>担当の窓口・ケアマネジャーに、状況を正直に相談する</li><li>要介護認定を受けているか確認する（まだなら申請する）</li><li>受け入れ可能な施設の種類と、空き状況を聞く</li><li>見学し、費用の内訳と、契約の条件を確認する</li></ol>
+<h2>気をつけたいこと</h2>
+<ul><li>入居一時金や、保証人の条件が、施設ごとに違う</li><li>待機が必要になる場合がある（<a href="/guide/tokuyo-machi-kikan/">特養の待機期間</a>）</li><li>その場で契約を迫られても、持ち帰って確認する</li></ul>
+<p>施設の種類の違いは<a href="/guide/types/">老人ホームの種類と違い</a>をご覧ください。</p>
+<p class="note">制度の対象や条件は、状況や自治体で変わります。最新の内容は、窓口でご確認ください。</p>
+''')
+
+art('iryo-taiou-shisetsu-erabikata','持病・医療的なケアが必要な方の施設選び｜確認したい対応範囲',
+ '持病や医療的なケア（たんの吸引・経管栄養・インスリンなど）が必要な方が施設を選ぶときに、事前に確認したい対応範囲と質問例を整理しました。',
+ '''<div class="summary"><b>結論：</b>医療的なケアが必要な場合、<b>施設ごとに「できること」が大きく違います</b>。入居を決める前に、必要なケアの内容を具体的に伝え、対応できるか、できない場合はどうなるかを、書面で確認してください。</div>
+<h2>確認したい項目</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>必要なケアの対応</td><td>たん吸引・経管栄養・インスリン注射・酸素など、必要なケアに対応できるか</td></tr>
+<tr><td>看護職員の体制</td><td>看護師が常駐する時間帯、夜間の体制</td></tr>
+<tr><td>協力医療機関</td><td>提携する病院・診療所、往診の有無</td></tr>
+<tr><td>急変時の対応</td><td>救急搬送の流れ、家族への連絡方法</td></tr>
+<tr><td>退去の条件</td><td>状態が変わったとき、住み続けられるか</td></tr></table>
+<h2>質問の例</h2>
+<ul><li>今のケアは、そのまま続けられますか</li><li>状態が重くなったとき、どこまで対応できますか</li><li>入院した場合、部屋はどうなりますか</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>主治医・ケアマネジャーに、必要なケアの内容を整理してもらう</li><li>候補の施設へ、具体的に伝えて、対応可否を聞く</li><li>見学し、医療体制の説明を受ける</li><li>契約前に、重要事項説明書で再確認する</li></ol>
+<p>看取りの対応は<a href="/guide/mitori-taiou-shisetsu/">看取りに対応している施設の選び方</a>、種類の違いは<a href="/guide/kaigotsuki-vs-jutakugata/">介護付きと住宅型の違い</a>もご覧ください。</p>
+''')
+
+art('nyukyo-mimoto-hoshounin','老人ホームの入居で求められる身元保証人とは｜いない場合の考え方と相談先',
+ '老人ホームの入居時に求められる身元保証人・連帯保証人の役割と、保証人を立てられない場合の考え方、確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>施設によっては、入居時に<b>身元保証人（身元引受人）</b>を求められます。立てられない場合でも、<b>保証人が不要な施設や、代わりの仕組み</b>を用意している施設があるため、まず相談してみましょう。条件は施設ごとに異なります。</div>
+<h2>保証人に求められる主な役割</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>役割</th><th>内容の例</th></tr>
+<tr><td>緊急時の連絡</td><td>体調の急変や、事故のときの連絡先</td></tr>
+<tr><td>費用の支払い</td><td>支払いが滞った場合の対応</td></tr>
+<tr><td>退去・死亡時の対応</td><td>荷物の引き取り、手続きの窓口</td></tr></table>
+<h2>保証人を立てられないとき</h2>
+<ul><li>親族以外でも認められるかを、施設に確認する</li><li>保証人が不要な施設、保証会社や専門の事業者を利用できる施設を探す</li><li>成年後見の制度など、専門家への相談も検討する</li></ul>
+<h2>確認したいこと</h2>
+<ol class="steps"><li>契約書に書かれた、保証人の責任の範囲</li><li>保証人を変更できるかどうか</li><li>代わりの仕組みを使う場合の費用</li></ol>
+<p>契約の確認点は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約で確認したいこと</a>、退去の条件は<a href="/guide/discharge/">退去・住み替えの考え方</a>をご覧ください。</p>
+<p class="note">法的な判断が必要な場合は、専門家にご相談ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -515,7 +602,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
+GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
