@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
+ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -688,6 +688,23 @@ art('hamster-small-rusuban','ハムスターなど小動物の留守番｜温度
 <h2>頼むときのポイント</h2>
 <ol class="steps"><li>種類ごとの飼育の経験があるか、確認する</li><li>ごはん・掃除・様子の見方を、書面で渡す</li><li>体調が悪いときの連絡先を、決めておく</li></ol>
 <p>うさぎ・鳥の場合は<a href="/guide/rabbit-bird-sitter/">うさぎ・鳥のシッター</a>、小動物の基本は<a href="/guide/small-animal-rusuban/">小動物のお留守番</a>をご覧ください。</p>
+''')
+
+art('inu-bunri-fuan-rusuban','留守番で吠える・落ち着かない犬｜分離不安の見分け方と、シッター・動物病院への相談',
+ '留守番中に吠える、物を壊す、落ち着かないなど、犬の様子が気になるときの考え方と、シッターや動物病院に相談するときのポイントを整理しました。',
+ '''<div class="summary"><b>結論：</b>留守番での吠えや破壊は、<b>不安・退屈・運動不足など、原因がさまざま</b>です。一人で原因を決めつけず、留守中の様子を記録して、動物病院やトレーナーに相談しましょう。数日の留守は、シッターの見守りも選択肢です。</div>
+<h2>気になる様子の例</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>様子</th><th>考えられること</th></tr>
+<tr><td>長く吠え続ける</td><td>不安・退屈・外の物音への反応など</td></tr>
+<tr><td>物を壊す・掘る</td><td>不安、運動や遊びの不足</td></tr>
+<tr><td>粗相をする</td><td>不安、体調、トイレの環境</td></tr>
+<tr><td>帰宅時に興奮しすぎる</td><td>留守の時間への不安の可能性</td></tr></table>
+<h2>まずやってみること</h2>
+<ul><li>留守中の様子を、カメラなどで記録する</li><li>出かける前に、散歩や遊びで、体を動かす</li><li>出かけるときと帰宅時を、淡々と行う</li></ul>
+<h2>相談の流れ</h2>
+<ol class="steps"><li>体調の問題がないか、動物病院で確認する</li><li>必要に応じて、しつけの専門家に相談する</li><li>留守が長い日は、シッターの訪問を入れる（<a href="/guide/dog-rusuban/">犬のお留守番は何時間まで？</a>）</li></ol>
+<p>シッターへの伝え方は<a href="/guide/first-meeting/">事前打ち合わせ</a>、散歩の依頼は<a href="/guide/dog-sanpo-daiko/">犬の散歩代行</a>をご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
