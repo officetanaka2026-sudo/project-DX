@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-06'
+TODAY = '2026-12-07'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
+ARTIMG={'kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -618,6 +618,76 @@ art('hikkoshi-tsuin-tsukisoi','引っ越しや通院の日にペットを預け�
 <h2>依頼の流れ</h2>
 <ol class="steps"><li>日時と、必要なお世話（ごはん・トイレ・見守り）を整理する</li><li>早めに、シッターへ相談する</li><li>顔合わせ・鍵の受け渡しの方法を決める（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li></ol>
 <p>料金の考え方は<a href="/guide/price/">ペットシッターの料金相場</a>、日帰りの頼み方は<a href="/guide/hizuke-ippaku-rusuban/">日帰り・1泊の留守番</a>もご覧ください。</p>
+''')
+
+art('kodomo-koneko-rusuban','子犬・子猫のお留守番｜月齢で変わる注意点と、シッターに頼むときの考え方',
+ '子犬や子猫を留守番させるときの、月齢ごとの注意点（食事・トイレ・体温・誤飲）と、シッターに頼むときの考え方、準備を整理しました。',
+ '''<div class="summary"><b>結論：</b>子犬・子猫は、<b>食事の回数が多く、体調が変わりやすい</b>ため、成犬・成猫と同じ留守番の長さは、むずかしい場合があります。月齢や健康状態を、かかりつけの動物病院に相談し、短い間隔での見守りを前提に、準備しましょう。</div>
+<h2>気をつけたいこと</h2>
+<table><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>食事</td><td>月齢により、回数・量が違う。決められた時間にあげる必要がある</td></tr>
+<tr><td>トイレ</td><td>まだ覚えていない場合は、汚れた場所の確認と掃除が必要</td></tr>
+<tr><td>体温・室温</td><td>寒さや暑さに弱い。寝床と温度の管理</td></tr>
+<tr><td>誤飲・事故</td><td>コード・小物・観葉植物などを、片付ける</td></tr>
+<tr><td>ワクチン</td><td>接種の状況によって、外出や他の動物との接触の注意が変わる</td></tr></table>
+<h2>シッターに頼むときの考え方</h2>
+<ul><li>食事の時間と量、与え方を、紙に書いて渡す</li><li>子犬・子猫の対応の経験があるか、確認する</li><li>気になる様子があったときの、連絡と受診の流れを決めておく（<a href="/guide/pet-hoken-shitteoku/">ペット保険と緊急時の備え</a>）</li></ul>
+<h2>準備の順番</h2>
+<ol class="steps"><li>かかりつけ医に、留守番の可否と注意点を相談する</li><li>部屋の危険を、片付ける</li><li>顔合わせで、様子を見てもらう（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li></ol>
+<p>犬は<a href="/guide/dog-rusuban/">犬のお留守番は何時間まで？</a>、猫は<a href="/guide/cat-rusuban/">猫のお留守番は何日まで？</a>をご覧ください。</p>
+''')
+
+art('sitter-sagashikata-chuui','ペットシッターの探し方と、依頼前に確認したいこと｜失敗しないための基準',
+ 'ペットシッターを探すときの方法と、依頼前に確認したい項目（登録・経験・保険・連絡・料金の条件）を、初めて頼む方向けに整理しました。',
+ '''<div class="summary"><b>結論：</b>シッター選びは、<b>料金だけでなく、登録や保険の有無、経験、連絡の取りやすさ</b>で比べるのが基本です。大切なペットと家に入る人なので、顔合わせ(打ち合わせ)をして、安心できるかを確かめてから依頼しましょう。</div>
+<h2>確認したい項目</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>登録など</td><td>事業として行う場合の登録の有無（<a href="/guide/registration/">動物取扱業の登録</a>）</td></tr>
+<tr><td>経験</td><td>犬・猫・小動物など、対応した種類</td></tr>
+<tr><td>保険・補償</td><td>事故やけがが起きたときの対応</td></tr>
+<tr><td>連絡</td><td>報告の方法（写真・メッセージ）、緊急時の連絡</td></tr>
+<tr><td>料金</td><td>基本料金・追加料金・キャンセルの条件</td></tr></table>
+<h2>探し方の例</h2>
+<ul><li>シッターの仲介サービスを使う</li><li>地域の事業者に、直接問い合わせる</li><li>かかりつけ医や、知人から聞く</li></ul>
+<h2>依頼までの流れ</h2>
+<ol class="steps"><li>日程と、ペットの情報を整理して、複数の候補へ連絡する</li><li>顔合わせで、手順・鍵の預け方・連絡方法を決める（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li><li>条件を、メッセージや書面で残す</li></ol>
+<p>料金の考え方は<a href="/guide/price/">ペットシッターの料金相場</a>、トラブルを防ぐ方法は<a href="/guide/sitter-trouble-prevention/">シッター依頼のトラブル予防</a>をご覧ください。</p>
+''')
+
+art('rusuban-bouhan-pet-ie','留守中の防犯とペット｜家に入る人への鍵・情報の渡し方と、安心の工夫',
+ 'シッターなど他の人に家に入ってもらうときの、防犯の考え方、鍵の預け方、見られたくない物の整理、記録の残し方を整理しました。',
+ '''<div class="summary"><b>結論：</b>シッターに家に入ってもらうときは、<b>鍵の渡し方・入ってよい範囲・貴重品の保管</b>をあらかじめ決めておくと、お互いに安心です。信頼できる相手を選び、取り決めを書面やメッセージで残しましょう。</div>
+<h2>決めておくこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>鍵の渡し方</td><td>直接の手渡し・鍵付きボックスなど、返却の方法も決める</td></tr>
+<tr><td>入ってよい範囲</td><td>お世話に必要な部屋を、伝える</td></tr>
+<tr><td>貴重品</td><td>見えない場所に保管する、または持ち出す</td></tr>
+<tr><td>記録</td><td>訪問時間・お世話の内容を、報告してもらう</td></tr></table>
+<h2>安心のための工夫</h2>
+<ul><li>お世話に必要な物を、まとめて置いておく</li><li>入室禁止の部屋は、あらかじめ伝える</li><li>見守りカメラを使う場合は、事前に相手に伝える（撮影の扱いは、取り決めておく）</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>顔合わせで、人柄と、説明の丁寧さを確認する</li><li>鍵・範囲・報告の方法を、書面で残す</li><li>お世話の後、鍵の返却を確認する</li></ol>
+<p>相手の選び方は<a href="/guide/sitter-sagashikata-chuui/">ペットシッターの探し方</a>、トラブル予防は<a href="/guide/sitter-trouble-prevention/">シッター依頼のトラブル予防</a>をご覧ください。</p>
+''')
+
+art('hamster-small-rusuban','ハムスターなど小動物の留守番｜温度・ごはん・ケージの確認と、預け方の選択肢',
+ 'ハムスターなどの小動物を留守番させるときの、温度・ごはん・水・ケージの確認と、預け方の選択肢（シッター・ペットホテル・知人）を整理しました。',
+ '''<div class="summary"><b>結論：</b>小動物は、<b>室温の変化と、水・ごはんの切れ</b>が負担になりやすいため、数日の留守でも、準備と見守りが大切です。種類によって必要な環境が違うため、飼育の方法に詳しい人に、預け方を相談しましょう。</div>
+<h2>留守番前の確認</h2>
+<table><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>室温</td><td>暑さ・寒さの対策。エアコンの使い方（<a href="/guide/pet-kion-natsu-fuyu-rusuban/">夏と冬の室温管理</a>）</td></tr>
+<tr><td>水・ごはん</td><td>量は足りるか。給水器の不具合がないか</td></tr>
+<tr><td>ケージ</td><td>掃除、脱走しない扉・鍵</td></tr>
+<tr><td>体調</td><td>出発前に、食欲・動きを確認する</td></tr></table>
+<h2>預け方の選択肢</h2>
+<ul><li>シッターに、訪問してもらう</li><li>小動物を預かれるペットホテルや、動物病院を探す</li><li>飼育に詳しい知人に、お願いする</li></ul>
+<h2>頼むときのポイント</h2>
+<ol class="steps"><li>種類ごとの飼育の経験があるか、確認する</li><li>ごはん・掃除・様子の見方を、書面で渡す</li><li>体調が悪いときの連絡先を、決めておく</li></ol>
+<p>うさぎ・鳥の場合は<a href="/guide/rabbit-bird-sitter/">うさぎ・鳥のシッター</a>、小動物の基本は<a href="/guide/small-animal-rusuban/">小動物のお留守番</a>をご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
