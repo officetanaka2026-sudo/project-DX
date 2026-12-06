@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-06'
+TODAY = '2026-12-07'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -580,6 +580,91 @@ art('nyukyo-mimoto-hoshounin','老人ホームの入居で求められる身元�
 <p class="note">法的な判断が必要な場合は、専門家にご相談ください。</p>
 ''')
 
+art('menkai-kazoku-shisetsu','施設に入居した家族との面会｜頻度・時間・持ち物と、離れて暮らす家族ができること',
+ '老人ホームに入居した家族との面会について、事前に確認したい面会のルール、訪問の頻度の考え方、持ち物、離れて暮らす場合の連絡の工夫を整理しました。',
+ '''<div class="summary"><b>結論：</b>面会のルールは<b>施設ごとに違い</b>、時間帯・予約の要否・人数などの決まりがあります。入居前に確認し、無理のない頻度で、ご本人の様子を見に行けるよう、家族で役割を決めておくと安心です。</div>
+<h2>入居前に確認したい面会のルール</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>時間帯</td><td>面会できる曜日・時間</td></tr>
+<tr><td>予約</td><td>事前の連絡が必要か</td></tr>
+<tr><td>人数・場所</td><td>同時に面会できる人数、居室か共用スペースか</td></tr>
+<tr><td>感染対策</td><td>体調確認、マスクなどの決まり</td></tr>
+<tr><td>差し入れ</td><td>食べ物・花・日用品の持ち込みの可否</td></tr></table>
+<h2>頻度の考え方</h2>
+<ul><li>入居直後は、環境に慣れるまで、短くてもこまめに顔を見せる</li><li>遠方の家族は、訪問のほかに、電話・手紙・ビデオ通話を組み合わせる</li><li>家族の間で、訪問の当番を決めておく</li></ul>
+<h2>面会のときに見ておきたいこと</h2>
+<ol class="steps"><li>ご本人の表情・食事・体重・身だしなみの変化</li><li>居室の清潔さ、においの有無</li><li>職員への、ご本人の様子の確認と、気づいた点の相談</li></ol>
+<p>施設選びの確認点は<a href="/guide/visit-checklist/">施設見学のチェックリスト</a>、入居後の住み替えは<a href="/guide/discharge/">退去・住み替えの考え方</a>をご覧ください。</p>
+''')
+
+art('shisetsu-kujou-soudan-saki','施設のサービスに不安・不満があるときの相談先｜まず施設へ、それでも解決しないとき',
+ '老人ホームのサービスや対応に不安・不満があるときの、伝え方、記録の残し方、施設内外の相談窓口の考え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>不安や不満は、<b>まず施設の担当者に具体的に伝え</b>、それでも改善しない場合に、<b>外部の相談窓口</b>を利用するのが基本の流れです。気になる点は、日時・内容を、メモで残しておきましょう。</div>
+<h2>相談の流れ</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>段階</th><th>内容</th></tr>
+<tr><td>1. 施設の担当者</td><td>職員・ケアマネジャー・施設長へ、具体的に伝える</td></tr>
+<tr><td>2. 施設の相談窓口</td><td>苦情の受付窓口がある場合、書面や面談で伝える</td></tr>
+<tr><td>3. 外部の窓口</td><td>市区町村の介護保険の窓口や、地域包括支援センターなどに相談する</td></tr></table>
+<h2>伝えるときのコツ</h2>
+<ul><li>「いつ・どこで・何があったか」を、事実で伝える</li><li>感情的にならず、どうしてほしいかを、添える</li><li>日時・職員名・やり取りを、メモや写真で残す</li></ul>
+<h2>外部に相談する前に</h2>
+<ol class="steps"><li>契約書や重要事項説明書の該当部分を確認する（<a href="/guide/yuryo-contract-check/">有料老人ホームの契約確認</a>）</li><li>家族で、どうなれば解決とするかを、整理する</li><li>住み替えも選択肢に入れる場合は、条件を確認する（<a href="/guide/discharge/">退去・住み替え</a>）</li></ol>
+<p>施設の種類と体制の違いは<a href="/guide/types/">老人ホームの種類と違い</a>もご覧ください。</p>
+''')
+
+art('short-stay-kara-nyukyo','ショートステイから入居につなげる考え方｜お試しと入居の違い、確認したいこと',
+ 'ショートステイを利用してから施設入居を検討するときの、メリット・注意点、入居との違い、進め方を整理しました。',
+ '''<div class="summary"><b>結論：</b>ショートステイは、<b>施設の雰囲気や、ご本人との相性を知る機会</b>になりますが、入居とは条件や費用の扱いが異なります。その施設へ入居できる保証ではないため、早めに入居の希望を伝え、手続きを並行して進めましょう。</div>
+<h2>ショートステイと入居の違い</h2>
+<table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>項目</th><th>ショートステイ</th><th>入居</th></tr>
+<tr><td>期間</td><td>短期間の滞在</td><td>継続して暮らす</td></tr>
+<tr><td>契約</td><td>利用ごとの手続き</td><td>入居契約</td></tr>
+<tr><td>費用</td><td>利用日数に応じた支払い</td><td>入居一時金・月額費用など</td></tr></table>
+<h2>利用してみて確認したいこと</h2>
+<ul><li>ご本人が、落ち着いて過ごせたか</li><li>食事・入浴・夜間の対応</li><li>職員の声かけ・連絡の丁寧さ</li><li>体調の変化と、そのときの対応</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>ケアマネジャーに、入居を検討していることを伝える</li><li>ショートステイ中に、入居の条件・空き状況を、施設に確認する</li><li>複数の施設を比べる（<a href="/guide/types/">老人ホームの種類と違い</a>）</li></ol>
+<p>ショートステイの使い方は<a href="/guide/short-stay-tsukaikata/">ショートステイの使い方</a>、在宅介護の限界は<a href="/guide/zaitaku-kaigo-genkai/">在宅介護の限界</a>をご覧ください。</p>
+''')
+
+art('jutakugata-hiyou-kangaekata','住宅型有料老人ホームの費用の考え方｜月額の内訳と、介護サービス費が変わる理由',
+ '住宅型有料老人ホームの費用の内訳（家賃・食費・管理費・介護サービス費など）と、利用するサービスで月額が変わる理由、確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>住宅型有料老人ホームの月額は、<b>施設に支払う費用</b>と、<b>外部の介護サービスの利用料</b>に分かれることが多く、使うサービスの量で総額が変わります。見学のときは、「今の状態で、月にいくらかかるか」を、具体的に試算してもらいましょう。</div>
+<h2>月額費用の内訳</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>家賃・管理費</td><td>居室や共用部の利用料</td></tr>
+<tr><td>食費</td><td>食事の提供にかかる費用</td></tr>
+<tr><td>生活支援の費用</td><td>見守り・安否確認などのサービス</td></tr>
+<tr><td>介護サービス費</td><td>外部の事業所から受ける介護の自己負担分（利用量で変わる）</td></tr>
+<tr><td>その他</td><td>医療費・日用品・理美容など</td></tr></table>
+<h2>確認したいこと</h2>
+<ul><li>要介護度が上がったとき、月額がどう変わるか</li><li>日中・夜間に、どのくらいの介護を受けられるか</li><li>費用の内訳が、書面で示されているか</li></ul>
+<h2>試算の頼み方</h2>
+<ol class="steps"><li>ご本人の要介護度・今必要な介護を、伝える</li><li>ケアマネジャーが作る計画で、利用するサービスを、確認する</li><li>月額の総額を、書面で出してもらう</li></ol>
+<p>種類の違いは<a href="/guide/kaigotsuki-vs-jutakugata/">介護付きと住宅型の違い</a>、費用の全体像は<a href="/guide/cost/">老人ホームの費用の目安</a>、負担割合は<a href="/guide/kaigo-hoken-futan-wariai/">介護保険の自己負担割合</a>をご覧ください。</p>
+''')
+
+art('nyuin-go-shisetsu-modoreru','入院したら施設の部屋はどうなる？退院後の戻り方と、契約で確認したいこと',
+ '施設の入居者が入院した場合の、部屋の扱い・費用・退院後の受け入れについて、契約前に確認したいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>入院したときの<b>部屋の確保・費用の扱い・退院後の受け入れ</b>は、施設や契約で異なります。入居前に確認し、書面で残しておくと、いざというときに慌てずに済みます。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>部屋の確保</td><td>入院中に、部屋を何日まで確保できるか</td></tr>
+<tr><td>費用</td><td>入院中も、家賃・管理費がかかるか。食費の扱い</td></tr>
+<tr><td>退院後の受け入れ</td><td>医療的なケアが必要になったときに、戻れるか</td></tr>
+<tr><td>退去の条件</td><td>入院が長引いた場合の取り決め</td></tr></table>
+<h2>医療の体制もあわせて確認</h2>
+<ul><li>協力医療機関や、往診の体制（<a href="/guide/iryo-taiou-shisetsu-erabikata/">持病・医療的なケアが必要な方の施設選び</a>）</li><li>急変時の連絡方法と、家族への連絡の順番</li></ul>
+<h2>契約前の進め方</h2>
+<ol class="steps"><li>重要事項説明書で、入院時の扱いを確認する</li><li>不明な点は、書面やメールで回答をもらう</li><li>家族で、入院時の連絡体制を決めておく</li></ol>
+<p>契約の確認点は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約で確認したいこと</a>、退去の考え方は<a href="/guide/discharge/">退去・住み替えの考え方</a>、身元保証は<a href="/guide/nyukyo-mimoto-hoshounin/">身元保証人の考え方</a>をご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -602,7 +687,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
+GIMG={'menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
