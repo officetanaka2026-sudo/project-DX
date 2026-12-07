@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-07'
+TODAY = '2026-12-08'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -665,6 +665,93 @@ art('nyuin-go-shisetsu-modoreru','入院したら施設の部屋はどうなる�
 <p>契約の確認点は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約で確認したいこと</a>、退去の考え方は<a href="/guide/discharge/">退去・住み替えの考え方</a>、身元保証は<a href="/guide/nyukyo-mimoto-hoshounin/">身元保証人の考え方</a>をご覧ください。</p>
 ''')
 
+art('sako-ju-hiyou-kangaekata','サービス付き高齢者向け住宅（サ高住）の費用の考え方｜初期費用・月額・介護サービス費',
+ 'サ高住に入居するときの初期費用（敷金など）、月額の内訳、介護サービス費が別にかかる仕組みと、見学時に確認したい点を整理しました。',
+ '''<div class="summary"><b>結論：</b>サ高住の費用は、<b>家賃などの住まいの費用</b>と、<b>必要に応じて使う介護サービス費</b>に分かれます。「月額がいくらか」だけでなく、<b>今の状態で、介護を受けた場合の総額</b>を試算してもらいましょう。</div>
+<h2>費用の内訳</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>初期費用</td><td>敷金など。入居一時金を設けている住宅もあるため、契約書で確認</td></tr>
+<tr><td>家賃・共益費</td><td>住まいの利用料。地域や広さで差がある</td></tr>
+<tr><td>生活支援サービス費</td><td>安否確認・生活相談など、住宅の基本サービス</td></tr>
+<tr><td>食費</td><td>食事を頼む場合にかかる費用</td></tr>
+<tr><td>介護サービス費</td><td>外部の事業所を使った分の自己負担（利用量で変わる）</td></tr></table>
+<h2>見学のときに確認したいこと</h2>
+<ul><li>月額に含まれるサービスと、別料金のサービスの区別</li><li>要介護度が上がったときの、費用と対応</li><li>夜間の見守りや、緊急時の対応</li></ul>
+<h2>試算の頼み方</h2>
+<ol class="steps"><li>ご本人の要介護度と、今必要な介護を伝える</li><li>ケアマネジャーのプランで、サービスの量を確認する</li><li>月額の総額を、書面で出してもらう</li></ol>
+<p>サ高住の選び方は<a href="/guide/sako-ju-erabikata/">サ高住の選び方</a>、住宅型有料との費用の考え方は<a href="/guide/jutakugata-hiyou-kangaekata/">住宅型有料老人ホームの費用</a>、全体の目安は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
+<p class="note">費用や制度は、施設や自治体、時期で変わります。最新の内容は、各施設・窓口でご確認ください。</p>
+''')
+
+art('fufu-hiyou-kangaekata','夫婦で老人ホームに入るときの費用の考え方｜2人分でどう変わるか',
+ '夫婦で同じ施設に入居する場合の費用が、1人の場合とどう違うのか、2人部屋の扱いや、片方だけ介護が必要な場合の考え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>夫婦で入居しても、費用が<b>単純に2倍になるとは限りません</b>。部屋の使い方（1人部屋を2つか、2人部屋か）と、<b>それぞれの介護度</b>で総額が変わるため、2人分の試算を書面でもらいましょう。</div>
+<h2>費用が変わるポイント</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>居室の費用</td><td>2人部屋か、別々の部屋かで、家賃・管理費が変わる</td></tr>
+<tr><td>食費・管理費</td><td>1人ごとにかかる場合が多い</td></tr>
+<tr><td>介護サービス費</td><td>それぞれの要介護度で、自己負担が決まる</td></tr>
+<tr><td>入居一時金</td><td>1人ごと、または2人で1つなど、施設で扱いが違う</td></tr></table>
+<h2>片方だけ介護が必要な場合</h2>
+<ul><li>介護が必要な方に合わせた施設に、元気な方も一緒に入れるか確認する</li><li>将来、もう一方が介護を必要としたときの対応を聞いておく</li><li>どちらかが先に退去・入院したときの、部屋と費用の扱いを確認する</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>2人の要介護度と希望（同室・隣室）を整理する</li><li>夫婦での入居を受け入れている施設を探す（<a href="/guide/fufu-nyukyo-shisetsu/">夫婦で入れる施設</a>）</li><li>2人分の月額を、書面で試算してもらう</li></ol>
+<p>費用全体の考え方は<a href="/guide/cost/">老人ホームの費用の目安</a>、入居一時金は<a href="/guide/nyukyo-ichijikin-shokyaku/">入居一時金と償却</a>をご覧ください。</p>
+''')
+
+art('nyukyo-mae-mochimono','老人ホームに入居するときの持ち物｜準備するもの・持ち込めないもの',
+ '老人ホームに入居するときの持ち物の一般的な準備、施設に確認したい持ち込みのルール、名前の記入などの準備を整理しました。',
+ '''<div class="summary"><b>結論：</b>入居時の持ち物は、<b>施設が用意するものと、自分で用意するもの</b>が施設ごとに違います。荷物を揃える前に、<b>持ち物のリストと持ち込みのルール</b>を施設に確認しましょう。</div>
+<h2>一般的な持ち物の例</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>分類</th><th>例</th></tr>
+<tr><td>衣類</td><td>普段着、下着、寝間着、靴（脱ぎ履きしやすいもの）</td></tr>
+<tr><td>日用品</td><td>歯ブラシ、タオル、洗面用具など</td></tr>
+<tr><td>書類・証書類</td><td>保険証、介護保険証、負担割合証など</td></tr>
+<tr><td>思い出の品</td><td>家族の写真、使い慣れた小物</td></tr></table>
+<h2>確認しておきたいこと</h2>
+<ul><li>家具や家電を持ち込めるか、大きさの制限</li><li>火を使う物や、貴重品の扱い</li><li>衣類への名前の記入や、洗濯の方法</li><li>薬の管理を、誰がするか</li></ul>
+<h2>準備の進め方</h2>
+<ol class="steps"><li>施設から持ち物リストをもらう</li><li>今ある物から、必要な物を選ぶ</li><li>名前を書き、入居日に合わせて運ぶ</li></ol>
+<p>見学の持ち物は<a href="/guide/kengaku-fukusou-mochimono/">見学のときの服装・持ち物</a>に、見学の確認点は<a href="/guide/visit-checklist/">見学チェックリスト</a>にまとめています。</p>
+''')
+
+art('shisetsu-shokuji-kakunin','老人ホームの食事で確認したいこと｜献立・食事形態・アレルギー・費用',
+ '老人ホームの食事について、見学のときに確認したい献立、食べやすい食事形態、アレルギーや治療食への対応、食費の考え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>食事は毎日のことなので、見学では<b>味・食事形態・対応の幅</b>を確認します。できれば<b>試食</b>をお願いし、食べる様子や食堂の雰囲気も見ておきましょう。</div>
+<h2>見学のときの確認項目</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>献立</td><td>1か月の献立表、選択メニューの有無</td></tr>
+<tr><td>食事形態</td><td>きざみ・ミキサー・とろみなど、食べやすい形への対応</td></tr>
+<tr><td>治療食・アレルギー</td><td>塩分制限・糖尿病食・アレルギーの対応範囲</td></tr>
+<tr><td>調理の場所</td><td>施設内で調理するか、外部の配食か</td></tr>
+<tr><td>食費</td><td>1日あたりの食費と、欠食時の扱い</td></tr></table>
+<h2>あわせて見たいこと</h2>
+<ul><li>食事の介助が必要なときの、人手と時間</li><li>食堂の雰囲気や、食べる時間の自由度</li><li>家族が一緒に食事できるか</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>ご本人の食べ方・食事制限を整理する</li><li>見学の際に、試食や献立表をお願いする</li><li>対応範囲を、書面で確認する</li></ol>
+<p>医療的な対応は<a href="/guide/iryo-taiou-shisetsu-erabikata/">持病・医療的なケアが必要な方の施設選び</a>、見学の流れは<a href="/guide/visit-checklist/">見学チェックリスト</a>をご覧ください。</p>
+''')
+
+art('shisetsu-rehabili-taisei','老人ホームのリハビリ体制の確認点｜機能訓練指導員・通所リハとの違い',
+ '老人ホームのリハビリや機能訓練の体制について、機能訓練指導員の役割、訪問・通所のリハビリとの違い、見学で確認したい点を整理しました。',
+ '''<div class="summary"><b>結論：</b>リハビリの体制は施設で差があります。「リハビリあり」と書かれていても、<b>誰が・どのくらいの頻度で・何をするのか</b>を具体的に確認しましょう。</div>
+<h2>リハビリの形の違い</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>形</th><th>内容</th></tr>
+<tr><td>施設内の機能訓練</td><td>機能訓練指導員などが、日常の動作を保つ訓練をする</td></tr>
+<tr><td>訪問リハビリ</td><td>外部の事業所の専門職が、居室に訪問する</td></tr>
+<tr><td>通所リハビリ</td><td>外部の施設に通って、訓練を受ける</td></tr></table>
+<h2>見学で確認したいこと</h2>
+<ul><li>リハビリの専門職（理学療法士など）が、いるか、外部から来るか</li><li>1人あたりの頻度と時間、個別か集団か</li><li>追加の費用がかかるか（<a href="/guide/kaigotsuki-vs-jutakugata/">介護付きと住宅型の違い</a>で、サービスの範囲が変わります）</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>ご本人の目標（歩く・食べるなど）を整理する</li><li>主治医やケアマネジャーに、必要なリハビリを確認する</li><li>施設の体制と、合っているかを見比べる</li></ol>
+<p>医療面の対応は<a href="/guide/iryo-taiou-shisetsu-erabikata/">施設の医療対応の確認点</a>、費用は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -687,7 +774,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home'}
+GIMG={'menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home','sako-ju-hiyou-kangaekata':'home','fufu-hiyou-kangaekata':'family','nyukyo-mae-mochimono':'consult','shisetsu-shokuji-kakunin':'facility','shisetsu-rehabili-taisei':'care'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
