@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-07'
+TODAY = '2026-12-08'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf'}
+ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -705,6 +705,91 @@ art('inu-bunri-fuan-rusuban','留守番で吠える・落ち着かない犬｜�
 <h2>相談の流れ</h2>
 <ol class="steps"><li>体調の問題がないか、動物病院で確認する</li><li>必要に応じて、しつけの専門家に相談する</li><li>留守が長い日は、シッターの訪問を入れる（<a href="/guide/dog-rusuban/">犬のお留守番は何時間まで？</a>）</li></ol>
 <p>シッターへの伝え方は<a href="/guide/first-meeting/">事前打ち合わせ</a>、散歩の依頼は<a href="/guide/dog-sanpo-daiko/">犬の散歩代行</a>をご覧ください。</p>
+''')
+
+art('reptile-fish-rusuban','爬虫類・熱帯魚の留守番｜温度・ライト・エサの確認と、預け方の考え方',
+ 'ヘビ・トカゲなどの爬虫類や熱帯魚を留守番させるときの、温度・ライト・水・エサの確認と、シッターや知人に頼むときの伝え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>爬虫類や魚は、<b>温度・ライト・水の管理</b>が命に関わります。数日の留守でも、機器の不具合に備えた準備が必要です。種類ごとに必要な環境が違うので、<b>飼育に詳しい人</b>に頼めるかを先に確認しましょう。</div>
+<h2>留守番前の確認</h2>
+<table><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>温度</td><td>ヒーター・サーモスタットが正常に動いているか</td></tr>
+<tr><td>ライト・タイマー</td><td>点灯時間の設定、切れていないか</td></tr>
+<tr><td>水・ろ過</td><td>水量、ろ過器やエアーポンプの動作</td></tr>
+<tr><td>エサ</td><td>留守中に与える量と回数（自動給餌器を使う場合は、事前に試す）</td></tr></table>
+<h2>頼むときのポイント</h2>
+<ul><li>種類ごとの飼育経験があるか、確認する</li><li>機器の位置・操作・異常時の対応を、写真つきで渡す</li><li>体調が悪いときの連絡先（飼い主・専門の動物病院）を決めておく</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>留守の日数と、必要な世話（エサ・水換え・温度確認）を書き出す</li><li>世話をお願いできる人を探す（<a href="/guide/sitter-sagashikata-chuui/">シッターの探し方</a>）</li><li>初回の打ち合わせで、機器の使い方を実際に見てもらう（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li></ol>
+<p>うさぎ・鳥は<a href="/guide/rabbit-bird-sitter/">うさぎ・鳥のシッター</a>、ハムスターなどは<a href="/guide/hamster-small-rusuban/">小動物の留守番</a>をご覧ください。種類によっては、対応できるシッターが限られます。</p>
+''')
+
+art('kagi-azukekata-pet-sitter','ペットシッターに家の鍵を預けるとき｜渡し方・返却・不安なときの考え方',
+ 'ペットシッターに家の鍵を預けるときの渡し方（手渡し・キーボックスなど）、返却の確認、防犯面で不安なときに確かめたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>鍵の預け方には、<b>手渡し・キーボックス・スマートロック</b>などがあり、それぞれ長所と注意点があります。どれを選ぶ場合も、<b>誰が・いつ・どこで受け取り、返すか</b>を、書面などで残しておくと安心です。</div>
+<h2>鍵の渡し方の比べ方</h2>
+<table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>方法</th><th>良い点</th><th>注意点</th></tr>
+<tr><td>手渡し</td><td>顔を合わせて渡せる</td><td>日程を合わせる必要がある</td></tr>
+<tr><td>キーボックス</td><td>会わずに受け渡せる</td><td>暗証番号の管理、使い終わったあとの変更</td></tr>
+<tr><td>スマートロック</td><td>期間を決めて、鍵を使える人を管理しやすい</td><td>設置が必要。電池切れや通信に注意</td></tr></table>
+<h2>決めておきたいこと</h2>
+<ul><li>預かる期間と、返却の日時・方法</li><li>合鍵を作らない・第三者に渡さない取り決め</li><li>鍵を紛失したときの連絡と対応</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>初回の打ち合わせで、シッターに会い、家の様子を見てもらう</li><li>鍵の受け渡し方法を、お互い確認して決める</li><li>返却・暗証番号の変更を、終わったあとに確認する</li></ol>
+<p>防犯の考え方は<a href="/guide/rusuban-bouhan-pet-ie/">留守中の防犯とペット</a>、トラブル予防は<a href="/guide/sitter-trouble-prevention/">シッターとのトラブルを防ぐには</a>、登録の確認は<a href="/guide/registration/">動物取扱業の登録番号</a>もご覧ください。</p>
+''')
+
+art('sitter-houkoku-shashin-kakunin','ペットシッターの報告（写真・動画・連絡）で確認したいこと｜何をどのくらい届けてもらえる？',
+ 'ペットシッターに頼んだとき、留守中の様子をどんな形で報告してもらえるのか。写真・動画・メッセージの内容と、依頼前に確認したいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>報告の形（写真・動画・文章）や頻度は、<b>シッターごとに違います</b>。留守中の安心につながるので、依頼前に<b>「いつ・何を・どの方法で」届けてもらえるか</b>を確認しましょう。</div>
+<h2>報告の内容の例</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>ごはん・水</td><td>食べた量、飲んだ量</td></tr>
+<tr><td>トイレ</td><td>排泄の回数・様子（いつもと違うか）</td></tr>
+<tr><td>様子</td><td>元気さ、気になる動き（写真・動画）</td></tr>
+<tr><td>部屋の状態</td><td>温度・戸締まりの確認</td></tr></table>
+<h2>依頼前に決めておくこと</h2>
+<ul><li>報告の方法（メッセージアプリ・メール・報告書など）</li><li>連絡が来る時間帯と、急ぎの連絡の基準</li><li>気になる様子があったときの対応（動物病院への連れて行き方など）（<a href="/guide/pet-emergency-rusuban/">留守中の緊急時</a>）</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>気になる点（食欲・薬・トイレなど）を、先にリストにする</li><li>打ち合わせで、報告してほしい内容を伝える（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li><li>1回目の報告を見て、足りなければ頼み方を調整する</li></ol>
+<p>犬の留守番は<a href="/guide/dog-rusuban/">犬のお留守番</a>、猫は<a href="/guide/cat-rusuban/">猫のお留守番</a>、旅行前の準備は<a href="/guide/travel-pet-checklist/">旅行前のチェックリスト</a>もご覧ください。</p>
+''')
+
+art('pet-hotel-erabikata','ペットホテルの選び方｜見学で確認したいことと、預ける前の準備',
+ '旅行や出張でペットホテルを使うときの、見学で確認したい点（環境・スタッフ・緊急時の対応）と、預ける前の準備を整理しました。',
+ '''<div class="summary"><b>結論：</b>ペットホテルは、<b>清潔さ・預かり中の過ごし方・緊急時の対応</b>を、事前に見学して確かめるのが安心です。環境の変化が苦手な子には、<b>自宅で過ごせるシッター</b>との比較も検討しましょう。</div>
+<h2>見学で確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>確認すること</th></tr>
+<tr><td>環境</td><td>清潔さ、においの管理、温度・換気</td></tr>
+<tr><td>過ごし方</td><td>ケージの広さ、散歩・運動の時間</td></tr>
+<tr><td>スタッフ</td><td>常駐しているか、夜間の見守り体制</td></tr>
+<tr><td>緊急時</td><td>提携の動物病院、連絡の方法</td></tr>
+<tr><td>預かりの条件</td><td>ワクチン接種の証明など、必要な書類</td></tr></table>
+<h2>預ける前の準備</h2>
+<ul><li>ワクチンの接種状況と、必要な書類を確認する</li><li>普段のごはんや、使い慣れたタオルなどを用意する</li><li>持病や薬、性格の注意点を伝える</li></ul>
+<h2>ホテルとシッターで迷ったら</h2>
+<p>環境が変わると食欲が落ちる、他の動物が苦手などの場合は、自宅で世話を受けられるシッターが合うことがあります。違いは<a href="/guide/hotel-vs-sitter/">ペットホテルとシッターの違い</a>で整理しています。</p>
+<ol class="steps"><li>日数と、ペットの性格・体調を整理する</li><li>ホテルを見学し、シッターと比べる（<a href="/guide/sitter-price-hikaku/">料金の比べ方</a>）</li><li>決めたら、早めに予約する</li></ol>
+<p>年末年始・連休は早く埋まりやすいため、<a href="/guide/nenmatsu-nenshi-azukeru/">年末年始の預け先</a>もあわせてご覧ください。</p>
+''')
+
+art('pet-camera-rusuban-tsukaikata','見守りカメラで留守番のペットを確認するとき｜使い方と、カメラだけでは分からないこと',
+ 'ペットの見守りカメラを留守番で使うときの活用方法と、カメラだけでは分からないこと、長い留守でシッターの訪問を組み合わせる考え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>見守りカメラは、<b>様子を確認する助け</b>になりますが、<b>ごはんやトイレの世話、体調の変化の細かい確認はできません</b>。数日の留守では、カメラとシッターの訪問を組み合わせると安心です。</div>
+<h2>カメラで分かること・分からないこと</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>分かること</th><th>分からないこと</th></tr>
+<tr><td>動いているか、寝ているか</td><td>食べた量・飲んだ量</td></tr>
+<tr><td>部屋の様子</td><td>においや、ふんの状態、細かい体調</td></tr>
+<tr><td>吠え・物音（音声つきの場合）</td><td>倒れていないかなど、画角の外の様子</td></tr></table>
+<h2>使うときの注意</h2>
+<ul><li>電源・通信が切れると見られない。事前に動作を確認する</li><li>ペットが線をかじらない位置に置く</li><li>シッターが入る場合は、カメラがあることを事前に伝える（<a href="/guide/rusuban-bouhan-pet-ie/">留守中の防犯とペット</a>）</li></ul>
+<h2>組み合わせの考え方</h2>
+<ol class="steps"><li>半日〜1日の留守：カメラ中心でも、水・室温の準備を丁寧に</li><li>1泊以上の留守：ごはん・トイレの世話のため、シッターの訪問や預け先を検討する（<a href="/guide/dog-rusuban/">犬は何時間まで？</a>・<a href="/guide/cat-rusuban/">猫のお留守番</a>）</li><li>カメラで気になる様子があったときの連絡先を、決めておく（<a href="/guide/pet-emergency-rusuban/">緊急時</a>）</li></ol>
+<p>留守中の報告の受け取り方は<a href="/guide/sitter-houkoku-shashin-kakunin/">シッターの報告で確認したいこと</a>をご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
