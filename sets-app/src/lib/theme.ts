@@ -14,8 +14,8 @@ export const C = {
 
 export const F = {
   logo: 'Figtree_900Black',
-  num: 'Figtree_800ExtraBold',
-  numHeavy: 'Figtree_900Black',
+  num: 'Unbounded_800ExtraBold', // 点数・数字は横に広い書体で印象を強く
+  numHeavy: 'Unbounded_900Black',
   jp: 'NotoSansJP_400Regular',
   jpMed: 'NotoSansJP_500Medium',
   jpBold: 'NotoSansJP_700Bold',

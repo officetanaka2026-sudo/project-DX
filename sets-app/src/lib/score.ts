@@ -1,22 +1,13 @@
-import type { Face, Crowd, Post, Size } from './data';
+import type { Face, Crowd, Post } from './data';
 import { SIZES } from './data';
 
-// 点数 = 直近1時間の投稿から10点満点で自動計算。
-//   サイズ(最大5点) + 面(最大3点) + 混雑(最大1点) + 🤙の多さ(最大1点)
-//   新しい投稿ほど重く数える。投稿がなければ点数なし（–）。
-const SIZE_PT: Record<Size, number> = { ひざ: 1, こし: 2, はら: 3, むね: 4, かた: 5, あたま: 5, 'あたま↑': 4.5 };
-const FACE_PT: Record<Face, number> = { きれい: 3, ザワザワ: 1.5, ぐちゃぐちゃ: 0 };
-const CROWD_PT: Record<Crowd, number> = { 空いてる: 1, 普通: 0.5, 混んでる: 0 };
+// 点数 = 直近1時間の投稿者が付けた点数(10点満点)の平均。新しい投稿ほど重く数える。
+//   サイズ・面は投稿に必ず付き、混雑は参考表示のみで点数には入れない。
+//   投稿がなければ点数なし（–）。
 export const WINDOW_MS = 60 * 60 * 1000;
 
-function sizePt(p: Post) {
-  const a = SIZE_PT[p.size];
-  return p.sizeTo ? (a + SIZE_PT[p.sizeTo]) / 2 : a;
-}
-
 export function postScore(p: Post) {
-  const likes = Math.min(1, p.likes / 30);
-  return sizePt(p) + FACE_PT[p.face] + CROWD_PT[p.crowd] + likes;
+  return p.score;
 }
 
 export type SpotSummary = {
@@ -25,6 +16,7 @@ export type SpotSummary = {
   recent: Post[];
   latest?: Post;
   sizeLabel: string;
+  count: number;
   face?: Face;
   crowd?: Crowd;
 };
@@ -76,6 +68,7 @@ export function summarize(posts: Post[], now = Date.now()): SpotSummary {
     recent,
     latest,
     sizeLabel,
+    count: recent.length,
     face: mode(base.map((p) => p.face)),
     crowd: mode(base.map((p) => p.crowd)),
   };

@@ -51,31 +51,33 @@ export type Post = {
   crowd: Crowd;
   likes: number;
   liked?: boolean;
-  text: string;
+  text: string; // 一言タイトル
+  score: number; // 投稿者が付けた点数(1〜10)
+  details?: string; // 詳細(セット間隔・波数・うねりの方向・波質・今後の予想など。フリーテキスト)
   videoUri?: string; // 自分で撮った動画のみ。サンプル投稿は動画なし（海の色で代用）
   tone: number; // サンプル表示用の海の色味 0〜1
 };
 
 const min = 60 * 1000;
 const now = Date.now();
-const P = (id: string, spotId: string, user: User, ago: number, size: Size, sizeTo: Size | undefined, face: Face, crowd: Crowd, likes: number, text: string, tone: number): Post => ({
-  id, spotId, user, createdAt: now - ago * min, size, sizeTo, face, crowd, likes, text, tone,
+const P = (id: string, spotId: string, user: User, ago: number, size: Size, sizeTo: Size | undefined, face: Face, crowd: Crowd, likes: number, text: string, score: number, tone: number, details?: string): Post => ({
+  id, spotId, user, createdAt: now - ago * min, size, sizeTo, face, crowd, likes, text, score, tone, details,
 });
 
 export const SEED_POSTS: Post[] = [
-  P('p1', 'tsujido', USERS.yuki, 12, 'はら', 'むね', 'きれい', '普通', 24, 'セットで胸。ピーク少し南が空いてます', 0.2),
-  P('p2', 'tsujido', USERS.mina, 25, 'はら', 'むね', 'きれい', '普通', 18, '朝イチより形よくなってきた', 0.5),
-  P('p3', 'tsujido', USERS.sho, 48, 'はら', 'むね', 'きれい', '普通', 15, '人は多いけど波数ある', 0.8),
-  P('p4', 'kugenuma', USERS.aoi, 3, 'こし', 'はら', 'ザワザワ', '普通', 7, '少しザワついてきた', 0.4),
-  P('p5', 'kugenuma', USERS.sho, 33, 'はら', undefined, 'ザワザワ', '混んでる', 4, 'スクール入ってます', 0.6),
-  P('p6', 'chigasaki', USERS.ryo, 41, 'ひざ', 'こし', 'きれい', '空いてる', 3, 'ロングなら楽しい', 0.3),
-  P('p7', 'shichirigahama', USERS.mina, 58, 'ひざ', undefined, 'きれい', '空いてる', 1, '今日は厳しい', 0.7),
-  P('p8', 'ichinomiya', USERS.taka, 9, 'むね', 'かた', 'きれい', '空いてる', 61, '今朝はロング日和。風入る前が勝負', 0.1),
-  P('p9', 'ichinomiya', USERS.ryo, 22, 'むね', undefined, 'きれい', '普通', 33, '一本長く乗れる', 0.45),
-  P('p10', 'shidashita', USERS.yuki, 17, 'かた', 'あたま', 'きれい', '混んでる', 48, 'サイズあり。上級者多め', 0.9),
-  P('p11', 'taito', USERS.aoi, 52, 'はら', undefined, 'ザワザワ', '普通', 5, '岬寄りがまだマシ', 0.55),
-  P('p12', 'katakai', USERS.ryo, 95, 'こし', undefined, 'ぐちゃぐちゃ', '空いてる', 0, '風強い', 0.65),
-  P('p13', 'kamogawa', USERS.sho, 14, 'むね', undefined, 'きれい', '普通', 12, 'マルキ前いい感じ', 0.35),
+  P('p1', 'tsujido', USERS.yuki, 12, 'はら', 'むね', 'きれい', '普通', 24, 'セットで胸。早くみんなで入ろう', 8, 0.2, 'セット間隔: 8分くらい\n波数: 1セット5本\nうねり: 南東\n波質: 厚めでパワーあり\n予想: 10時ごろ風が回って崩れそう'),
+  P('p2', 'tsujido', USERS.mina, 25, 'はら', 'むね', 'きれい', '普通', 18, '朝イチより形よくなってきた', 8, 0.5, 'セット間隔: 10分\n波数: 4本\nうねり: 南'),
+  P('p3', 'tsujido', USERS.sho, 48, 'はら', 'むね', 'きれい', '普通', 15, '人は多いけど波数ある', 7, 0.8),
+  P('p4', 'kugenuma', USERS.aoi, 3, 'こし', 'はら', 'ザワザワ', '普通', 7, '少しザワついてきた', 6, 0.4, 'セット間隔: 不規則\n波質: 横から風'),
+  P('p5', 'kugenuma', USERS.sho, 33, 'はら', undefined, 'ザワザワ', '混んでる', 4, 'スクール入ってます', 5, 0.6),
+  P('p6', 'chigasaki', USERS.ryo, 41, 'ひざ', 'こし', 'きれい', '空いてる', 3, 'ロングなら楽しい', 5, 0.3),
+  P('p7', 'shichirigahama', USERS.mina, 58, 'ひざ', undefined, 'きれい', '空いてる', 1, '今日は厳しい', 3, 0.7),
+  P('p8', 'ichinomiya', USERS.taka, 9, 'むね', 'かた', 'きれい', '空いてる', 61, '今朝はロング日和。風入る前が勝負', 9, 0.1, 'セット間隔: 7分\n波数: 6本\nうねり: 南東\n波質: 割れ方が優しい'),
+  P('p9', 'ichinomiya', USERS.ryo, 22, 'むね', undefined, 'きれい', '普通', 33, '一本長く乗れる', 8, 0.45),
+  P('p10', 'shidashita', USERS.yuki, 17, 'かた', 'あたま', 'きれい', '混んでる', 48, 'サイズあり。上級者多め', 8, 0.9),
+  P('p11', 'taito', USERS.aoi, 52, 'はら', undefined, 'ザワザワ', '普通', 5, '岬寄りがまだマシ', 5, 0.55),
+  P('p12', 'katakai', USERS.ryo, 95, 'こし', undefined, 'ぐちゃぐちゃ', '空いてる', 0, '風強い', 2, 0.65),
+  P('p13', 'kamogawa', USERS.sho, 14, 'むね', undefined, 'きれい', '普通', 12, 'マルキ前いい感じ', 8, 0.35),
 ];
 
 export function spotById(id: string) {

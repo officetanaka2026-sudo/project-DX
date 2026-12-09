@@ -6,15 +6,15 @@ import { tap } from '../../components/ui';
 
 const TABS = [
   { href: '/', label: '波情報', icon: '▢' },
-  { href: '/live', label: 'LIVE', icon: '◯' },
+  { href: '/videos', label: '動画', icon: '◯' },
   { href: '/post', label: '', icon: '+' },
-  { href: '/log', label: '記録', icon: '◯' },
+  { href: '/log', label: 'ログ', icon: '◯' },
 ] as const;
 
 export default function TabsLayout() {
   const path = usePathname();
   const insets = useSafeAreaInsets();
-  const dark = path === '/live';
+  const dark = path === '/videos';
   return (
     <View style={{ flex: 1, backgroundColor: dark ? '#0E1318' : C.bg }}>
       <View style={{ flex: 1 }}>

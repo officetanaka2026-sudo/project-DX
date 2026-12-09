@@ -9,34 +9,31 @@ import { C, F } from '../../lib/theme';
 import { Reel } from '../../components/Reel';
 import { tap } from '../../components/ui';
 
-type Filter = 'all' | 'follow' | 'near';
-const LABEL: Record<Filter, string> = { all: 'すべて', follow: 'フォロー中', near: '近く' };
+// 動画を縦に見ていく画面。開いた瞬間は「近く」。
+type Filter = 'near' | 'follow' | 'all';
+const LABEL: Record<Filter, string> = { near: '近く', follow: 'フォロー中', all: 'すべて' };
+const ORDER: Filter[] = ['near', 'follow', 'all'];
 
-export default function Live() {
+export default function Videos() {
   const insets = useSafeAreaInsets();
-  const { posts, following } = useStore();
+  const { posts, following, me } = useStore();
   const { pos } = useMyLocation();
-  const [f, setF] = useState<Filter>('all');
+  const [f, setF] = useState<Filter>('near');
   const list = useMemo(() => {
     let xs = [...posts].sort((a, b) => b.createdAt - a.createdAt);
-    if (f === 'follow') xs = xs.filter((p) => following.has(p.user.handle) || p.user.member === 1);
+    if (f === 'follow') xs = xs.filter((p) => following.has(p.user.handle) || p.user.member === me.member);
     if (f === 'near') {
       const near = new Set(SPOTS.filter((s) => distanceKm(pos, s) < 25).map((s) => s.id));
       xs = xs.filter((p) => near.has(p.spotId));
     }
     return xs;
-  }, [posts, following, f, pos]);
+  }, [posts, following, me.member, f, pos]);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0E1318' }}>
-      <Reel
-        key={f}
-        posts={list}
-        showSpot
-        empty={<Text style={s.empty}>まだ投稿がありません</Text>}
-      />
+      <Reel key={f} posts={list} showSpot empty={<Text style={s.empty}>まだ投稿がありません</Text>} />
       <View style={[s.filters, { top: insets.top + 6 }]} pointerEvents="box-none">
-        {(Object.keys(LABEL) as Filter[]).map((k) => (
+        {ORDER.map((k) => (
           <Pressable key={k} onPress={() => { tap(); setF(k); }} hitSlop={10} style={s.fBtn}>
             <Text style={[s.fText, f === k && s.fOn]}>{LABEL[k]}</Text>
             <View style={[s.bar, f === k && { backgroundColor: C.lime }]} />

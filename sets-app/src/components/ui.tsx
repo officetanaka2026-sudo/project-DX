@@ -10,18 +10,27 @@ export function tap() {
   Haptics.selectionAsync().catch(() => {});
 }
 
-// SETSの印：点数の四角。8点以上だけライムで塗る（それ以外は薄いグレー）。
-export function ScoreBox({ score, size = 44, word }: { score: number | null; size?: number; word?: boolean }) {
+// 点数の四角。8点以上だけライムで塗る（それ以外は薄いグレー）。日本語の説明文字は付けない。
+export function ScoreBox({ score, size = 44 }: { score: number | null; size?: number }) {
   const good = score != null && score >= 8;
   const label = score == null ? '–' : String(score);
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: good ? C.lime : '#EEF0F2', alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontFamily: F.numHeavy, fontSize: size * (word ? 0.48 : 0.62), lineHeight: size * (word ? 0.56 : 0.74), color: C.ink }}>{label}</Text>
-      {word && (
-        <Text style={{ fontFamily: F.jpBold, fontSize: Math.max(8, size * 0.16), color: C.ink, opacity: 0.7 }}>
-          {score == null ? '投稿なし' : score >= 8 ? 'いい波' : score >= 5 ? 'まあまあ' : '小さい'}
-        </Text>
-      )}
+    <View style={{ minWidth: size, height: size, paddingHorizontal: size * 0.16, borderRadius: size * 0.3, backgroundColor: good ? C.lime : '#EEF0F2', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontFamily: F.numHeavy, fontSize: size * 0.5, lineHeight: size * 0.64, color: C.ink }}>{label}</Text>
+    </View>
+  );
+}
+
+// いいねの印：ライムの輪切り（手のマークの代わり）
+export function LimeIcon({ size = 26, on }: { size?: number; on?: boolean }) {
+  const r = size / 2;
+  return (
+    <View style={{ width: size, height: size, borderRadius: r, backgroundColor: on ? '#7DC21B' : '#9AD62A', alignItems: 'center', justifyContent: 'center', borderWidth: size * 0.08, borderColor: on ? C.ink : '#FFFFFF' }}>
+      <View style={{ width: size * 0.72, height: size * 0.72, borderRadius: size * 0.36, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' }}>
+        {[0, 60, 120].map((deg) => (
+          <View key={deg} style={{ position: 'absolute', width: size * 0.62, height: size * 0.05, backgroundColor: '#E9FA9B', transform: [{ rotate: `${deg}deg` }] }} />
+        ))}
+      </View>
     </View>
   );
 }

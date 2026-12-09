@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { router } from 'expo-router';
@@ -13,7 +13,9 @@ import { C, F } from '../../lib/theme';
 import { Chip, T } from '../../components/ui';
 import { Sea } from '../../components/Sea';
 
+const MIN_SEC = 5; // これより短い動画は波が分からないので撮り直し
 const MAX_SEC = 60; // セット間隔（波が来る周期）を待てるよう最大60秒
+const SCORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 function Preview({ uri }: { uri: string }) {
   const player = useVideoPlayer(uri, (p) => { p.loop = true; p.muted = true; p.play(); });
@@ -37,6 +39,10 @@ export default function PostScreen() {
   const [size, setSize] = useState<Size>('はら');
   const [face, setFace] = useState<Face>('きれい');
   const [crowd, setCrowd] = useState<Crowd>('普通');
+  const [title, setTitle] = useState('');
+  const [score, setScore] = useState(7);
+  const [details, setDetails] = useState('');
+  const [tooShort, setTooShort] = useState(false);
 
   useEffect(() => {
     if (!recording) return;
@@ -55,10 +61,15 @@ export default function PostScreen() {
     }
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     setSec(0);
+    setTooShort(false);
     setRecording(true);
+    const startedAt = Date.now();
     try {
       const res = await cam.current.recordAsync({ maxDuration: MAX_SEC });
-      if (res?.uri) setUri(res.uri);
+      if (res?.uri) {
+        if (Date.now() - startedAt < MIN_SEC * 1000) setTooShort(true);
+        else setUri(res.uri);
+      }
     } finally {
       setRecording(false);
     }
@@ -67,15 +78,18 @@ export default function PostScreen() {
   const submit = () => {
     if (!chosen) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-    addPost({ spotId: chosen, size, face, crowd, text: '', videoUri: uri });
+    addPost({ spotId: chosen, size, face, crowd, text: title.trim(), score, details: details.trim(), videoUri: uri });
     setUri(undefined);
+    setTitle('');
+    setDetails('');
     router.push(`/spot/${chosen}`);
   };
 
   const spots = showAll ? SPOTS.map((s) => ({ s, km: distanceKm(pos, s) })) : nearby;
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: 24 }}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingHorizontal: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
       <View style={s.camBox}>
         {uri ? (
           <Preview uri={uri} />
@@ -113,12 +127,21 @@ export default function PostScreen() {
         )}
       </View>
 
-      <T style={s.label}>ポイント{real ? '（現在地から自動）' : ''}</T>
+      {tooShort && <T style={s.warn}>{MIN_SEC}秒より短い動画は使えません。もう少し長く撮ってください。</T>}
+      <T style={s.label}>一言タイトル</T>
+      <TextInput value={title} onChangeText={setTitle} maxLength={30} placeholder="例: 少しザワついてきた／早くみんなで入ろう" placeholderTextColor="#A0A3A9" style={s.input} />
+
+      <T style={s.label}>ポイント{real ? '（現在地から自動）' : '（近い順・「その他」で手動）'}</T>
       <View style={s.wrap}>
         {spots.map(({ s: sp, km }) => (
           <Chip key={sp.id} label={`${sp.name}・${distLabel(km)}`} on={chosen === sp.id} onPress={() => setSpotId(sp.id)} />
         ))}
         {!showAll && <Chip label="その他" onPress={() => setShowAll(true)} />}
+      </View>
+
+      <T style={s.label}>点数（10点満点・あなたの評価）</T>
+      <View style={s.wrap}>
+        {SCORES.map((x) => <Chip key={x} label={String(x)} on={score === x} onPress={() => setScore(x)} style={s.numChip} />)}
       </View>
 
       <T style={s.label}>サイズ</T>
@@ -136,11 +159,15 @@ export default function PostScreen() {
         {CROWDS.map((x) => <Chip key={x} label={x} on={crowd === x} onPress={() => setCrowd(x)} />)}
       </View>
 
+      <T style={s.label}>詳細（任意・点数には入りません）</T>
+      <TextInput value={details} onChangeText={setDetails} multiline placeholder={'セット間隔・波数・うねりの方向・波質・今後の予想など、自由に書けます'} placeholderTextColor="#A0A3A9" style={[s.input, { minHeight: 92, textAlignVertical: 'top' }]} />
+
       <Pressable onPress={submit} style={({ pressed }) => [s.submit, pressed && { opacity: 0.85 }]}>
         <T style={s.submitText}>{uri ? '投稿する' : '動画なしで投稿する（試作）'}</T>
       </Pressable>
-      <T style={s.hint}>撮る → タップで選ぶ → 投稿。最大{MAX_SEC}秒。</T>
+      <T style={s.hint}>撮る → タップで選ぶ → 投稿。{MIN_SEC}〜{MAX_SEC}秒。混雑は表示のみで、点数には入りません。</T>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -161,6 +188,9 @@ const s = StyleSheet.create({
   label: { color: C.sub, fontSize: 12, fontFamily: F.jpBold, marginTop: 18, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   sizeChip: { minWidth: 52 },
+  numChip: { minWidth: 44 },
+  input: { backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, fontFamily: F.jp, fontSize: 15, color: C.ink },
+  warn: { color: '#D4361F', fontFamily: F.jpBold, fontSize: 13, marginTop: 12 },
   submit: { marginTop: 24, backgroundColor: C.lime, borderRadius: 16, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
   submitText: { color: C.ink, fontFamily: F.jpBlack, fontSize: 17 },
   hint: { color: '#8A8D93', fontSize: 11, textAlign: 'center', marginTop: 10 },
