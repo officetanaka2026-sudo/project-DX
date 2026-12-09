@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-09'
+TODAY = '2026-12-10'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','sitter-okotowari-keisu':'puppies'}
+ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','pet-nyuin-chuu-sugoshikata':'cavalier','doubutsu-byouin-azukari-kangaekata':'white-dog','inu-rusuban-goods':'shiba','pet-hikkoshi-junbi':'cat-orange','pet-mimawari-hindo-kangaekata':'two-dogs','sitter-okotowari-keisu':'puppies'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -875,6 +875,88 @@ art('sitter-okotowari-keisu','シッターに依頼を断られることはあ�
 <h2>断られたときの進め方</h2>
 <ol class="steps"><li>理由を聞き、別の方法（慣らしの期間・複数回の打ち合わせ）がないか相談する</li><li>種類や状況に対応できるシッターを、探し直す（<a href="/guide/sitter-sagashikata-chuui/">シッターの探し方</a>）</li><li>ペットホテルや動物病院、知人など、他の預け先も検討する（<a href="/guide/pet-hotel-erabikata/">ペットホテルの選び方</a>）</li></ol>
 <p>トラブルを防ぐ工夫は<a href="/guide/sitter-trouble-prevention/">シッターとのトラブルを防ぐには</a>、初回の打ち合わせは<a href="/guide/first-meeting/">事前打ち合わせ</a>をご覧ください。</p>
+''')
+
+art('pet-nyuin-chuu-sugoshikata','ペットが入院・通院中のお世話｜退院後の留守番と、シッターに伝えること',
+ 'ペットが入院したあとや通院中に、留守番やシッターを使うときに確認したいこと（投薬・食事・安静・連絡先）と、伝えておきたい情報を整理しました。',
+ '''<div class="summary"><b>結論：</b>入院や通院のあとは、<b>獣医師の指示（食事・投薬・安静）を、お世話をする人に正確に伝える</b>ことが最優先です。不安な場合は、シッターに任せる範囲を、かかりつけの動物病院に相談しましょう。</div>
+<h2>伝えておきたいこと</h2>
+<table><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>投薬</td><td>薬の種類・量・時間・飲ませ方（<a href="/guide/pet-kusuri-toyaku/">投薬の依頼</a>）</td></tr>
+<tr><td>食事</td><td>指示された食事の種類・量、与えてはいけない物</td></tr>
+<tr><td>安静・運動</td><td>散歩の制限、ケージでの安静など</td></tr>
+<tr><td>緊急時</td><td>かかりつけの病院の連絡先と、受診の判断</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>退院時に、獣医師の指示をメモにまとめる</li><li>シッターに、指示とメモを共有する（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</li><li>様子の報告の方法を決めておく（<a href="/guide/sitter-houkoku-shashin-kakunin/">報告・写真の確認</a>）</li></ol>
+<p class="note">医療的な処置が必要な場合は、シッターが対応できないことがあります。事前に確認してください。</p>
+<p>緊急時の備えは<a href="/guide/pet-emergency-rusuban/">留守中の緊急時の備え</a>もご覧ください。</p>
+''')
+
+art('doubutsu-byouin-azukari-kangaekata','動物病院でのペットの預かりという選択肢｜向いている場面と確認したいこと',
+ '旅行や出張のときに、動物病院でペットを預かってもらう場合の考え方と、向いている場面、事前に確認したいこと（持病・料金・面会）を整理しました。',
+ '''<div class="summary"><b>結論：</b>動物病院の預かりは、<b>持病や投薬があり、医療面の安心がほしいとき</b>に検討しやすい方法です。ただし、実施の有無や条件は病院ごとに異なるため、事前に問い合わせが必要です。</div>
+<h2>向いている場面</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>場面</th><th>考え方</th></tr>
+<tr><td>持病・投薬がある</td><td>体調の変化にすぐ対応してもらえる</td></tr>
+<tr><td>高齢で体調が心配</td><td>医療面の見守りが期待できる（<a href="/guide/senior/">高齢のペットの預け方</a>）</td></tr>
+<tr><td>普段から通っている</td><td>慣れた環境と、状態を知っている獣医師</td></tr></table>
+<h2>事前に確認したいこと</h2>
+<ul><li>預かりを行っているか、対象の動物と期間</li><li>料金と、追加の費用</li><li>ケージの環境、1日の過ごし方</li><li>必要な予防接種の条件</li></ul>
+<h2>他の方法との違い</h2>
+<p>ペットホテルやシッターとの違いは<a href="/guide/hotel-vs-sitter/">ホテルとシッターの違い</a>、ホテルの選び方は<a href="/guide/pet-hotel-erabikata/">ペットホテルの選び方</a>をご覧ください。</p>
+<p class="note">預かりの条件は、病院によって異なります。事前に問い合わせて確認してください。</p>
+''')
+
+art('inu-rusuban-goods','犬の留守番に役立つグッズの考え方｜安全に過ごすための準備',
+ '犬が留守番をするときに、安全と快適さのために準備したいもの（水・トイレ・温度管理・おもちゃ）と、避けたいものを整理しました。',
+ '''<div class="summary"><b>結論：</b>留守番のグッズは、<b>安全・水と食事・トイレ・温度</b>の4つを基準に選ぶと、迷いにくくなります。誤飲しやすい物は、置かないようにしましょう。</div>
+<h2>準備したいもの</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>水</td><td>こぼれにくい容器で、量を多めに用意する</td></tr>
+<tr><td>トイレ</td><td>普段と同じ場所・種類にする</td></tr>
+<tr><td>温度管理</td><td>夏・冬の室温に注意（<a href="/guide/pet-kion-natsu-fuyu-rusuban/">夏・冬の留守番</a>）</td></tr>
+<tr><td>見守り</td><td>カメラの使い方（<a href="/guide/pet-camera-rusuban-tsukaikata/">ペットカメラ</a>）</td></tr></table>
+<h2>避けたいこと</h2>
+<ul><li>誤飲しやすい小さなおもちゃ・ひも</li><li>届く範囲にある、危険な物（コード・薬・食べ物）</li><li>普段と違う環境で、いきなり長時間にする</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>留守番する部屋の危険な物を、片付ける</li><li>短い時間から、慣らす（<a href="/guide/dog-rusuban/">犬の留守番</a>）</li><li>長く空ける場合は、シッターも検討する</li></ol>
+<p>留守中の防犯は<a href="/guide/rusuban-bouhan-pet-ie/">留守中の防犯</a>もご覧ください。</p>
+''')
+
+art('pet-hikkoshi-junbi','ペットがいる家の引っ越し準備｜当日の預け方と、新居での慣らし方',
+ 'ペットがいる家の引っ越しで、荷造りや当日のペットの過ごし方、シッターに預ける選択肢、新居での慣らし方を整理しました。',
+ '''<div class="summary"><b>結論：</b>引っ越し当日は、人の出入りや音で、ペットが脱走・ストレスの危険にさらされやすい日です。<b>当日は別の場所で過ごしてもらう</b>と、安全に進めやすくなります。</div>
+<h2>当日の過ごし方の選択肢</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>方法</th><th>考え方</th></tr>
+<tr><td>シッターに預ける</td><td>慣れた人に、自宅や別の場所で見てもらう（<a href="/guide/first-meeting/">事前打ち合わせ</a>）</td></tr>
+<tr><td>ペットホテル</td><td>1日だけ預ける（<a href="/guide/pet-hotel-erabikata/">ホテルの選び方</a>）</td></tr>
+<tr><td>知人に預ける</td><td>環境と相性を確認する</td></tr></table>
+<h2>準備のポイント</h2>
+<ul><li>荷造りは、早めに少しずつ進める</li><li>ドアや窓の開閉に注意し、脱走を防ぐ</li><li>新居では、トイレやベッドを先に設置する</li><li>迷子対策として、情報の更新を確認する</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>引っ越し日の預け先を、早めに決める</li><li>新居の安全を確認してから、ペットを迎える</li><li>しばらくは、様子を見ながら慣らす</li></ol>
+<p>通院の付き添いなどは<a href="/guide/hikkoshi-tsuin-tsukisoi/">引っ越し・通院の付き添い</a>もご覧ください。</p>
+''')
+
+art('pet-mimawari-hindo-kangaekata','シッターの訪問は1日何回がよい？ペットの種類・年齢別の考え方',
+ 'ペットシッターの訪問回数を決めるときの考え方を、犬・猫・小動物、年齢や持病の有無などの条件別に整理しました。',
+ '''<div class="summary"><b>結論：</b>訪問回数は、<b>ペットの種類・年齢・健康状態・留守にする日数</b>で変わります。目安は一律ではないため、事前の打ち合わせで、シッターと相談して決めましょう。</div>
+<h2>条件別の考え方</h2>
+<table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+<tr><th>条件</th><th>考え方</th></tr>
+<tr><td>犬</td><td>散歩・トイレのため、回数を多めに考える（<a href="/guide/dog-sanpo-daiko/">散歩の代行</a>）</td></tr>
+<tr><td>猫</td><td>食事・水・トイレの確認が中心（<a href="/guide/cat-rusuban/">猫の留守番</a>）</td></tr>
+<tr><td>高齢・持病</td><td>回数や滞在時間を増やすことを検討する</td></tr>
+<tr><td>小動物</td><td>環境の維持が中心（<a href="/guide/small-animal-rusuban/">小動物の留守番</a>）</td></tr></table>
+<h2>決めるときの視点</h2>
+<ul><li>ペットが、1回の訪問の間隔に耐えられるか</li><li>料金が、回数や時間でどう変わるか（<a href="/guide/price/">料金の目安</a>）</li><li>報告の方法と頻度</li></ul>
+<h2>進め方</h2>
+<ol class="steps"><li>ペットの日課と、留守の日数を整理する</li><li>シッターに希望と状況を伝え、提案を受ける</li><li>初回は、様子を見ながら調整する</li></ol>
+<p>全体の流れは<a href="/guide/first-meeting/">事前打ち合わせ</a>もご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
