@@ -8,7 +8,8 @@ import { useStore } from '../../lib/store';
 import { useMyLocation } from '../../lib/location';
 import { useNow } from '../../lib/now';
 import { C, F } from '../../lib/theme';
-import { Avatar, Chip, ScoreBox, T, tap } from '../../components/ui';
+import { Chip, ScoreBox, T, tap } from '../../components/ui';
+import { Sea } from '../../components/Sea';
 
 type Tab = Area | 'fav';
 type Sort = 'score' | 'new';
@@ -41,7 +42,7 @@ export default function Home() {
     <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24 }}>
       <View style={s.head}>
         <Text style={s.logo}>SETS</Text>
-        <Pressable onPress={() => router.replace('/log')} hitSlop={10}><Avatar size={34} seed={1} /></Pressable>
+        <Pressable onPress={() => router.replace('/log')} hitSlop={10} style={s.round}><Text style={s.roundText}>#0001</Text></Pressable>
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.areas}>
@@ -53,13 +54,15 @@ export default function Home() {
 
       {best && best.sum.score != null && (
         <Pressable onPress={() => { tap(); router.push(`/spot/${best.spot.id}`); }} style={s.hero}>
-          <Text style={[s.heroNum, { color: best.sum.score >= 8 ? C.lime : '#fff' }]}>{best.sum.score}</Text>
-          <View style={{ flex: 1 }}>
+          <Sea tone={0.3} horizon={0.4} />
+          <View style={[s.heroBadge, { backgroundColor: best.sum.score >= 8 ? C.lime : '#FFFFFF' }]}>
+            <Text style={s.heroNum}>{best.sum.score}</Text>
+          </View>
+          <View style={s.heroText}>
             <T style={s.heroKicker}>今いちばん良い</T>
             <T style={s.heroTitle} numberOfLines={1}>{best.spot.name}・{best.sum.sizeLabel}</T>
             <T style={s.heroSub}>{best.sum.latest ? ago(best.sum.latest.createdAt, now) : ''}・{best.sum.recent.length}人が投稿</T>
           </View>
-          <Text style={s.chev}>›</Text>
         </Pressable>
       )}
 
@@ -103,20 +106,23 @@ export default function Home() {
 
 const s = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, marginBottom: 14 },
-  logo: { fontFamily: F.logo, fontSize: 26, letterSpacing: 1, color: C.ink },
+  logo: { fontFamily: F.logo, fontSize: 26, letterSpacing: -0.5, color: C.ink },
   areas: { paddingHorizontal: 20, gap: 8, marginBottom: 16 },
-  hero: { marginHorizontal: 16, backgroundColor: C.ink, borderRadius: 20, paddingVertical: 18, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', gap: 16 },
-  heroNum: { fontFamily: F.numHeavy, fontSize: 56, lineHeight: 64 },
-  heroKicker: { color: '#C9CACD', fontSize: 11, fontFamily: F.jpBold },
-  heroTitle: { color: '#fff', fontSize: 20, fontFamily: F.jpBlack, marginTop: 2 },
-  heroSub: { color: '#C9CACD', fontSize: 12, marginTop: 2 },
-  chev: { color: '#fff', fontSize: 28 },
+  hero: { marginHorizontal: 16, height: 190, borderRadius: 24, overflow: 'hidden', justifyContent: 'flex-end' },
+  heroBadge: { position: 'absolute', top: 12, right: 12, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 4 },
+  heroNum: { fontFamily: F.numHeavy, fontSize: 48, lineHeight: 58, color: C.ink },
+  heroText: { padding: 16 },
+  heroKicker: { color: '#fff', fontSize: 11, fontFamily: F.jpBold },
+  heroTitle: { color: '#fff', fontSize: 22, fontFamily: F.jpBlack, marginTop: 2, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 8 },
+  heroSub: { color: '#fff', fontSize: 12, marginTop: 2 },
+  round: { height: 34, paddingHorizontal: 12, borderRadius: 17, borderWidth: 1.5, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  roundText: { fontFamily: F.num, fontSize: 11, color: C.ink },
   near: { marginHorizontal: 16, marginTop: 10, paddingHorizontal: 16, minHeight: 44, borderRadius: 14, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   nearText: { fontSize: 13, fontFamily: F.jpMed },
   nearLink: { fontSize: 13, fontFamily: F.jpBold },
   sortRow: { flexDirection: 'row', gap: 18, paddingHorizontal: 20, marginTop: 22, marginBottom: 4, borderBottomWidth: 1, borderBottomColor: C.line },
   sortBtn: { paddingVertical: 10, borderBottomWidth: 2, borderBottomColor: 'transparent', marginBottom: -1 },
-  sortOn: { borderBottomColor: C.ink },
+  sortOn: { borderBottomColor: C.lime },
   sortText: { fontFamily: F.jpBold, fontSize: 13, color: '#8A8D93' },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
   name: { fontFamily: F.jpBlack, fontSize: 18 },

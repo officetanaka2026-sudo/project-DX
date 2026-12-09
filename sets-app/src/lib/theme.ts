@@ -1,20 +1,21 @@
-// デザインD：白地 × 黒 × ネオンライム。ライムは「8点以上」にだけ使う。
+// デザインD（Strava型）：白地 × 黒 × ライム。ライムは「8点以上」と「選択中」にだけ使う。
 export const C = {
-  bg: '#FAFAFA',
+  bg: '#FFFFFF',
   card: '#FFFFFF',
   ink: '#0B0B0C',
   sub: '#5E6167',
   line: '#E4E4E6',
   chip: '#EFEFF1',
-  lime: '#D4FF2A',
+  lime: '#C8F31D',
+  limeSoft: '#F1FBC8',
   sea1: '#9FB4C2',
   sea2: '#2E4556',
 };
 
 export const F = {
-  logo: 'Unbounded_800ExtraBold',
-  num: 'Unbounded_700Bold',
-  numHeavy: 'Unbounded_900Black',
+  logo: 'Figtree_900Black',
+  num: 'Figtree_800ExtraBold',
+  numHeavy: 'Figtree_900Black',
   jp: 'NotoSansJP_400Regular',
   jpMed: 'NotoSansJP_500Medium',
   jpBold: 'NotoSansJP_700Bold',

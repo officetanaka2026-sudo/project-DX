@@ -161,7 +161,7 @@ const s = StyleSheet.create({
   label: { color: C.sub, fontSize: 12, fontFamily: F.jpBold, marginTop: 18, marginBottom: 8 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   sizeChip: { minWidth: 52 },
-  submit: { marginTop: 24, backgroundColor: C.ink, borderRadius: 16, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
-  submitText: { color: '#fff', fontFamily: F.jpBlack, fontSize: 17 },
+  submit: { marginTop: 24, backgroundColor: C.lime, borderRadius: 16, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
+  submitText: { color: C.ink, fontFamily: F.jpBlack, fontSize: 17 },
   hint: { color: '#8A8D93', fontSize: 11, textAlign: 'center', marginTop: 10 },
 });

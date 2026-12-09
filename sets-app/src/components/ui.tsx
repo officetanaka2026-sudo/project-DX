@@ -10,15 +10,15 @@ export function tap() {
   Haptics.selectionAsync().catch(() => {});
 }
 
-// SETSの印：黒い箱にライムの数字。ライムは8点以上だけ。
+// SETSの印：点数の四角。8点以上だけライムで塗る（それ以外は薄いグレー）。
 export function ScoreBox({ score, size = 44, word }: { score: number | null; size?: number; word?: boolean }) {
   const good = score != null && score >= 8;
   const label = score == null ? '–' : String(score);
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.22, backgroundColor: C.ink, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontFamily: F.numHeavy, fontSize: size * (word ? 0.46 : 0.58), lineHeight: size * (word ? 0.56 : 0.7), color: good ? C.lime : '#FFFFFF' }}>{label}</Text>
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: good ? C.lime : '#EEF0F2', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontFamily: F.numHeavy, fontSize: size * (word ? 0.48 : 0.62), lineHeight: size * (word ? 0.56 : 0.74), color: C.ink }}>{label}</Text>
       {word && (
-        <Text style={{ fontFamily: F.jpBold, fontSize: Math.max(8, size * 0.16), color: good ? C.lime : '#C9CACD' }}>
+        <Text style={{ fontFamily: F.jpBold, fontSize: Math.max(8, size * 0.16), color: C.ink, opacity: 0.7 }}>
           {score == null ? '投稿なし' : score >= 8 ? 'いい波' : score >= 5 ? 'まあまあ' : '小さい'}
         </Text>
       )}
@@ -33,12 +33,12 @@ export function Chip({ label, on, onPress, dark, style }: { label: string; on?: 
       hitSlop={6}
       style={[
         s.chip,
-        dark ? { backgroundColor: 'rgba(255,255,255,0.16)' } : { backgroundColor: C.card, borderColor: C.line, borderWidth: 1 },
-        on && (dark ? { backgroundColor: '#FFFFFF' } : { backgroundColor: C.ink, borderColor: C.ink }),
+        dark ? { backgroundColor: 'rgba(255,255,255,0.16)' } : { backgroundColor: C.card, borderColor: C.line, borderWidth: 1.5 },
+        on && (dark ? { backgroundColor: '#FFFFFF' } : { backgroundColor: C.limeSoft, borderColor: C.lime }),
         style,
       ]}
     >
-      <Text style={[s.chipText, { color: dark ? '#FFFFFF' : C.ink }, on && { color: dark ? C.ink : '#FFFFFF' }]}>{label}</Text>
+      <Text style={[s.chipText, { color: dark ? '#FFFFFF' : C.ink }, on && { color: C.ink }]}>{label}</Text>
     </Pressable>
   );
 }
