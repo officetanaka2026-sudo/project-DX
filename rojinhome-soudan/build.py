@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-11'
+TODAY = '2026-12-12'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -202,7 +202,7 @@ art('types','老人ホームの種類と違い｜特養・有料老人ホーム�
  '''<h2>選ぶ順番</h2><ol class="steps"><li>要介護認定を確認する（まだなら区の窓口で申請）</li><li>認知症の診断や、医療的なケア（たん吸引・胃ろう・インスリンなど）の有無を整理する</li><li>月々払える金額と、入居時に払える金額を決める</li><li>ご家族が通える範囲の地域を決める</li><li>条件に合う施設を3〜5か所に絞って見学する</li></ol>
 <h2>迷いやすいポイント</h2>
 <ul><li><b>介護付きと住宅型の違い：</b>介護付きは施設の職員が介護をします。住宅型は外部の介護サービスを使うため、介護が多く必要になると月額が上がりやすくなります。</li>
-<li><b>サ高住は「住宅」：</b>介護の体制は住宅ごとに大きく違います。夜間の職員体制を必ず確認しましょう。</li>
+<li><b>サ高住は「住宅」：</b>介護の体制は住宅ごとに大きく違います。夜間の職員体制を確認しましょう。</li>
 <li><b>特養は待つことがある：</b>費用は抑えられますが、すぐに入れないことがあります。待つ間に民間の施設を使う方法もあります。</li></ul>
 ''')
 
@@ -451,7 +451,7 @@ art('nyukyo-ichijikin-shokyaku','老人ホームの入居一時金とは？償�
 <tr><td>償却期間</td><td>残りの金額を、一定の期間で月ごとに償却していく期間</td></tr>
 <tr><td>返還金</td><td>退去・死亡のとき、未償却の残りが戻る金額</td></tr></table>
 <h2>短期間で退去する場合</h2>
-<p>入居後の一定期間内（目安として、入居後3か月以内）に契約を解除した場合は、一時金が一定の範囲で返還される取り決めが、制度として設けられています。具体的な期間・条件・金額の計算は、契約書で必ず確認してください。</p>
+<p>入居後の一定期間内（目安として、入居後3か月以内）に契約を解除した場合は、一時金が一定の範囲で返還される取り決めが、制度として設けられています。具体的な期間・条件・金額の計算は、契約書で確認してください。</p>
 <h2>契約前に聞きたいこと</h2>
 <ol class="steps"><li>初期償却の割合と、償却期間は何年か</li><li>途中退去・死亡のとき、返還金の計算方法</li><li>一時金が戻る時期と、手続き</li><li>保全措置（施設が倒産した場合の備え）の有無</li></ol>
 <p>全体の確認点は<a href="/guide/yuryo-contract-check/">有料老人ホームの契約前に確認したいこと</a>、費用の考え方は<a href="/guide/cost/">老人ホームの費用の目安</a>をご覧ください。</p>
@@ -513,7 +513,7 @@ art('kengaku-fukusou-mochimono','老人ホーム見学の服装・持ち物・�
 
 art('ninchisho-shoki-soudan','認知症かもしれないと思ったら｜最初の相談先と、施設探しの前にできること',
  '家族の物忘れが気になり始めたときの相談先（地域包括支援センター・かかりつけ医など）と、受診・介護の準備、施設探しの考え方を整理しました。',
- '''<div class="summary"><b>結論：</b>認知症かもしれないと感じたら、<b>まず「地域包括支援センター」か、かかりつけ医に相談</b>してください。早めに相談することで、受診や介護サービスの準備を、落ち着いて進められます。診断は、必ず医療機関で行います。</div>
+ '''<div class="summary"><b>結論：</b>認知症かもしれないと感じたら、<b>まず「地域包括支援センター」か、かかりつけ医に相談</b>してください。早めに相談することで、受診や介護サービスの準備を、落ち着いて進められます。診断は、医療機関で行います。</div>
 <h2>最初の相談先</h2>
 <table><colgroup><col style="width:30%"><col style="width:70%"></colgroup>
 <tr><th>相談先</th><th>できること</th></tr>
@@ -996,6 +996,85 @@ art('shisetsu-kengaku-ato-kotowari','見学後に施設を断るとき｜失礼�
 <p>施設選びの全体は<a href="/guide/types/">老人ホームの種類</a>、困ったときの相談先は<a href="/guide/shisetsu-kujou-soudan-saki/">施設への相談先</a>もご覧ください。</p>
 ''')
 
+art('shisetsu-kango-haichi-kakunin','施設の看護師配置の確認｜医療的なケアが必要なときの見方',
+ '老人ホームの看護師配置について、昼夜の体制や対応できる医療ケアを、見学や問い合わせで確認するポイントを整理しました。',
+ '''<div class="summary"><b>結論：</b>医療的なケアが必要な場合は、<b>看護師がいるか</b>ではなく、<b>いつ（昼夜）・どこまで対応できるか</b>を具体的に確認します。施設の種類によって配置の考え方が異なります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>聞き方の例</th></tr>
+<tr><td>日中の配置</td><td>看護師は何時から何時までいるか</td></tr>
+<tr><td>夜間の体制</td><td>夜間は呼び出し対応か、常駐か</td></tr>
+<tr><td>対応できるケア</td><td>たんの吸引、経管栄養、インスリン注射など</td></tr>
+<tr><td>協力医療機関</td><td>急変時の連絡先と、搬送の流れ</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>今必要なケアと、今後増えそうなケアを主治医に確認する</li><li>見学の前に、聞きたいことを書き出す（<a href="/guide/visit-checklist/">見学のチェックポイント</a>）</li><li>医療対応の範囲を、書面や重要事項説明で確認する</li></ol>
+<p class="note">配置や対応範囲は、施設ごとに異なり、変更されることもあります。入居前に最新の内容をご確認ください。</p>
+<p>医療面の選び方は<a href="/guide/iryo-taiou-shisetsu-erabikata/">医療対応のある施設の選び方</a>、緊急時は<a href="/guide/shisetsu-kinkyu-renraku/">緊急連絡の確認</a>もご覧ください。</p>
+''')
+
+art('kojishitsu-tashoshitsu-hiyou-sa','個室と多床室の費用の違い｜選ぶときに考えたいこと',
+ '老人ホームの個室と多床室で、費用や暮らし方がどう変わるのか、選ぶときの考え方と確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>個室と多床室は、<b>費用だけでなく、プライバシー・安心感・介助のしやすさ</b>も違います。本人の性格と、家族の負担のバランスで考えると決めやすくなります。</div>
+<h2>違いの整理</h2>
+<table><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+<tr><th>項目</th><th>個室</th><th>多床室</th></tr>
+<tr><td>費用</td><td>居住費が高めになる傾向</td><td>居住費は抑えやすい傾向</td></tr>
+<tr><td>プライバシー</td><td>保ちやすい</td><td>同室の人との調整が必要</td></tr>
+<tr><td>見守り</td><td>部屋の外から気づきにくいことも</td><td>職員の目が届きやすい場合も</td></tr>
+<tr><td>お金の面の制度</td><td colspan="2">所得に応じた軽減の対象かは、自治体や窓口で確認</td></tr></table>
+<h2>選ぶときの視点</h2>
+<ul><li>本人が、一人の時間を大切にするタイプか</li><li>夜間の物音や、同室の人との相性が心配か</li><li>月々の支払いを、長く続けられるか</li></ul>
+<p class="note">費用や軽減制度の内容は、施設や自治体で異なります。最新の内容を窓口でご確認ください。</p>
+<p>部屋の形態の詳細は<a href="/guide/kyoshitsu-kojitsu-tashoshitsu/">居室の種類</a>、費用の全体は<a href="/guide/cost/">老人ホームの費用</a>をご覧ください。</p>
+''')
+
+art('nyukyo-mae-kenkou-shindansho','入居前の健康診断書・診療情報の準備｜取り寄せの流れと注意点',
+ '老人ホームへの入居前に求められることが多い健康診断書や診療情報の、準備の流れと確認したいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>入居の申込みでは、<b>健康診断書や診療情報提供書</b>を求められることがあります。<b>書式・提出期限・費用</b>を施設に先に確認し、主治医に早めに依頼しましょう。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>書式</td><td>施設指定の様式があるか</td></tr>
+<tr><td>検査項目</td><td>感染症の検査など、必要な項目の有無</td></tr>
+<tr><td>提出期限</td><td>申込みから入居までの日程に合わせる</td></tr>
+<tr><td>費用</td><td>医療機関ごとに設定が異なる</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>施設に、必要書類と様式を確認する</li><li>主治医や医療機関に、作成を依頼する</li><li>服薬の内容（お薬手帳）も、あわせて整理する</li></ol>
+<ul><li>作成に日数がかかる場合があるため、余裕をもって依頼する</li><li>診断書の有効期限が決まっていることもある</li></ul>
+<p>入居審査の全体は<a href="/guide/nyukyo-shinsa-nagare/">入居審査の流れ</a>、持ち物は<a href="/guide/nyukyo-mae-mochimono/">入居前の持ち物</a>もご覧ください。</p>
+''')
+
+art('ninchisho-shisetsu-minukikata','認知症の方に合う施設の見分け方｜見学で見たいポイント',
+ '認知症の方の施設選びで、見学のときに確認したい環境や、職員の関わり方、費用以外の見分け方をまとめました。',
+ '''<div class="summary"><b>結論：</b>認知症の方の施設選びでは、<b>職員の声かけ・生活の流れ・環境の落ち着き</b>を見学で確かめます。症状や性格に合うかは、短い見学だけでは分かりにくいため、複数回の訪問も検討しましょう。</div>
+<h2>見学で見たいところ</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>見るポイント</th></tr>
+<tr><td>職員の関わり</td><td>声かけが穏やかか、ゆったり待っているか</td></tr>
+<tr><td>環境</td><td>迷いにくい動線か、落ち着ける場所があるか</td></tr>
+<tr><td>一日の過ごし方</td><td>活動の内容と、休息のとり方</td></tr>
+<tr><td>安全の工夫</td><td>外出時の見守りと、事故の防ぎ方</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>本人の症状と、困りごとを整理する（<a href="/guide/ninchisho-shoki-soudan/">認知症の初期相談</a>）</li><li>グループホームなどの選択肢を比べる（<a href="/guide/ninchisho-group-home/">グループホーム</a>）</li><li>見学は、時間帯を変えて複数回行う</li></ol>
+<p class="note">施設ごとに受け入れ条件や対応が異なります。入居前に、現在の状態を正直に伝えて相談してください。</p>
+<p>見学の基本は<a href="/guide/visit-checklist/">見学のチェックポイント</a>をご覧ください。</p>
+''')
+
+art('shisetsu-kazokukai-unei-sanka','施設の家族会・運営への参加｜入居後の関わり方の考え方',
+ '老人ホームの家族会や運営懇談会など、入居後に家族が関われる場の考え方と、確認しておきたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>家族会や運営懇談会は、<b>入居後の不安や要望を伝える場</b>になります。入居前に、<b>開催の有無・頻度・参加方法</b>を確認しておくと、入居後の関わり方を考えやすくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>聞き方の例</th></tr>
+<tr><td>家族会の有無</td><td>定期的な集まりはあるか</td></tr>
+<tr><td>運営への意見</td><td>要望を伝える窓口や方法はあるか</td></tr>
+<tr><td>面会・行事</td><td>家族が参加できる行事は何か</td></tr>
+<tr><td>情報共有</td><td>日々の様子の連絡方法と頻度</td></tr></table>
+<h2>関わり方の考え方</h2>
+<ul><li>無理のない範囲で、参加できる方法を選ぶ</li><li>要望は、感情的にならず、事実と希望を分けて伝える</li><li>困ったときは、施設の相談窓口や外部の窓口も使える</li></ul>
+<p>面会の決まりは<a href="/guide/shisetsu-menkai-rule/">面会のルール</a>、苦情や相談は<a href="/guide/shisetsu-kujou-soudan-saki/">施設への相談先</a>をご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -1018,7 +1097,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home','sako-ju-hiyou-kangaekata':'home','fufu-hiyou-kangaekata':'family','nyukyo-mae-mochimono':'consult','shisetsu-shokuji-kakunin':'facility','shisetsu-rehabili-taisei':'care','kyoshitsu-kojitsu-tashoshitsu':'home','nyukyo-shinsa-nagare':'consult','shisetsu-hiyou-kazoku-futan':'family','shisetsu-kinkyu-renraku':'care','kaigo-kyugyo-shigoto-ryoritsu':'facility','shisetsu-recreation-katsudou':'home','shisetsu-shokuin-taisei':'care','mitori-go-shisetsu-tetsuzuki':'care','seinen-kouken-shisetsu-nyukyo':'consult','shisetsu-sumikae-timing':'family','shisetsu-nyuyoku-haisetsu-kaijo':'care','shisetsu-menkai-rule':'family','oya-shisan-shisetsu-hiyou-souzoku':'consult','kaigo-kubun-henko-shisetsu':'facility','shisetsu-kengaku-ato-kotowari':'home'}
+GIMG={'menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home','sako-ju-hiyou-kangaekata':'home','fufu-hiyou-kangaekata':'family','nyukyo-mae-mochimono':'consult','shisetsu-shokuji-kakunin':'facility','shisetsu-rehabili-taisei':'care','kyoshitsu-kojitsu-tashoshitsu':'home','nyukyo-shinsa-nagare':'consult','shisetsu-hiyou-kazoku-futan':'family','shisetsu-kinkyu-renraku':'care','kaigo-kyugyo-shigoto-ryoritsu':'facility','shisetsu-recreation-katsudou':'home','shisetsu-shokuin-taisei':'care','mitori-go-shisetsu-tetsuzuki':'care','seinen-kouken-shisetsu-nyukyo':'consult','shisetsu-sumikae-timing':'family','shisetsu-nyuyoku-haisetsu-kaijo':'care','shisetsu-menkai-rule':'family','oya-shisan-shisetsu-hiyou-souzoku':'consult','kaigo-kubun-henko-shisetsu':'facility','shisetsu-kengaku-ato-kotowari':'home','shisetsu-kango-haichi-kakunin':'care','kojishitsu-tashoshitsu-hiyou-sa':'home','nyukyo-mae-kenkou-shindansho':'consult','ninchisho-shisetsu-minukikata':'care','shisetsu-kazokukai-unei-sanka':'family'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
