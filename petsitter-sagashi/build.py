@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-11'
+TODAY = '2026-12-12'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','pet-nyuin-chuu-sugoshikata':'cavalier','doubutsu-byouin-azukari-kangaekata':'white-dog','inu-rusuban-goods':'shiba','pet-hikkoshi-junbi':'cat-orange','pet-mimawari-hindo-kangaekata':'two-dogs','koinu-rusuban-kangaekata':'puppies','choukyuu-kyuka-pet-azukesaki':'two-dogs','neko-ryokou-tsureteiku-azukeru':'cat-eyes','sitter-keiyaku-kiyaku-kakunin':'white-dog','pet-rouka-kaigo-rusuban':'cavalier','sitter-okotowari-keisu':'puppies'}
+ARTIMG={'tatou-neko-azukekata-kangaekata':'cat-orange','pet-doukou-dekinai-ryokou':'two-dogs','pet-mae-yoyaku-kikan':'white-dog','pet-tobira-dasshutsu-rusuban':'shiba','pet-kyoumi-shiiku-shitsuke-taiou':'cavalier','inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','pet-nyuin-chuu-sugoshikata':'cavalier','doubutsu-byouin-azukari-kangaekata':'white-dog','inu-rusuban-goods':'shiba','pet-hikkoshi-junbi':'cat-orange','pet-mimawari-hindo-kangaekata':'two-dogs','koinu-rusuban-kangaekata':'puppies','choukyuu-kyuka-pet-azukesaki':'two-dogs','neko-ryokou-tsureteiku-azukeru':'cat-eyes','sitter-keiyaku-kiyaku-kakunin':'white-dog','pet-rouka-kaigo-rusuban':'cavalier','sitter-okotowari-keisu':'puppies'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -217,7 +217,7 @@ art('price','ペットシッターの料金相場はいくら？1回の料金・
 
 art('registration','ペットシッターの「動物取扱業の登録番号」とは？安心なシッターの見分け方',
  'ペットシッターは、動物愛護管理法にもとづく第一種動物取扱業（保管）の登録が必要です。登録番号の確認のしかた、標識に書かれていること、安心して頼めるシッターの見分け方を解説します。',
- '''<div class="summary"><b>結論：</b>お金をもらってペットのお世話をするペットシッターは、動物を預からない訪問型でも、<b>第一種動物取扱業（保管）</b>の登録が必要です。依頼する前に、登録番号・登録した自治体・有効期限を必ず確認しましょう。</div>
+ '''<div class="summary"><b>結論：</b>お金をもらってペットのお世話をするペットシッターは、動物を預からない訪問型でも、<b>第一種動物取扱業（保管）</b>の登録が必要です。依頼する前に、登録番号・登録した自治体・有効期限を確認しましょう。</div>
 <h2>第一種動物取扱業とは</h2>
 <p>動物の販売・保管・貸出し・訓練・展示などを、事業として行う人や会社は、動物愛護管理法にもとづいて、事業所のある都道府県など（政令指定都市・中核市を含む）の登録を受ける必要があります。ペットシッターは「保管」にあたり、動物や施設を持っていない場合も登録の対象です。</p>
 <h2>登録している事業者が守ること</h2>
@@ -259,7 +259,7 @@ art('senior','老犬・老猫の介護はペットシッターに頼める？で
 
 art('first-meeting','ペットシッターの事前打ち合わせ（顔合わせ）で確認すること｜鍵の預け方も',
  'ペットシッターに初めて頼むときの事前打ち合わせで確認すること、鍵の預け方・返し方、当日の報告のもらい方をチェックリストにまとめました。',
- '''<div class="summary"><b>結論：</b>初めてのシッターには、お世話の前に必ず<b>ご自宅で打ち合わせ</b>をしてもらいましょう。ペットとの相性を見るだけでなく、お世話の手順・鍵・緊急時の対応を決めておくことで、当日のトラブルを防げます。</div>
+ '''<div class="summary"><b>結論：</b>初めてのシッターには、お世話の前に<b>ご自宅で打ち合わせ</b>をしてもらいましょう。ペットとの相性を見るだけでなく、お世話の手順・鍵・緊急時の対応を決めておくことで、当日のトラブルを防げます。</div>
 <h2>打ち合わせで確認すること</h2>
 <ul><li>ごはん・おやつ・お薬の量と時間</li><li>トイレの片付け方、ゴミの出し方</li><li>お散歩のコース・時間、苦手なもの</li><li>エアコン・照明・カーテンの扱い</li><li>入ってはいけない部屋</li><li>かかりつけの動物病院、緊急連絡先</li><li>報告のしかた（写真・動画・メッセージ）</li><li>キャンセルの規定と、料金の支払い方法</li></ul>
 <h2>鍵の預け方</h2>
@@ -496,7 +496,7 @@ art('shiba-kobata-inu-sitter','犬種・性格別のシッター依頼のコツ�
 <tr><td>怖がり・人見知り</td><td>苦手な音・動作、距離の取り方、落ち着く場所。無理に触らない</td></tr>
 <tr><td>やんちゃ・興奮しやすい</td><td>吠え・飛びつきの場面、玄関での出入りの注意</td></tr>
 <tr><td>大型犬</td><td>力の強さ、引っ張りの癖、散歩のコースと注意点</td></tr>
-<tr><td>噛み癖がある</td><td>噛む場面と、避けたい接し方。事前に必ず伝える</td></tr></table>
+<tr><td>噛み癖がある</td><td>噛む場面と、避けたい接し方。事前に伝える</td></tr></table>
 <h2>顔合わせで確認すること</h2>
 <ol class="steps"><li>犬がシッターに慣れる様子（距離・におい・おやつ）</li><li>リード・ハーネス・首輪の扱い方</li><li>玄関・鍵・脱走防止の手順</li><li>体調の変化や、困ったときの連絡方法</li></ol>
 <h2>トラブルを防ぐ工夫</h2>
@@ -519,7 +519,7 @@ art('pet-kusuri-toyaku','持病・投薬があるペットのシッター依頼�
 <h2>事前の準備</h2>
 <ol class="steps"><li>かかりつけの獣医師に、留守中の過ごし方を相談する</li><li>薬は、日数分より多めに用意して、わかる場所に置く</li><li>投薬の手順を、メモや写真で残す</li><li>顔合わせで、実際に与え方を見てもらう</li></ol>
 <p>高齢の子は<a href="/guide/senior/">老犬・老猫の介護はペットシッターに頼める？</a>、体調が急変したときの備えは<a href="/guide/pet-emergency-rusuban/">留守中にペットの体調が急変したら</a>をご覧ください。</p>
-<p class="note">医療の判断は、必ず獣医師にご相談ください。</p>
+<p class="note">医療の判断は、獣医師にご相談ください。</p>
 ''')
 
 art('shucchou-kaerari-sitter','出張・帰省で何泊もペットを残すときのシッター依頼｜日数別の考え方',
@@ -1033,6 +1033,80 @@ art('pet-rouka-kaigo-rusuban','老いたペットの介護と留守番｜食事�
 <p class="note">医療的な処置が必要な場合は、シッターが対応できないことがあります。獣医師やシッターと相談してください。</p>
 ''')
 
+art('tatou-neko-azukekata-kangaekata','多頭飼いの猫を預けるときの考え方｜相性・環境・シッターへの伝え方',
+ '猫を複数飼っているときの、留守番やシッターの利用で気をつけたい相性・環境・伝えておきたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>多頭飼いの猫は、<b>相性や、食事・トイレの数</b>を整理して伝えると、シッターもお世話をしやすくなります。環境を変えない自宅での留守番を、まず検討しましょう。</div>
+<h2>整理しておきたいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>猫同士の相性</td><td>仲が悪い組み合わせや、別々にする必要があるか</td></tr>
+<tr><td>食事</td><td>猫ごとの量、種類、食べるペース</td></tr>
+<tr><td>トイレ</td><td>数と場所、掃除の頻度</td></tr>
+<tr><td>体調・薬</td><td>猫ごとの持病や、投薬の方法</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>猫ごとの特徴をメモにまとめる</li><li>初回の打ち合わせで、シッターに顔合わせをしてもらう（<a href="/guide/first-meeting/">初回の打ち合わせ</a>）</li><li>訪問の回数と時間を、猫の数に合わせて相談する</li></ol>
+<p class="note">頭数が多い場合は、料金や対応の条件が変わることがあります。事前に確認してください。</p>
+<p>基本の考え方は<a href="/guide/tatou-gai-sitter/">多頭飼いのシッター利用</a>や<a href="/guide/cat-tato-rusuban/">多頭の猫の留守番</a>もご覧ください。</p>
+''')
+
+art('pet-doukou-dekinai-ryokou','ペットを連れて行けない旅行の備え｜預け先の選び方と準備',
+ 'ペットを連れて行けない旅行のときの、預け先の選び方と、出発前に準備しておきたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>連れて行けない旅行では、<b>預け先の種類と日程の余裕</b>が大切です。ペットの性格や健康状態に合う方法を、早めに決めておきましょう。</div>
+<h2>預け先の種類</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>方法</th><th>考え方</th></tr>
+<tr><td>自宅で留守番＋訪問</td><td>環境を変えずにすむ。訪問の回数を相談（<a href="/guide/dog-rusuban/">犬の留守番</a>）</td></tr>
+<tr><td>ペットホテル</td><td>預かり設備がある。ワクチンなどの条件を確認（<a href="/guide/pet-hotel-erabikata/">ペットホテルの選び方</a>）</td></tr>
+<tr><td>知人・家族</td><td>お世話の方法を、書面で渡す</td></tr></table>
+<h2>出発前の準備</h2>
+<ol class="steps"><li>預け先を、日程が決まったら早めに予約する</li><li>食事・薬・かかりつけの病院の情報を、メモにまとめる</li><li>緊急時の連絡先を共有する（<a href="/guide/pet-emergency-rusuban/">緊急時の備え</a>）</li></ol>
+<p>全体の準備は<a href="/guide/travel-pet-checklist/">旅行前のチェックリスト</a>もご覧ください。</p>
+''')
+
+art('pet-mae-yoyaku-kikan','ペットの預け先はいつまでに予約する？｜繁忙期の考え方',
+ 'ペットホテルやシッターの予約の時期と、年末年始・連休などの繁忙期に早めに動く理由を整理しました。',
+ '''<div class="summary"><b>結論：</b>連休や年末年始は、預け先が埋まりやすくなります。<b>日程が決まったら、できるだけ早く</b>問い合わせるのが基本です。</div>
+<h2>早めに動きたい時期</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>時期</th><th>考え方</th></tr>
+<tr><td>年末年始</td><td>受付の日程が限られることがある（<a href="/guide/nenmatsu-nenshi-azukeru/">年末年始の預け方</a>）</td></tr>
+<tr><td>大型連休</td><td>早い段階で、予約が埋まることがある</td></tr>
+<tr><td>お盆・夏休み</td><td>暑さへの対応も、あわせて確認</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>旅行や帰省の日程が決まったら、すぐ問い合わせる</li><li>初回利用は、打ち合わせや面談の日程も確保する</li><li>予約の変更・取消の条件を確認する</li></ol>
+<p class="note">受付の期間や条件は、事業者ごとに異なります。各事業者に最新の内容をご確認ください。</p>
+<p>預け方の選択は<a href="/guide/hotel-vs-sitter/">ホテルとシッターの違い</a>もご覧ください。</p>
+''')
+
+art('pet-tobira-dasshutsu-rusuban','留守番中のペットの脱走を防ぐ｜玄関・窓・ベランダの確認',
+ '留守番やシッターの訪問のときに起きやすい、ペットの脱走を防ぐための玄関・窓・ベランダの確認ポイントを整理しました。',
+ '''<div class="summary"><b>結論：</b>脱走は、<b>ドアや窓を開ける一瞬</b>に起きやすくなります。出発前に、出入口の安全を点検し、シッターにも伝えておきましょう。</div>
+<h2>確認したい場所</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>場所</th><th>考え方</th></tr>
+<tr><td>玄関</td><td>ドアの開閉時に飛び出さないよう、仕切りを設ける</td></tr>
+<tr><td>窓・網戸</td><td>鍵と、網戸の外れやすさを確認</td></tr>
+<tr><td>ベランダ</td><td>柵の隙間や、足場になる物がないか</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>出発前に、出入口を点検する</li><li>シッターに、出入りの手順を伝える（<a href="/guide/kagi-azukekata-pet-sitter/">鍵の預け方</a>）</li><li>迷子対策（名札・マイクロチップ）を確認する</li></ol>
+<p>防犯面は<a href="/guide/rusuban-bouhan-pet-ie/">留守番中の防犯</a>、緊急時は<a href="/guide/pet-emergency-rusuban/">緊急時の備え</a>もご覧ください。</p>
+''')
+
+art('pet-kyoumi-shiiku-shitsuke-taiou','シッターに伝えたいペットの性格・しつけ｜初回の打ち合わせメモ',
+ 'シッターにペットの性格やしつけの状況を伝えるときの、初回の打ち合わせメモの作り方と、書いておきたい項目を整理しました。',
+ '''<div class="summary"><b>結論：</b>性格やくせは、<b>具体的な場面とあわせて</b>メモにすると伝わりやすくなります。初回の打ち合わせの前に、書き出しておきましょう。</div>
+<h2>メモに書きたいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>書き方の例</th></tr>
+<tr><td>苦手なこと</td><td>来客、掃除機、散歩中の他の犬など</td></tr>
+<tr><td>好きなこと</td><td>おもちゃ、ごほうび、遊び方</td></tr>
+<tr><td>しつけ</td><td>「待て」「おいで」など、通じる声かけ</td></tr>
+<tr><td>体調・習慣</td><td>食事の時間、散歩のコース、薬</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>家族で、気づいていることを出し合う</li><li>メモを打ち合わせの前に、シッターに共有する</li><li>初回の顔合わせで、実際の様子を見てもらう（<a href="/guide/first-meeting/">初回の打ち合わせ</a>）</li></ol>
+<p>依頼前の確認は<a href="/guide/sitter-sagashikata-chuui/">シッター探しの注意点</a>もご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -1093,7 +1167,7 @@ top += f'''<section id="flow"><div class="wrap">{sec_head('HOW IT WORKS','連絡
 <div class="grid">
 <div class="card"><h3>登録番号を確認</h3><p>第一種動物取扱業（保管）の登録番号・有効期限・登録証の写しを確認したシッターだけをご紹介します。</p></div>
 <div class="card"><h3>保険の加入を確認</h3><p>お世話中のけがや物損に備える賠償責任保険の加入を確認しています。</p></div>
-<div class="card"><h3>必ず事前に顔合わせ</h3><p>初めてのシッターとは、お世話の前にご自宅で打ち合わせ。相性が合わなければお断りできます。</p></div>
+<div class="card"><h3>事前に顔合わせ</h3><p>初めてのシッターとは、お世話の前にご自宅で打ち合わせ。相性が合わなければお断りできます。</p></div>
 <div class="card"><h3>同じ人に続けて頼める</h3><p>気に入ったシッターには、定期のお世話や次の旅行も続けてお願いできます。</p></div>
 </div></div></section>
 <section id="areas"><div class="wrap">{sec_head('AREA','区からペットシッターを探す','東京23区すべてで依頼を受け付けています。')}{area_grid()}</div></section>
@@ -1184,7 +1258,7 @@ w('/sitter/', head(f'ペットシッターの登録（無料）｜東京23区の
 <ol class="steps g"><li><b>登録フォームを送信</b>：登録番号・自治体・有効期限・活動エリアなどを入力</li><li><b>書類の確認</b>：ご返信のメールに、登録証と保険証券の写しを添付してください</li><li><b>確認が終わったら登録完了</b>：活動エリアの依頼が来たら、メールでお知らせします</li><li><b>受けるかどうかはご自身で判断</b>：日程・内容が合う依頼だけ受けてください</li></ol>
 <h2>よくあるご質問</h2>
 <details><summary>ほかのマッチングサイトや自分のお客さまと並行できますか？</summary><p>はい、並行して問題ありません。ご自身のお客さまには手数料はかかりません。</p></details>
-<details><summary>依頼は必ず受けないといけませんか？</summary><p>いいえ。日程や内容が合わない依頼はお断りいただけます。</p></details>
+<details><summary>依頼は受けないといけませんか？</summary><p>いいえ。日程や内容が合わない依頼はお断りいただけます。</p></details>
 <details><summary>23区以外で活動していても登録できますか？</summary><p>はい。23区の近くで活動している方はご登録いただけます。依頼の地域が合えばおつなぎします。</p></details>
 <div class="cta-box"><b>ペットシッターとして登録する（無料）</b><p>入力は約3分。{REPLY}に確認のメールをお送りします。</p><a class="btn g" href="/sitter-entry.html">登録フォームへ</a></div>
 </div></section>'''+FOOT)
