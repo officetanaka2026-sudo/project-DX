@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = '老人ホーム入居相談室'
-TODAY = '2026-12-16'
+TODAY = '2026-12-17'
 REPLY = '1営業日以内'
 os.makedirs(OUT, exist_ok=True)
 
@@ -1334,6 +1334,71 @@ art('shisetsu-sentaku-meiire-kaigo-kangaekata','施設での洗濯と衣類の�
 <p><a href="/guide/nyukyo-mae-mochimono/">入居前の持ち物</a>、<a href="/guide/kengaku-fukusou-mochimono/">見学の服装・持ち物</a>もご覧ください。</p>
 ''')
 
+art('shisetsu-kyoshitsu-setsubi-kakunin','施設の居室の設備｜見学で確認したいこと',
+ '老人ホームの居室にある設備や、持ち込める物を、見学で確認する観点を整理しました。',
+ '''<div class="summary"><b>結論：</b>居室は、<b>備え付けの設備と、持ち込める物</b>を事前に確認しておくと、入居の準備がしやすくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>備え付け</td><td>ベッド・収納・トイレなど、ある物と無い物</td></tr><tr><td>持ち込み</td><td>家具や家電の持ち込みの可否</td></tr><tr><td>広さ</td><td>持ち込む物が入るか</td></tr><tr><td>安全</td><td>手すりや、緊急の呼び出しの設備</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>見学で、居室の設備と広さを見る</li><li>持ち込みたい物を、リストにして質問する</li><li>結果を、施設ごとにメモして比べる（<a href="/guide/kyoshitsu-kojitsu-tashoshitsu/">個室・多床室の違い</a>）</li></ol>
+<p class="note">設備や持ち込みの条件は、施設や部屋で異なります。</p>
+<p><a href="/guide/visit-checklist/">見学のチェック項目</a>、<a href="/guide/nyukyo-mae-mochimono/">入居前の持ち物</a>もご覧ください。</p>
+''')
+
+art('shisetsu-riyoubi-ribiyou-kakunin','施設の理美容｜訪問理美容と費用の確認',
+ '老人ホームでの散髪や美容について、訪問サービスの有無や費用の確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>理美容は、<b>施設で受けられるか、費用はどうか</b>を入居前に聞いておくと、入居後に困りにくくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>提供方法</td><td>訪問の理美容があるか、外出して行うか</td></tr><tr><td>費用</td><td>施設の料金とは別かどうか</td></tr><tr><td>頻度</td><td>月に何回くらい来るか</td></tr><tr><td>希望</td><td>これまで通っていた店との関係</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>入居前に、理美容の取り扱いを施設に聞く</li><li>費用が別に必要かを確認する</li><li>ご本人の希望を、施設に伝える</li></ol>
+<p class="note">対応は施設によって異なります。契約の前に、書面で確認しましょう。</p>
+<p><a href="/guide/shisetsu-recreation-katsudou/">施設のレクリエーション</a>、<a href="/guide/nyukyo-go-iryouhi-kangaekata/">入居後の医療費の考え方</a>もご覧ください。</p>
+''')
+
+art('nyukyo-mae-kenkou-shindan-jiki','入居前の健康診断はいつ受ける？｜書類の有効期間の確認',
+ '老人ホームの入居で求められる健康診断書について、受ける時期と確認したい点を整理しました。',
+ '''<div class="summary"><b>結論：</b>健康診断書は、<b>提出の期限と、診断の日からの有効期間</b>を施設に確認してから受けると、やり直しを防げます。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>提出先の指定</td><td>施設が決めた書式があるか</td></tr><tr><td>期間</td><td>診断から提出までの目安</td></tr><tr><td>検査項目</td><td>追加の検査が必要か</td></tr><tr><td>費用</td><td>診断書の費用は自己負担になる場合がある</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>施設に、診断書の書式と提出期限を聞く</li><li>かかりつけ医に、依頼の時期を相談する</li><li>入居の日程に合わせて、受診の日を決める</li></ol>
+<p class="note">求められる内容は、施設によって異なります。事前にご確認ください。</p>
+<p><a href="/guide/nyukyo-mae-kenkou-shindansho/">入居前の健康診断書</a>、<a href="/guide/nyukyo-shinsa-nagare/">入居審査の流れ</a>もご覧ください。</p>
+''')
+
+art('shisetsu-menkai-jikan-kakunin','施設の面会時間｜平日・休日の違いと確認したいこと',
+ '老人ホームの面会時間や、予約の要否について、見学のときに確認したい点を整理しました。',
+ '''<div class="summary"><b>結論：</b>面会は、<b>時間帯・予約の要否・同行者の人数</b>を確認しておくと、通いやすさがイメージできます。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>時間帯</td><td>平日と休日で違うか</td></tr><tr><td>予約</td><td>事前の連絡が必要か</td></tr><tr><td>人数</td><td>同時に面会できる人数</td></tr><tr><td>場所</td><td>居室か、共用の部屋か</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>見学のときに、面会のルールを質問する</li><li>通う家族の予定と、照らし合わせる</li><li>不明点は、書面で確認する（<a href="/guide/shisetsu-menkai-rule/">面会ルールの確認</a>）</li></ol>
+<p class="note">感染症の流行などで、面会の方法が変わることがあります。</p>
+<p><a href="/guide/shisetsu-online-menkai-kangaekata/">オンライン面会の考え方</a>、<a href="/guide/menkai-kazoku-shisetsu/">家族の面会</a>もご覧ください。</p>
+''')
+
+art('shisetsu-juusho-henkou-tetsuzuki','施設に入居したときの住所の手続き｜住民票の扱い',
+ '老人ホームへ入居するときの、住所や住民票に関する手続きの考え方と、確認先を整理しました。',
+ '''<div class="summary"><b>結論：</b>住所の手続きは、<b>住民票を移すかどうか</b>と、<b>各種の手続きの宛先</b>を整理してから進めましょう。扱いは自治体と施設で異なります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>住民票</td><td>移すか、そのままにするかを確認</td></tr><tr><td>郵便物</td><td>転送や、宛先の変更</td></tr><tr><td>介護保険</td><td>保険者や、手続き先に影響がないか確認</td></tr><tr><td>その他</td><td>金融機関や、各種の登録先</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>施設に、住民票の扱いを聞く</li><li>市区町村の窓口で、手続きを確認する</li><li>変更が必要な宛先を、一覧にして順に進める</li></ol>
+<p class="note">制度の扱いは、自治体や状況で変わります。窓口で最新の情報をご確認ください。</p>
+<p><a href="/guide/nyukyo-jibyou-shinkoku-kangaekata/">入居時の持病の伝え方</a>、<a href="/guide/nyukyo-mae-mochimono/">入居前の持ち物</a>もご覧ください。</p>
+''')
+
 # ---------- 共通部品 ----------
 def sd_org():
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Organization","name":NAME,"url":DOM+"/","founder":{"@type":"Person","name":"田中 賢斗"},"areaServed":"東京都","address":{"@type":"PostalAddress","addressRegion":"東京都","addressLocality":"目黒区","addressCountry":"JP"}},ensure_ascii=False)+'</script>\n'
@@ -1356,7 +1421,7 @@ def area_grid():
         else: out.append(f'<a class="area" style="border-color:var(--line);color:var(--ink)" href="/contact.html?area={name}">{name}<small>相談を受付中</small></a>')
     return '<div class="grid areas">'+''.join(out)+'</div>'
 
-GIMG={'shisetsu-online-menkai-kangaekata':'family','kogaku-kaigo-service-hi-shisetsu':'consult','shisetsu-mitori-doui-kakunin':'care','nyukyo-jibyou-shinkoku-kangaekata':'facility','shisetsu-kazoku-renraku-tantou-kimekata':'home','menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home','sako-ju-hiyou-kangaekata':'home','fufu-hiyou-kangaekata':'family','nyukyo-mae-mochimono':'consult','shisetsu-shokuji-kakunin':'facility','shisetsu-rehabili-taisei':'care','kyoshitsu-kojitsu-tashoshitsu':'home','nyukyo-shinsa-nagare':'consult','shisetsu-hiyou-kazoku-futan':'family','shisetsu-kinkyu-renraku':'care','kaigo-kyugyo-shigoto-ryoritsu':'facility','shisetsu-recreation-katsudou':'home','shisetsu-shokuin-taisei':'care','mitori-go-shisetsu-tetsuzuki':'care','seinen-kouken-shisetsu-nyukyo':'consult','shisetsu-sumikae-timing':'family','shisetsu-nyuyoku-haisetsu-kaijo':'care','shisetsu-menkai-rule':'family','oya-shisan-shisetsu-hiyou-souzoku':'consult','kaigo-kubun-henko-shisetsu':'facility','shisetsu-kengaku-ato-kotowari':'home','shisetsu-kango-haichi-kakunin':'care','kojishitsu-tashoshitsu-hiyou-sa':'home','nyukyo-mae-kenkou-shindansho':'consult','ninchisho-shisetsu-minukikata':'care','shisetsu-kazokukai-unei-sanka':'family','shisetsu-shokuji-keitai-kangaekata':'facility','shisetsu-mimamori-kiki-ict':'care','nyukyo-go-iryouhi-kangaekata':'consult','shisetsu-gaishutsu-gaihaku-rule':'family','shisetsu-nyukyo-oya-kimochi-seiri':'home','shisetsu-nyukyomachi-sugoshikata':'care','shisetsu-taikyo-genjou-kaifuku':'consult','shisetsu-pet-ka-kangaekata':'home','shisetsu-yakan-taisei-kakunin':'care','kaigo-hoken-koushin-shinsa-kakunin':'facility','seinen-kouken-hiyou-shisetsu-kangaekata':'consult','shisetsu-nyuyoku-kaisuu-kakunin':'care','shisetsu-shokuji-keitai-henkou-taiou':'care','nyukyo-hoshounin-inai-kangaekata':'family','shisetsu-sentaku-meiire-kaigo-kangaekata':'home'}
+GIMG={'shisetsu-kyoshitsu-setsubi-kakunin':'home','shisetsu-riyoubi-ribiyou-kakunin':'care','nyukyo-mae-kenkou-shindan-jiki':'consult','shisetsu-menkai-jikan-kakunin':'family','shisetsu-juusho-henkou-tetsuzuki':'facility','shisetsu-online-menkai-kangaekata':'family','kogaku-kaigo-service-hi-shisetsu':'consult','shisetsu-mitori-doui-kakunin':'care','nyukyo-jibyou-shinkoku-kangaekata':'facility','shisetsu-kazoku-renraku-tantou-kimekata':'home','menkai-kazoku-shisetsu':'family','shisetsu-kujou-soudan-saki':'consult','short-stay-kara-nyukyo':'home','jutakugata-hiyou-kangaekata':'facility','nyuin-go-shisetsu-modoreru':'care','ninchisho-group-home':'care','roken-vs-tokuyo':'facility','youkaigo-nintei-flow':'consult','yuryo-contract-check':'home','taikyo-jouken-yuryo':'family','mitori-taiou-shisetsu':'care','sako-ju-erabikata':'home','kaigotsuki-vs-jutakugata':'facility','short-stay-tsukaikata':'consult','zaitaku-kaigo-genkai':'family','fufu-nyukyo-shisetsu':'home','tokuyo-machi-kikan':'care','nyukyo-ichijikin-shokyaku':'consult','kaigo-hoken-futan-wariai':'facility','kaigo-hiyou-gen-seido':'family','kengaku-fukusou-mochimono':'home','ninchisho-shoki-soudan':'consult','seikatsuhogo-shisetsu-nyukyo':'family','iryo-taiou-shisetsu-erabikata':'care','nyukyo-mimoto-hoshounin':'facility','types':'facility','cost':'consult','tokuyo-flow':'care','discharge':'family','visit-checklist':'home','sako-ju-hiyou-kangaekata':'home','fufu-hiyou-kangaekata':'family','nyukyo-mae-mochimono':'consult','shisetsu-shokuji-kakunin':'facility','shisetsu-rehabili-taisei':'care','kyoshitsu-kojitsu-tashoshitsu':'home','nyukyo-shinsa-nagare':'consult','shisetsu-hiyou-kazoku-futan':'family','shisetsu-kinkyu-renraku':'care','kaigo-kyugyo-shigoto-ryoritsu':'facility','shisetsu-recreation-katsudou':'home','shisetsu-shokuin-taisei':'care','mitori-go-shisetsu-tetsuzuki':'care','seinen-kouken-shisetsu-nyukyo':'consult','shisetsu-sumikae-timing':'family','shisetsu-nyuyoku-haisetsu-kaijo':'care','shisetsu-menkai-rule':'family','oya-shisan-shisetsu-hiyou-souzoku':'consult','kaigo-kubun-henko-shisetsu':'facility','shisetsu-kengaku-ato-kotowari':'home','shisetsu-kango-haichi-kakunin':'care','kojishitsu-tashoshitsu-hiyou-sa':'home','nyukyo-mae-kenkou-shindansho':'consult','ninchisho-shisetsu-minukikata':'care','shisetsu-kazokukai-unei-sanka':'family','shisetsu-shokuji-keitai-kangaekata':'facility','shisetsu-mimamori-kiki-ict':'care','nyukyo-go-iryouhi-kangaekata':'consult','shisetsu-gaishutsu-gaihaku-rule':'family','shisetsu-nyukyo-oya-kimochi-seiri':'home','shisetsu-nyukyomachi-sugoshikata':'care','shisetsu-taikyo-genjou-kaifuku':'consult','shisetsu-pet-ka-kangaekata':'home','shisetsu-yakan-taisei-kakunin':'care','kaigo-hoken-koushin-shinsa-kakunin':'facility','seinen-kouken-hiyou-shisetsu-kangaekata':'consult','shisetsu-nyuyoku-kaisuu-kakunin':'care','shisetsu-shokuji-keitai-henkou-taiou':'care','nyukyo-hoshounin-inai-kangaekata':'family','shisetsu-sentaku-meiire-kaigo-kangaekata':'home'}
 def guide_cards():
     return '<div class="grid">'+''.join(f'<a class="card ph" href="/guide/{s}/"><img src="/assets/img/{GIMG.get(s,"family")}.webp" alt="" loading="lazy"><div><h3>{t.split("｜")[0]}</h3><p>{d[:58]}…</p></div></a>' for s,t,d,b in ARTICLES)+'</div>'
 
