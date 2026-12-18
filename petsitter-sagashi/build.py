@@ -6,7 +6,7 @@ from richkit import *
 OUT = sys.argv[1]; DOM = sys.argv[2].rstrip('/')
 NAME = 'ペットシッターさがし'
 TAG = '東京23区のペットシッター紹介'
-TODAY = '2026-12-18'
+TODAY = '2026-12-19'
 REPLY = '1営業日以内'
 FEE = '20%'
 os.makedirs(OUT, exist_ok=True)
@@ -189,7 +189,7 @@ AREAS['edogawa'] = dict(
 <p>犬の登録や狂犬病予防注射の手続きは、江戸川区の窓口で行います。ペットシッターの動物取扱業の登録は区ではなく<b>東京都</b>が受け付けています。</p>
 ''')
 
-ARTIMG={'pet-raihousha-rusuban-taiou':'puppies','neko-toilet-suna-kanri-rusuban':'cat-orange','pet-azukesaki-cancel-kitei-kakunin':'kitten-bed','senior-dog-kaigo-tsutaekata':'white-dog','kotori-fuyu-hoon-rusuban':'cat-eyes','pet-tsume-brush-tsutaekata':'shiba','pet-sanpo-route-tsutaekata':'cavalier','tatou-inu-azukekata-kangaekata':'two-dogs','fuyu-danbou-pet-rusuban-chuui':'cat-scarf','pet-kusuri-hokan-rusuban':'white-dog','inu-mudaboe-rusuban-taisaku':'puppies','neko-itazura-rusuban-taisaku':'cat-orange','pet-azukesaki-kengaku-point':'white-dog','pet-gohan-ryou-tsutaekata':'cavalier','pet-vaccine-shoumei-junbi':'two-dogs','dog-sanpo-ame-yuki-taiou':'shiba','pet-toilet-shitsuke-rusuban':'puppies','pet-osewa-card-memo-sakusei':'white-dog','sitter-houmon-jikantai-kimekata':'cat-orange','sitter-hajimete-riyou-fuan-kaishou':'cavalier','sitter-ryoukin-uchiwake':'white-dog','pet-rusuban-jikan-nagasa-kangaekata':'shiba','pet-jidou-kyuujiki-tsukaikata':'cat-orange','sitter-yoyaku-cancel-kangaekata':'cavalier','pet-azukesaki-hikaku-hyou-tsukurikata':'two-dogs','sitter-kuchikomi-mikata':'cavalier','tori-usagi-kisetsu-taisaku':'kitten-bed','kisei-pet-azukekata':'two-dogs','pet-taichou-henka-houkoku-kikata':'cat-scarf','pet-azukeru-mae-kenkou-kakunin':'white-dog','tatou-neko-azukekata-kangaekata':'cat-orange','pet-doukou-dekinai-ryokou':'two-dogs','pet-mae-yoyaku-kikan':'white-dog','pet-tobira-dasshutsu-rusuban':'shiba','pet-kyoumi-shiiku-shitsuke-taiou':'cavalier','inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','pet-nyuin-chuu-sugoshikata':'cavalier','doubutsu-byouin-azukari-kangaekata':'white-dog','inu-rusuban-goods':'shiba','pet-hikkoshi-junbi':'cat-orange','pet-mimawari-hindo-kangaekata':'two-dogs','koinu-rusuban-kangaekata':'puppies','choukyuu-kyuka-pet-azukesaki':'two-dogs','neko-ryokou-tsureteiku-azukeru':'cat-eyes','sitter-keiyaku-kiyaku-kakunin':'white-dog','pet-rouka-kaigo-rusuban':'cavalier','sitter-okotowari-keisu':'puppies'}
+ARTIMG={'pet-takuhai-rusuban-taiou':'shiba','neko-tsumetogi-kagu-kizu-rusuban':'cat-eyes','senior-cat-kaigo-tsutaekata':'cat-orange','usagi-fuyu-hoon-rusuban':'white-dog','pet-yoru-rusuban-sugoshikata':'kitten-bed','pet-raihousha-rusuban-taiou':'puppies','neko-toilet-suna-kanri-rusuban':'cat-orange','pet-azukesaki-cancel-kitei-kakunin':'kitten-bed','senior-dog-kaigo-tsutaekata':'white-dog','kotori-fuyu-hoon-rusuban':'cat-eyes','pet-tsume-brush-tsutaekata':'shiba','pet-sanpo-route-tsutaekata':'cavalier','tatou-inu-azukekata-kangaekata':'two-dogs','fuyu-danbou-pet-rusuban-chuui':'cat-scarf','pet-kusuri-hokan-rusuban':'white-dog','inu-mudaboe-rusuban-taisaku':'puppies','neko-itazura-rusuban-taisaku':'cat-orange','pet-azukesaki-kengaku-point':'white-dog','pet-gohan-ryou-tsutaekata':'cavalier','pet-vaccine-shoumei-junbi':'two-dogs','dog-sanpo-ame-yuki-taiou':'shiba','pet-toilet-shitsuke-rusuban':'puppies','pet-osewa-card-memo-sakusei':'white-dog','sitter-houmon-jikantai-kimekata':'cat-orange','sitter-hajimete-riyou-fuan-kaishou':'cavalier','sitter-ryoukin-uchiwake':'white-dog','pet-rusuban-jikan-nagasa-kangaekata':'shiba','pet-jidou-kyuujiki-tsukaikata':'cat-orange','sitter-yoyaku-cancel-kangaekata':'cavalier','pet-azukesaki-hikaku-hyou-tsukurikata':'two-dogs','sitter-kuchikomi-mikata':'cavalier','tori-usagi-kisetsu-taisaku':'kitten-bed','kisei-pet-azukekata':'two-dogs','pet-taichou-henka-houkoku-kikata':'cat-scarf','pet-azukeru-mae-kenkou-kakunin':'white-dog','tatou-neko-azukekata-kangaekata':'cat-orange','pet-doukou-dekinai-ryokou':'two-dogs','pet-mae-yoyaku-kikan':'white-dog','pet-tobira-dasshutsu-rusuban':'shiba','pet-kyoumi-shiiku-shitsuke-taiou':'cavalier','inu-bunri-fuan-rusuban':'two-dogs','kodomo-koneko-rusuban':'puppies','sitter-sagashikata-chuui':'cavalier','rusuban-bouhan-pet-ie':'shiba','hamster-small-rusuban':'cat-eyes','cat-tato-rusuban':'kitten-bed','senior-cat-rusuban':'cat-scarf','pet-kion-natsu-fuyu-rusuban':'white-dog','pet-hoken-shitteoku':'cavalier','hikkoshi-tsuin-tsukisoi':'two-dogs','dog-rusuban':'puppies','small-animal-rusuban':'cat-eyes','travel-pet-checklist':'cat-orange','sitter-trouble-prevention':'shiba','pet-emergency-rusuban':'cavalier','price':'white-dog','registration':'shiba','cat-rusuban':'kitten-bed','senior':'cavalier','first-meeting':'cat-scarf','hotel-vs-sitter':'two-dogs','nenmatsu-nenshi-azukeru':'cat-orange','cat-gohan-mizu-rusuban':'kitten-bed','tatou-gai-sitter':'two-dogs','dog-sanpo-daiko':'shiba','hizuke-ippaku-rusuban':'puppies','rabbit-bird-sitter':'cat-eyes','sitter-price-hikaku':'white-dog','shiba-kobata-inu-sitter':'shiba','pet-kusuri-toyaku':'cavalier','shucchou-kaerari-sitter':'cat-scarf','reptile-fish-rusuban':'cat-eyes','kagi-azukekata-pet-sitter':'two-dogs','sitter-houkoku-shashin-kakunin':'cat-orange','pet-hotel-erabikata':'puppies','pet-camera-rusuban-tsukaikata':'white-dog','dog-sanpo-jikan-hindo':'shiba','pet-saigai-hinan-azukesaki':'two-dogs','senior-dog-rusuban-azukekata':'cavalier','cat-carrier-nareru':'cat-orange','pet-nyuin-chuu-sugoshikata':'cavalier','doubutsu-byouin-azukari-kangaekata':'white-dog','inu-rusuban-goods':'shiba','pet-hikkoshi-junbi':'cat-orange','pet-mimawari-hindo-kangaekata':'two-dogs','koinu-rusuban-kangaekata':'puppies','choukyuu-kyuka-pet-azukesaki':'two-dogs','neko-ryokou-tsureteiku-azukeru':'cat-eyes','sitter-keiyaku-kiyaku-kakunin':'white-dog','pet-rouka-kaigo-rusuban':'cavalier','sitter-okotowari-keisu':'puppies'}
 # ---------- 記事 ----------
 ARTICLES = []
 def art(slug,title,desc,body):
@@ -1493,6 +1493,71 @@ art('kotori-fuyu-hoon-rusuban','小鳥の冬の保温｜留守番中に確認し
 <ol class="steps"><li>ケージの置き場所と、保温の方法を見直す</li><li>シッターに、鳥の扱いの経験を確認する（<a href="/guide/rabbit-bird-sitter/">うさぎ・鳥のシッター</a>）</li><li>変化があったときの連絡先を、決めておく</li></ol>
 <p class="note">適切な温度は、種類や個体で異なります。かかりつけの獣医師に確認してください。</p>
 <p><a href="/guide/tori-usagi-kisetsu-taisaku/">鳥・うさぎの季節対策</a>、<a href="/guide/fuyu-danbou-pet-rusuban-chuui/">冬の暖房の留守番</a>もご覧ください。</p>
+''')
+
+art('pet-takuhai-rusuban-taiou','留守中の宅配の受け取り｜ペットがいる家で確認したいこと',
+ '留守中に宅配が届くときの、ペットの安全と、受け取りの決め方の確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>宅配は、<b>玄関での脱走防止と、受け取りの方法</b>を決めておくと、ペットがいる家でも安心して頼めます。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>受け取り方</td><td>置き配・宅配ボックス・日時指定など</td></tr><tr><td>インターホン</td><td>鳴ったときのペットの反応</td></tr><tr><td>玄関の扱い</td><td>ドアを開けるときの脱走への注意</td></tr><tr><td>シッターへの依頼</td><td>受け取りまで頼むかどうか</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>留守中の宅配は、できるだけ受け取り方を決めておく</li><li>玄関の脱走防止の方法を確認する（<a href="/guide/pet-tobira-dasshutsu-rusuban/">扉からの脱走対策</a>）</li><li>シッターに頼む場合は、範囲を事前に相談する</li></ol>
+<p class="note">受け取りを頼む場合は、鍵や立ち入りの範囲を、事前に書面などで確認しておくと安心です。</p>
+<p><a href="/guide/pet-raihousha-rusuban-taiou/">留守中の来客への対応</a>、<a href="/guide/kagi-azukekata-pet-sitter/">鍵の預け方</a>もご覧ください。</p>
+''')
+
+art('neko-tsumetogi-kagu-kizu-rusuban','猫の爪とぎと家具の傷｜留守番前に整えておきたいこと',
+ '猫が留守中に爪とぎをするときの、家具の傷への備えと、シッターへの伝え方を整理しました。',
+ '''<div class="summary"><b>結論：</b>爪とぎは、<b>やりやすい場所と素材を用意</b>しておくと、家具の傷を減らしやすくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>爪とぎの場所</td><td>普段よく使う場所と、素材</td></tr><tr><td>家具の保護</td><td>傷つけられたくない場所の対策</td></tr><tr><td>留守中の様子</td><td>普段と違う様子のとき、シッターへ伝える</td></tr><tr><td>爪の状態</td><td>伸びすぎていないか</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>爪とぎの場所と、好みの素材を確認する</li><li>傷つけられたくない場所を、カバーなどで保護する</li><li>普段のくせを、シッターへメモで伝える（<a href="/guide/pet-osewa-card-memo-sakusei/">お世話カードの作り方</a>）</li></ol>
+<p class="note">爪とぎの好みは、猫によって異なります。気になるときは、動物病院に相談してください。</p>
+<p><a href="/guide/neko-itazura-rusuban-taisaku/">猫のいたずら対策</a>、<a href="/guide/pet-tsume-brush-tsutaekata/">爪切りとブラッシングの伝え方</a>もご覧ください。</p>
+''')
+
+art('senior-cat-kaigo-tsutaekata','老猫の介護を、シッターへ伝える方法',
+ '介護が必要な老猫を預けるときに、シッターへ伝えておきたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>老猫の介護は、<b>1日の流れと、してほしいこと・しないでほしいこと</b>を具体的に伝えると、安心して任せやすくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>食事・水</td><td>量・形状・与え方</td></tr><tr><td>排泄</td><td>トイレの介助の有無と、失敗したときの対応</td></tr><tr><td>寝床</td><td>落ち着ける場所と、段差の配慮</td></tr><tr><td>通院・薬</td><td>持病と、かかりつけ医の情報</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>1日の世話の流れを、順番にメモにする</li><li>介助の方法を、顔合わせで見てもらう（<a href="/guide/senior-cat-rusuban/">老猫の留守番</a>）</li><li>対応できるかどうかを、事前に確認する</li></ol>
+<p class="note">介護の範囲や対応の可否は、シッターによって異なります。かかりつけ医の指示を優先してください。</p>
+<p><a href="/guide/senior-dog-kaigo-tsutaekata/">老犬の介護の伝え方</a>、<a href="/guide/pet-kusuri-hokan-rusuban/">薬の保管と渡し方</a>もご覧ください。</p>
+''')
+
+art('usagi-fuyu-hoon-rusuban','うさぎの冬の留守番｜保温と見守りで確認したいこと',
+ '冬にうさぎを留守番させるときの、温度管理と見守りの確認点を整理しました。',
+ '''<div class="summary"><b>結論：</b>うさぎは暑さに弱い一方、冬は<b>急な冷え込みへの備えと、ケージの置き場所</b>の見直しが大切です。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>温度</td><td>部屋の温度を、確認できる方法</td></tr><tr><td>置き場所</td><td>すきま風や、暖房の風が直接当たらない場所</td></tr><tr><td>保温用品</td><td>器具の安全と、かじられない工夫</td></tr><tr><td>見守り</td><td>様子を確認する方法と頻度</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>ケージの置き場所を、見直す</li><li>保温用品の安全を確認する（<a href="/guide/tori-usagi-kisetsu-taisaku/">鳥・うさぎの季節対策</a>）</li><li>変化があったときの連絡先を決める</li></ol>
+<p class="note">適切な温度は、個体や環境で異なります。かかりつけの獣医師に確認してください。</p>
+<p><a href="/guide/kotori-fuyu-hoon-rusuban/">小鳥の冬の保温</a>、<a href="/guide/rabbit-bird-sitter/">うさぎ・鳥のシッター</a>もご覧ください。</p>
+''')
+
+art('pet-yoru-rusuban-sugoshikata','夜の留守番｜ペットが夜を安心して過ごすための準備',
+ '夜に家を空けるときの、ペットの過ごし方と、シッターに伝えておきたいことを整理しました。',
+ '''<div class="summary"><b>結論：</b>夜の留守番は、<b>照明・温度・寝床・夜間の見守り方法</b>を整えておくと、ペットが落ち着きやすくなります。</div>
+<h2>確認したいこと</h2>
+<table><colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<tr><th>項目</th><th>考え方</th></tr>
+<tr><td>照明</td><td>真っ暗にするか、小さな明かりを残すか</td></tr><tr><td>温度</td><td>夜間の冷え込みや、暖房の扱い</td></tr><tr><td>寝床</td><td>普段の寝る場所を、変えない</td></tr><tr><td>見守り</td><td>夜間の確認の方法と、連絡手段</td></tr></table>
+<h2>進め方</h2>
+<ol class="steps"><li>普段の夜の過ごし方を、メモにする</li><li>夜間の見守り方法を、シッターに相談する（<a href="/guide/pet-camera-rusuban-tsukaikata/">見守りカメラの使い方</a>）</li><li>緊急時の連絡先を、決めておく</li></ol>
+<p class="note">夜間の対応は、シッターによって異なります。依頼の前に、範囲を確認してください。</p>
+<p><a href="/guide/hizuke-ippaku-rusuban/">1泊の留守番</a>、<a href="/guide/pet-emergency-rusuban/">緊急時の対応</a>もご覧ください。</p>
 ''')
 
 # ---------- 共通部品 ----------
