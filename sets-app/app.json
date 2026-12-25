@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "SETS",
+    "slug": "sets",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.sets.surf",
+      "infoPlist": {
+        "NSCameraUsageDescription": "波の動画を撮影して投稿するためにカメラを使います。",
+        "NSMicrophoneUsageDescription": "動画に波の音を入れるためにマイクを使います。",
+        "NSLocationWhenInUseUsageDescription": "今いる場所から近いポイントを表示するために位置情報を使います。"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FAFAFA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.sets.surf",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-video",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "波の動画を撮影して投稿するためにカメラを使います。",
+          "microphonePermission": "動画に波の音を入れるためにマイクを使います。",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "今いる場所から近いポイントを表示するために位置情報を使います。"
+        }
+      ]
+    ],
+    "scheme": "sets",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
